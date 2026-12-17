@@ -47,6 +47,13 @@
    "acil": false,
    "puan": 8,
    "siyasi": false
+  },
+  {
+   "t": 1797538507.1852732,
+   "baslik": "Günün özeti",
+   "kategori": "yasam",
+   "siyasi": false,
+   "tur": "sabit"
   }
  ],
  "buffer_istek": [
@@ -57,7 +64,8 @@
   1797520607.1742659,
   1797523084.5634673,
   1797523095.5651994,
-  1797523100.3241487
+  1797523100.3241487,
+  1797538507.9710402
  ],
  "depremler": [],
  "gemini": {
@@ -401,5 +409,6 @@
   "1defa5c1ff95"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
- "org": "6b229f22b1b79a450d6d92ae"
+ "org": "6b229f22b1b79a450d6d92ae",
+ "ozet": "2026-12-17"
 }
