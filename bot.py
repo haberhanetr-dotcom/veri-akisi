@@ -714,6 +714,16 @@ def gunun_ozeti(d, test, rapor):
             dict(t=time.time(), baslik="Günün özeti", kategori="yasam", siyasi=False, tur="sabit"))
 
 # ---------- haberler ----------
+def aday_sorunu(h):
+    """Gemini adayi eksik/bozuk geldiyse nedenini dondurur; aday atlanir, tur devam eder."""
+    if not isinstance(h, dict): return "aday nesne değil"
+    if not isinstance(h.get("kategori"), str) or h["kategori"] not in AD: return f'kategori eksik veya geçersiz: {h.get("kategori")!r}'
+    for alan in ("baslik", "vurgu", "metin"):
+        if not isinstance(h.get(alan), str) or not h[alan].strip(): return f"{alan} eksik veya boş"
+    if not isinstance(h.get("ids"), list): return "ids eksik"
+    if type(h.get("puan", 0)) not in (int, float): return "puan sayı değil"
+    return None
+
 def haber_turu(d, test, rapor):
     if not test and not yer_var(d, True): return print("Günlük haber hakkı doldu.")
     print("Kaynaklar taranıyor:")
@@ -737,6 +747,14 @@ def haber_turu(d, test, rapor):
         print(f"Gemini aday sayısı: {len(adaylar)} ({len(haberler)} haber içinden)")
         if not adaylar: rapor.append(f"### Haber adayı yok\nGemini {len(haberler)} haber içinden seçim yapmadı.\n")
         if not test: d["gorulen"] = [anahtar(x) for x in haberler]
+        saglam = []
+        for a in adaylar:
+            sorun = aday_sorunu(a)
+            if sorun:
+                print(f"ATLANDI [bozuk aday] -> {sorun}")
+                rapor.append(f"### Atlandı: bozuk aday\nNeden: {sorun}\n")
+            else: saglam.append(a)
+        adaylar = saglam
         adaylar.sort(key=lambda a: -a.get("puan", 0))
         sayi, bu_tur = 0, []
         for h in adaylar:
@@ -774,7 +792,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 11")
+    print("bot sürümü: 12")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
