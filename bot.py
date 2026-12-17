@@ -328,6 +328,16 @@ def kod_kontrolu(h, ilgili, bugun):
         return "magazin kotası dolu"
     return None
 
+def kelimeler(s):
+    return {w for w in re.findall(r"\w+", s.lower()) if len(w) >= 4}
+
+def ayni_olay(a, b):
+    """Modelin ayni olayi iki ayri aday olarak vermesini yakalar (ortak haber id'si veya cok benzer metin)."""
+    if set(a.get("ids", [])) & set(b.get("ids", [])): return True
+    ka = kelimeler(a.get("baslik", "") + " " + a.get("metin", ""))
+    kb = kelimeler(b.get("baslik", "") + " " + b.get("metin", ""))
+    return len(ka & kb) >= max(3, min(len(ka), len(kb)) // 3)
+
 # ---------- paylasim ----------
 class Buffer:
     def __init__(self, durum):
@@ -573,7 +583,7 @@ def haber_turu(d, test, rapor):
         adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"])
         if not test: d["gorulen"] = [anahtar(x) for x in haberler]
         adaylar.sort(key=lambda a: -a.get("puan", 0))
-        sayi = 0
+        sayi, bu_tur = 0, []
         for h in adaylar:
             if sayi >= (6 if test else TUR_BASI): break
             ilgili = [x for x in haberler if x["id"] in h.get("ids", [])]
@@ -581,8 +591,12 @@ def haber_turu(d, test, rapor):
             sd = bool(h.get("son_dakika") is True and h.get("puan", 0) >= ACIL_PUAN and len(kaynaklar) >= 2)
             acil = sd or h.get("puan", 0) >= ACIL_PUAN
             if not test and not yer_var(d, acil): continue
+            if any(ayni_olay(h, x) for x in bu_tur):
+                print(f'ATLANDI [{h.get("baslik")}] -> bu turda aynı olay zaten işlendi')
+                continue
             neden = kod_kontrolu(h, ilgili, [g for g in bugunku(d) if g.get("tur") != "sabit"])
             if not neden:
+                bu_tur.append(h)  # kod kontrolunu gecen aday: ayni olayin ikinci surumu bir daha denenmez
                 time.sleep(2)
                 ok, n = denetle(h, "\n".join(f'({x["kaynak"]}) {x["baslik"]} — {x["ozet"]}' for x in ilgili))
                 if not ok:
