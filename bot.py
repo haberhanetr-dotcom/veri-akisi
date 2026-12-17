@@ -126,13 +126,26 @@ def liste_gorseli(ust, kategori, satirlar, yol):
     f, _, _ = sigdir(d, ust, 700, 80, 58, 30)
     d.text((592, 172), ust, font=f, fill=KREM, anchor="mm")
     d.line((180, 240, 1004, 240), fill=KREM, width=5)
-    pay = 660 / max(len(satirlar), 1)
-    for i, metin in enumerate(satirlar):
-        f, s, boy = sigdir(d, metin, 860, pay - 26, 56, 26)
-        y = 265 + pay * i + (pay - len(s) * boy * 1.12) / 2
-        for satir in s:
+    n = max(len(satirlar), 1)
+    ara, alan_ust, alan_yuk = 34, 262, 660
+    def sar(f, metin):
+        sat = [""]
+        for k in metin.split():
+            dene = (sat[-1] + " " + k).strip()
+            if sat[-1] and d.textlength(dene, font=f) > 860: sat.append(k)
+            else: sat[-1] = dene
+        return sat
+    for boy in range(56, 25, -2):         # hepsi ayni puntoda; sigan en buyuk punto
+        f = font(boy)
+        bloklar = [sar(f, m) for m in satirlar]
+        yuk = sum(len(b) * boy * 1.12 for b in bloklar) + ara * (n - 1)
+        if yuk <= alan_yuk and all(d.textlength(x, font=f) <= 860 for b in bloklar for x in b): break
+    y = alan_ust + (alan_yuk - yuk) / 2
+    for b in bloklar:
+        for satir in b:
             d.text((592, y + boy * .56), satir, font=f, fill=KREM, anchor="mm")
             y += boy * 1.12
+        y += ara
     z = datetime.now(TR)
     d.polygon([(190, 992), (245, 946), (300, 992), (300, 1054), (190, 1054)], fill=KREM)
     d.text((245, 1019), "HH", font=font(42), fill=c, anchor="mm")
@@ -148,10 +161,25 @@ GOOGLE_TRENDS = "https://trends.google.com/trending/rss?geo=TR"
 GOOGLE_HABER = "https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr"
 GOOGLE_ARA = "https://news.google.com/rss/search?hl=tr&gl=TR&ceid=TR:tr&q="
 
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+      "Accept": "application/rss+xml, application/xml, application/json, text/xml, */*;q=0.8",
+      "Accept-Language": "tr-TR,tr;q=0.9"}
+
+def hata_ozeti(ex):
+    kod = getattr(getattr(ex, "response", None), "status_code", None)
+    return f"{type(ex).__name__}" + (f" HTTP {kod}" if kod else f": {str(ex)[:70]}")
+
 def cek(url):
-    r = requests.get(url, timeout=12, headers={"User-Agent": "Mozilla/5.0 (RSS okuyucu)"})
-    r.raise_for_status()
-    return r.content
+    son = None
+    for deneme in range(2):
+        try:
+            r = requests.get(url, timeout=12, headers=UA)
+            r.raise_for_status()
+            return r.content
+        except requests.RequestException as ex:
+            son = ex
+            if deneme == 0: time.sleep(2)
+    raise son
 
 def google_haberleri(url, en_cok, trend=""):
     sonuc, simdi = [], time.time()
@@ -165,6 +193,9 @@ def google_haberleri(url, en_cok, trend=""):
             baslik=baslik[:220], ozet="", trend=trend))
         if len(sonuc) >= en_cok: break
     return sonuc
+
+GOOGLE_KONULAR = (("NATION", "gündem"), ("BUSINESS", "ekonomi"), ("WORLD", "dünya"), ("SPORTS", "spor"),
+                  ("TECHNOLOGY", "teknoloji"), ("HEALTH", "sağlık"), ("SCIENCE", "bilim"))
 
 def trendleri_topla():
     """Google'da o an patlayan aramalar + o konularda cikan haberler."""
@@ -191,40 +222,51 @@ def trendleri_topla():
             sonuc += bulunan
         print(f"  Google Trends: {len(konular)} konu, {len(sonuc)} haber")
     except Exception as ex:
-        print(f"  Google Trends: OKUNAMADI ({type(ex).__name__})")
+        print(f"  Google Trends: OKUNAMADI ({hata_ozeti(ex)})")
     try:
         u = google_haberleri(GOOGLE_ARA + quote_plus("meteoroloji turuncu OR kırmızı kodlu uyarı when:1d"), 10)
         print(f"  Meteoroloji uyarı haberleri: {len(u)}")
         sonuc += u
     except Exception as ex:
-        print(f"  Meteoroloji uyarı haberleri: OKUNAMADI ({type(ex).__name__})")
+        print(f"  Meteoroloji uyarı haberleri: OKUNAMADI ({hata_ozeti(ex)})")
     try:
         g = google_haberleri(GOOGLE_HABER, 40)
         print(f"  Google Haberler: {len(g)} taze haber")
         sonuc += g
     except Exception as ex:
-        print(f"  Google Haberler: OKUNAMADI ({type(ex).__name__})")
+        print(f"  Google Haberler: OKUNAMADI ({hata_ozeti(ex)})")
+    for kod, ad in GOOGLE_KONULAR:
+        try:
+            g = google_haberleri(f"https://news.google.com/rss/headlines/section/topic/{kod}?hl=tr&gl=TR&ceid=TR:tr", 12)
+            print(f"  Google Haberler/{ad}: {len(g)} taze haber")
+            sonuc += g
+        except Exception as ex:
+            print(f"  Google Haberler/{ad}: OKUNAMADI ({hata_ozeti(ex)})")
     return sonuc
 
 def haberleri_topla():
     hepsi, simdi = [], time.time()
     for ad, cizgi, url in KAYNAKLAR:
         try:
-            r = requests.get(url, timeout=12, headers={"User-Agent": "Mozilla/5.0 (RSS okuyucu)"})
-            r.raise_for_status()
             n = 0
-            for e in feedparser.parse(r.content).entries[:25]:
+            for e in feedparser.parse(cek(url)).entries[:40]:
                 t = e.get("published_parsed") or e.get("updated_parsed")
-                if not t or not -900 < simdi - calendar.timegm(t) < 4 * 3600:
+                if not t or not -900 < simdi - calendar.timegm(t) < 6 * 3600:
                     continue
                 hepsi.append(dict(kaynak=ad, cizgi=cizgi, t=calendar.timegm(t),
                     baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450]))
                 n += 1
             print(f"  {ad}: {n} taze haber")
         except Exception as ex:
-            print(f"  {ad}: OKUNAMADI ({type(ex).__name__})")
+            print(f"  {ad}: OKUNAMADI ({hata_ozeti(ex)})")
     hepsi.sort(key=lambda x: -x["t"])
-    hepsi = trendleri_topla() + hepsi[:200]
+    hepsi = trendleri_topla() + hepsi[:240]
+    gorulen_baslik, tekil = set(), []
+    for x in hepsi:                      # birebir ayni basligi iki kez gonderme
+        k = re.sub(r"\W+", "", x["baslik"].lower())
+        if k in gorulen_baslik: continue
+        gorulen_baslik.add(k); tekil.append(x)
+    hepsi = tekil
     for i, h in enumerate(hepsi): h["id"] = i
     return hepsi
 
@@ -261,6 +303,9 @@ KURALLAR = """
   Okul tatili yalnızca valilik veya resmi makam açıkladıysa paylaşılır; "tatil olabilir" haberi paylaşılmaz.
 - DEPREM: büyüklük/yer duyurusu ayrıca AFAD verisinden paylaşılıyor, bunu haber olarak seçme.
   Resmi hasar veya can kaybı açıklaması gibi yeni gelişmeler seçilebilir.
+- İlk cümle en çarpıcı bilgiyi doğrudan söyler; "üst sıralarda yer aldı" gibi dolaylı ifade kullanma.
+  Örnek: "Türkiye 2025'te dünyanın en çok turist ağırlayan 4. ülkesi oldu."
+- Para, sayı ve oran birimiyle birlikte yazılır (milyar dolar, milyon avro, yüzde, kişi). Birim kaynakta nasılsa öyle.
 - Emin değilsen paylaşma.
 """
 
@@ -288,7 +333,7 @@ JSON listesi döndür (uygun yoksa []). Her öğe:
 {{"ids":[...], "puan":1-10, "kategori":"ekonomi|siyaset|acil|asayis|egitim|saglik|spor|teknoloji|magazin|dunya|yasam",
 "siyasi":true/false, "resmi_aciklama":true/false,
 "son_dakika":true yalnızca az önce olmuş, ülke çapında çok büyük bir olaysa; aksi halde false,
-"baslik":"görsel için en çok 70 karakter", "vurgu":"görselde dev yazılacak rakam veya 1-2 kelime, en çok 14 karakter",
+"baslik":"görsel için en çok 70 karakter", "vurgu":"görselde dev yazılacak rakam VE BİRİMİ (örn. '144,3 MİLYAR DOLAR', '%4', '62 MİLYON ZİYARETÇİ') ya da 1-2 kelime, en çok 22 karakter; birimsiz çıplak rakam yazma",
 "metin":"X postu: tek net cümle, gerekirse boş satır ve '• ' ile en çok 3 madde, en çok 235 karakter, kaynak/link/hashtag/@ yazma"}}""")
 
 def denetle(h, kaynak_metni):
@@ -319,6 +364,11 @@ def kod_kontrolu(h, ilgili, bugun):
     rakam = lambda s: set(re.findall(r"\d+", re.sub(r"(?<=\d)[.,](?=\d)", "", s)))
     fazla = rakam(cikti) - rakam(ham)
     if fazla: return f"kaynakta olmayan rakam: {sorted(fazla)}"
+    if re.fullmatch(r"[\d.,\s]+", h["vurgu"].strip()): return "vurgu birimsiz rakam"
+    norm = lambda t: t.lower().replace("euro", "avro").replace("€", "avro").replace("$", "dolar")
+    ham_n, cikti_n = norm(ham), norm(cikti)
+    for birim in ("trilyon", "milyar", "milyon", "avro", "dolar", "sterlin"):
+        if birim in cikti_n and birim not in ham_n: return f"kaynakta olmayan birim: {birim}"
     siyasi = h.get("siyasi") or h["kategori"] == "siyaset"
     if siyasi:
         resmi = h.get("resmi_aciklama") and "ajans" in cizgiler
@@ -496,20 +546,30 @@ def sabah_verileri():
             v = float(kok.find(f"./Currency[@Kod='{kod}']/ForexSelling").text)
             satirlar.append(f"{ad}: {tl(v)} TL")
         kaynaklar.append("TCMB")
-    except Exception as ex: print(f"  TCMB: OKUNAMADI ({type(ex).__name__})")
+    except Exception as ex:
+        print(f"  TCMB: OKUNAMADI ({hata_ozeti(ex)})")
+        del satirlar[:]
+        try:  # yedek: AMB referans kurlari (TCMB okunamazsa)
+            for kod, ad in (("USD", "Dolar"), ("EUR", "Euro")):
+                j = json.loads(cek(f"https://api.frankfurter.dev/v1/latest?base={kod}&symbols=TRY"))
+                satirlar.append(f"{ad}: {tl(float(j['rates']['TRY']))} TL")
+            kaynaklar.append("Frankfurter")
+        except Exception as ex2:
+            del satirlar[:]
+            print(f"  Döviz yedeği: OKUNAMADI ({hata_ozeti(ex2)})")
     try:
         g = json.loads(cek("https://finans.truncgil.com/today.json"))["Gram Altın"]
         ham = str(g.get("Satış") or g["Alış"]).replace("TL", "").strip()
         v = float(ham.replace(".", "").replace(",", ".")) if "," in ham else float(ham)
         if not 1000 < v < 100000: raise ValueError(ham)
         satirlar.append(f"Gram altın: {tl(v, 0)} TL"); kaynaklar.append("Truncgil")
-    except Exception as ex: print(f"  Altın: OKUNAMADI ({type(ex).__name__})")
+    except Exception as ex: print(f"  Altın: OKUNAMADI ({hata_ozeti(ex)})")
     try:
         j = json.loads(cek("https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true"))
         v = next(float(x["amount"]) for x in j[0]["prices"] if "kurşunsuz" in x["productName"].lower())
         if not 20 < v < 500: raise ValueError(v)
         satirlar.append(f"Benzin (İst.): {tl(v)} TL"); kaynaklar.append("Opet")
-    except Exception as ex: print(f"  Benzin: OKUNAMADI ({type(ex).__name__})")
+    except Exception as ex: print(f"  Benzin: OKUNAMADI ({hata_ozeti(ex)})")
     derece, kar, firtina = [], [], []
     bugun = datetime.now(TR).date()
     sehirler = (("İstanbul", 41.01, 28.98, True), ("Ankara", 39.93, 32.86, True), ("İzmir", 38.42, 27.14, True),
@@ -630,7 +690,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 4")
+    print("bot sürümü: 5")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
