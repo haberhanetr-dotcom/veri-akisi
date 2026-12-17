@@ -331,9 +331,11 @@ KURALLAR = """
   İSTİSNA: Merkez bankalarının (TCMB, AMB, Fed, İngiltere Merkez Bankası) ve istatistik kurumlarının (TÜİK vb.)
   faiz kararı, rezerv, enflasyon gibi RESMİ EKONOMİ VERİSİ duyurusu siyaset sayılmaz, ekonomi haberidir
   (kategori=ekonomi, siyasi=false). Yorum, eleştiri veya hükümet politikası değerlendirmesi karışırsa istisna geçerli olmaz.
-  AÇIKLAMA: Bir devlet kurumunun adının geçmesi tek başına ret nedeni değildir. Bakanlık ve kurumların personel alımı,
-  sınav, başvuru ve ödeme tarihi gibi vatandaşı doğrudan ilgilendiren resmi duyuruları paylaşılabilir (siyasi=true kalır).
-  Duyuruda siyasetçi övgüsü, vaat, hükümet politikası savunusu, eleştiri, iddia veya tartışma varsa bu geçerli değildir.
+  AÇIKLAMA: Bir devlet kurumu, belediye ya da meclisin adının geçmesi tek başına ret nedeni değildir. Bunların
+  yorumsuz, tarafsız ve vatandaşı bilgilendirme amaçlı resmi duyuruları ve kesinleşmiş kararları (personel alımı,
+  sınav, başvuru ve ödeme tarihi, ücret ve tarife, ulaşım, su ve elektrik kesintisi gibi) paylaşılabilir
+  (siyasi=true kalır). Haberde siyasetçi övgüsü, vaat, politika savunusu, eleştiri, iddia, parti açıklaması veya
+  tartışma varsa bu geçerli değildir.
   Hakaret sayılabilecek tek kelime olmaz. Siyasetçi, parti, devlet kurumu ya da yargı geçen her haber kategori=siyaset
   veya siyasi=true sayılır.
 - HAVA: Meteoroloji'nin turuncu veya kırmızı uyarıları paylaşılır; yalnızca sarı uyarı paylaşılmaz.
@@ -772,7 +774,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 10")
+    print("bot sürümü: 11")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
