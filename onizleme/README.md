@@ -1,4 +1,4 @@
-# Test: 17.12.2026 17:10 (hiçbir şey paylaşılmadı)
+# Test: 17.12.2026 17:14 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
@@ -14,19 +14,14 @@ DEPREM | Balıkesir Sındırgı
 
 ---
 
-### Hata: haber_turu
-RuntimeError
-
 ### Örnek 2
 
-Günaydın ☀️ 17 Aralık Perşembe  
+Türkiye, 2025'te 62 milyon uluslararası turist ağırlayarak dünyanın en çok turist çeken 4. ülkesi oldu.  
   
-• Dolar: 51,31 TL  
-• Euro: 54,86 TL  
-• Benzin (İst.): 74,79 TL  
+• Birleşmiş Milletler Dünya Turizm Örgütü verileri yayımlandı  
+• Fransa ilk sırada yer aldı  
   
-Hava: İstanbul 8°, Ankara 0°, İzmir 11°  
-(TCMB, Opet, MET Norway)
+(Habertürk)
 
 <img src="2.png" width="420">
 
@@ -34,10 +29,58 @@ Hava: İstanbul 8°, Ankara 0°, İzmir 11°
 
 ### Örnek 3
 
-Günün özeti | 17 Aralık  
+Türkiye Cumhuriyet Merkez Bankası toplam rezervleri, 11 Aralık haftasında 4 milyar 52 milyon dolar arttı.  
   
-Bugün Türkiye'de öne çıkan 1 olay 👇
+• Toplam rezerv 144 milyar 301 milyon dolara ulaştı  
+  
+(Habertürk, TRT Haber)
 
 <img src="3.png" width="420">
+
+---
+
+### Atlandı: AB'den TikTok'a rekor ceza
+Neden: denetçi reddetti: İlk cümle para miktarını ve birimini (1,91 milyar avro) içermiyor, ayrıca kaynak metinlerde açıkça yer alan bazı detaylar eksik ve ilk cümle kuralına tam uymuyor.
+
+### Örnek 4
+
+Avrupa Merkez Bankası, enflasyon baskıları nedeniyle üç temel politika faizini 25'er baz puan artırdı.  
+  
+• Mevduat faizi yüzde 2,75'e yükseldi  
+  
+(AA, Habertürk)
+
+<img src="4.png" width="420">
+
+---
+
+### Atlandı: Türkiye'nin fiyat düzeyi endeksi açıklandı
+Neden: denetçi reddetti: Ekonomik veriler ve fiyat düzeyi endeksi karşılaştırmaları hassasiyet ve siyaset/ekonomi politikası içerebileceğinden emin olunamayan durumlara girer, ayrıca para ve oran birimlerinin kullanımı kurallara tam uymamaktadır.
+
+### Atlandı: İstanbul Havalimanı zirvedeki yerini korudu
+Neden: kaynakta olmayan rakam: ['13', '7']
+
+### Örnek 5
+
+Günaydın ☀️ 17 Aralık Perşembe  
+  
+• Dolar: 51,31 TL  
+• Euro: 54,86 TL  
+• Benzin (İst.): 74,79 TL  
+  
+Hava: İstanbul 8°, Ankara 0°, İzmir 10°  
+(TCMB, Opet, MET Norway)
+
+<img src="5.png" width="420">
+
+---
+
+### Örnek 6
+
+Günün özeti | 17 Aralık  
+  
+Bugün Türkiye'de öne çıkan 4 olay 👇
+
+<img src="6.png" width="420">
 
 ---
