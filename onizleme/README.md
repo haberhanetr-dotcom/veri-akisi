@@ -1,4 +1,4 @@
-# Test: 17.12.2026 17:14 (hiçbir şey paylaşılmadı)
+# Test: 17.12.2026 17:19 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
@@ -16,10 +16,9 @@ DEPREM | Balıkesir Sındırgı
 
 ### Örnek 2
 
-Türkiye, 2025'te 62 milyon uluslararası turist ağırlayarak dünyanın en çok turist çeken 4. ülkesi oldu.  
+Türkiye, 2025 yılında 62 milyon uluslararası turist ağırlayarak dünyanın en çok turist çeken 4. ülkesi oldu.  
   
-• Birleşmiş Milletler Dünya Turizm Örgütü verileri yayımlandı  
-• Fransa ilk sırada yer aldı  
+• Birleşmiş Milletler verilerine göre Türkiye, İtalya ve Meksika'yı geride bıraktı.  
   
 (Habertürk)
 
@@ -29,47 +28,41 @@ Türkiye, 2025'te 62 milyon uluslararası turist ağırlayarak dünyanın en ço
 
 ### Örnek 3
 
-Türkiye Cumhuriyet Merkez Bankası toplam rezervleri, 11 Aralık haftasında 4 milyar 52 milyon dolar arttı.  
+Çevre, Şehircilik ve İklim Değişikliği Bakanlığı merkez ve taşra teşkilatında istihdam edilmek üzere 498 sözleşmeli personel alacak.  
   
-• Toplam rezerv 144 milyar 301 milyon dolara ulaştı  
+• KPSS 2026/2 tercihleri kapsamında yapılacak.  
   
-(Habertürk, TRT Haber)
+(Memurlar.Net, Sözcü Gazetesi)
 
 <img src="3.png" width="420">
 
 ---
 
-### Atlandı: AB'den TikTok'a rekor ceza
-Neden: denetçi reddetti: İlk cümle para miktarını ve birimini (1,91 milyar avro) içermiyor, ayrıca kaynak metinlerde açıkça yer alan bazı detaylar eksik ve ilk cümle kuralına tam uymuyor.
-
 ### Örnek 4
 
-Avrupa Merkez Bankası, enflasyon baskıları nedeniyle üç temel politika faizini 25'er baz puan artırdı.  
+Avrupa Komisyonu, Dijital Hizmetler Yasası'nı ihlal eden TikTok'a 1,91 milyar avro para cezası verdi.  
   
-• Mevduat faizi yüzde 2,75'e yükseldi  
+• Platformun bağımlılık yaratan tasarım özelliklerinin değiştirilmesi istendi.  
   
-(AA, Habertürk)
+(AA, Ekonomim)
 
 <img src="4.png" width="420">
 
 ---
 
-### Atlandı: Türkiye'nin fiyat düzeyi endeksi açıklandı
-Neden: denetçi reddetti: Ekonomik veriler ve fiyat düzeyi endeksi karşılaştırmaları hassasiyet ve siyaset/ekonomi politikası içerebileceğinden emin olunamayan durumlara girer, ayrıca para ve oran birimlerinin kullanımı kurallara tam uymamaktadır.
+### Atlandı: Merkez Bankası rezervlerinde artış
+Neden: denetçi reddetti: Merkez Bankası ve ekonomi yönetimi devlet kurumları kapsamında değerlendirildiğinden siyaset kurallarına tabidir; ayrıca ilk cümle doğrudan en çarpıcı sonucu tam birim ve ifadeyle verme kuralına kısmen aykırıdır.
 
-### Atlandı: İstanbul Havalimanı zirvedeki yerini korudu
-Neden: kaynakta olmayan rakam: ['13', '7']
+### Atlandı: Avrupa Merkez Bankası'ndan faiz artışı
+Neden: denetçi reddetti: Para birimi ve oran birimleri tam olarak kaynak metindeki gibi eksiksiz verilmemiştir veya siyaset/merkez bankası kararlarının hassasiyeti gereği ek doğrulama ihtiyacı vardır.
 
 ### Örnek 5
 
-Günaydın ☀️ 17 Aralık Perşembe  
+İstanbul Esenyurt'ta kentsel dönüşüm kapsamındaki 15 katlı bina, kontrollü yıkım sırasında saniyeler içinde çöktü.  
   
-• Dolar: 51,31 TL  
-• Euro: 54,86 TL  
-• Benzin (İst.): 74,79 TL  
+• Olayda ölen ya da yaralanan olmadı.  
   
-Hava: İstanbul 8°, Ankara 0°, İzmir 10°  
-(TCMB, Opet, MET Norway)
+(Cumhuriyet, Habertürk)
 
 <img src="5.png" width="420">
 
@@ -77,10 +70,26 @@ Hava: İstanbul 8°, Ankara 0°, İzmir 10°
 
 ### Örnek 6
 
-Günün özeti | 17 Aralık  
+Günaydın ☀️ 17 Aralık Perşembe  
   
-Bugün Türkiye'de öne çıkan 4 olay 👇
+• Dolar: 51,31 TL  
+• Euro: 54,86 TL  
+• Gram altın: 6.056 TL  
+• Benzin (İst.): 74,79 TL  
+  
+Hava: İstanbul 8°, Ankara 0°, İzmir 10°  
+(TCMB, Truncgil, Opet, MET Norway)
 
 <img src="6.png" width="420">
+
+---
+
+### Örnek 7
+
+Günün özeti | 17 Aralık  
+  
+Bugün Türkiye'de öne çıkan 5 olay 👇
+
+<img src="7.png" width="420">
 
 ---
