@@ -331,6 +331,9 @@ KURALLAR = """
   İSTİSNA: Merkez bankalarının (TCMB, AMB, Fed, İngiltere Merkez Bankası) ve istatistik kurumlarının (TÜİK vb.)
   faiz kararı, rezerv, enflasyon gibi RESMİ EKONOMİ VERİSİ duyurusu siyaset sayılmaz, ekonomi haberidir
   (kategori=ekonomi, siyasi=false). Yorum, eleştiri veya hükümet politikası değerlendirmesi karışırsa istisna geçerli olmaz.
+  AÇIKLAMA: Bir devlet kurumunun adının geçmesi tek başına ret nedeni değildir. Bakanlık ve kurumların personel alımı,
+  sınav, başvuru ve ödeme tarihi gibi vatandaşı doğrudan ilgilendiren resmi duyuruları paylaşılabilir (siyasi=true kalır).
+  Duyuruda siyasetçi övgüsü, vaat, hükümet politikası savunusu, eleştiri, iddia veya tartışma varsa bu geçerli değildir.
   Hakaret sayılabilecek tek kelime olmaz. Siyasetçi, parti, devlet kurumu ya da yargı geçen her haber kategori=siyaset
   veya siyasi=true sayılır.
 - HAVA: Meteoroloji'nin turuncu veya kırmızı uyarıları paylaşılır; yalnızca sarı uyarı paylaşılmaz.
@@ -418,15 +421,22 @@ def kod_kontrolu(h, ilgili, bugun):
         return "magazin kotası dolu"
     return None
 
+# her ekonomi haberinde gecen kelimeler (ilk 5 harf): tek basina "ayni olay" saydirmaz
+GENEL = {"merke", "banka", "faiz", "faizi", "yüzde", "polit", "temel", "puan", "puanl", "milya", "milyo",
+         "dolar", "yılın", "topla", "karar", "açıkl", "oldu", "türki"}
+
 def kelimeler(s):
-    return {w for w in re.findall(r"\w+", s.lower()) if len(w) >= 4}
+    return {w[:5] for w in re.findall(r"\w+", s.lower()) if len(w) >= 4} - GENEL
 
 def ayni_olay(a, b):
     """Modelin ayni olayi iki ayri aday olarak vermesini yakalar (ortak haber id'si veya cok benzer metin)."""
     if set(a.get("ids", [])) & set(b.get("ids", [])): return True
     ka = kelimeler(a.get("baslik", "") + " " + a.get("metin", ""))
     kb = kelimeler(b.get("baslik", "") + " " + b.get("metin", ""))
-    return len(ka & kb) >= max(3, min(len(ka), len(kb)) // 3)
+    ortak = len(ka & kb)
+    ayni_vurgu = a.get("vurgu") and a.get("vurgu", "").lower() == b.get("vurgu", "").lower()
+    if ayni_vurgu and ortak >= 2: return True
+    return ortak >= max(3, min(len(ka), len(kb)) // 3)
 
 # ---------- paylasim ----------
 class Buffer:
@@ -758,7 +768,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 8")
+    print("bot sürümü: 9")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
