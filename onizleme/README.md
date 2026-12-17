@@ -1,4 +1,4 @@
-# Test: 17.12.2026 17:29 (hiçbir şey paylaşılmadı)
+# Test: 17.12.2026 17:38 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
@@ -14,14 +14,35 @@ DEPREM | Balıkesir Sındırgı
 
 ---
 
+### Atlandı: Türkiye turizmde dördüncü oldu
+Neden: denetçi reddetti: Posttaki 'sırada yer aldı' ifadesi kaynak metinde geçen sıralamayı eksik ve bağlam dışı aktardığı için kaynakla birebir uyuşmamaktadır.
+
+### Atlandı: TCMB rezervlerinde artış
+Neden: kaynakta olmayan rakam: ['1443']
+
+### Atlandı: AB'den TikTok'a rekor ceza
+Neden: denetçi reddetti: Görseldeki 'rekor ceza' ifadesi kaynak metinlerinde yer almamakta olup, tık tuzağı ve yorum niteliği taşımaktadır.
+
+### Atlandı: AP'den İsrail yerleşimleri kararı
+Neden: denetçi reddetti: Siyaset çok sıkı kuralı ve uluslararası ilişkiler / bölgesel gerilim içeren hassas konu nedeniyle paylaşılamaz.
+
+### Atlandı: İstanbul'da mezar yeri ücretleri
+Neden: denetçi reddetti: SİYASET ÇOK SIKI kuralı: Yerel yönetim veya belediye meclisi (İBB Meclisi) kararları, siyaset kuralları gereği kategori=siyaset ve siyasi=true kapsamında değerlendirildiğinden bu haber paylaşılamaz.
+
+### Atlandı: Gülse Birsel'in filminden rekor
+Neden: kaynakta olmayan rakam: ['19']
+
 ### Örnek 2
 
-Türkiye, 2025 yılında 62 milyon uluslararası turist ağırlayarak dünyanın en çok turist çeken dördüncü ülkesi oldu.  
+Günaydın ☀️ 17 Aralık Perşembe  
   
-• İtalya, Yunanistan ve Almanya geride kaldı  
-• Fransa listede ilk sırada yer aldı  
+• Dolar: 51,31 TL  
+• Euro: 54,86 TL  
+• Gram altın: 6.053 TL  
+• Benzin (İst.): 74,79 TL  
   
-(Bigpara, Habertürk)
+Hava: İstanbul 7°, Ankara 0°, İzmir 10°  
+(TCMB, Truncgil, Opet, MET Norway)
 
 <img src="2.png" width="420">
 
@@ -29,56 +50,10 @@ Türkiye, 2025 yılında 62 milyon uluslararası turist ağırlayarak dünyanın
 
 ### Örnek 3
 
-Türkiye Cumhuriyet Merkez Bankasının toplam rezervleri, 11 Aralık haftasında 4 milyar 52 milyon dolar artış gösterdi.  
-  
-• Toplam rezerv 144 milyar 301 milyon dolara çıktı  
-  
-(Bigpara, Habertürk)
-
-<img src="3.png" width="420">
-
----
-
-### Atlandı: Bir meslek grubu için yeşil pasaport teklifi
-Neden: siyasi: farklı çizgide 2 kaynak veya ajansta resmi açıklama yok
-
-### Atlandı: Çevre Bakanlığı 498 personel alacak
-Neden: denetçi reddetti: Siyaset kuralı: Devlet kurumu (Bakanlık) geçtiği için haber siyasi kapsamdadır ve bakanlıklara yönelik haberler yasaktır.
-
-### Örnek 4
-
-Avrupa Merkez Bankası, yılın son toplantısında üç temel politika faizini 25'er baz puan artırdı.  
-  
-• Mevduat faizi yüzde 2,75'e yükseldi  
-  
-(AA, Bloomberght)
-
-<img src="4.png" width="420">
-
----
-
-### Örnek 5
-
-Günaydın ☀️ 17 Aralık Perşembe  
-  
-• Dolar: 51,31 TL  
-• Euro: 54,86 TL  
-• Gram altın: 6.054 TL  
-• Benzin (İst.): 74,79 TL  
-  
-Hava: İstanbul 7°, Ankara 0°, İzmir 10°  
-(TCMB, Truncgil, Opet, MET Norway)
-
-<img src="5.png" width="420">
-
----
-
-### Örnek 6
-
 Günün özeti | 17 Aralık  
   
-Bugün Türkiye'de öne çıkan 4 olay 👇
+Bugün Türkiye'de öne çıkan 1 olay 👇
 
-<img src="6.png" width="420">
+<img src="3.png" width="420">
 
 ---
