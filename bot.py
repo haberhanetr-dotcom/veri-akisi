@@ -249,14 +249,15 @@ def haberleri_topla():
     for ad, cizgi, url in KAYNAKLAR:
         try:
             n = 0
-            for e in feedparser.parse(cek(url)).entries[:40]:
+            girdiler = feedparser.parse(cek(url)).entries
+            for e in girdiler[:40]:
                 t = e.get("published_parsed") or e.get("updated_parsed")
                 if not t or not -900 < simdi - calendar.timegm(t) < 6 * 3600:
                     continue
                 hepsi.append(dict(kaynak=ad, cizgi=cizgi, t=calendar.timegm(t),
                     baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450]))
                 n += 1
-            print(f"  {ad}: {n} taze haber")
+            print(f"  {ad}: {n} taze haber" + (f" (akışta {len(girdiler)} kayıt var)" if n == 0 else ""))
         except Exception as ex:
             print(f"  {ad}: OKUNAMADI ({hata_ozeti(ex)})")
     hepsi.sort(key=lambda x: -x["t"])
@@ -271,20 +272,35 @@ def haberleri_topla():
     return hepsi
 
 # ---------- yapay zeka ----------
-def gemini(istem):
-    for deneme in range(3):
+YEDEK_MODEL = os.getenv("GEMINI_YEDEK_MODEL") or "gemini-3.8-flash"
+
+def gemini_cagri(model, istem, bekle):
+    """Gecici hatada (429/500/503) bekleyip tekrar dener. Basarisiz olursa RuntimeError."""
+    for deneme in range(len(bekle) + 1):
         GEMINI["sayi"] += 1
         r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120,
             json={"contents": [{"parts": [{"text": istem}]}],
                   "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
-        if r.status_code in (429, 500, 503) and deneme < 2:
-            time.sleep(10); continue
+        if r.status_code in (429, 500, 503) and deneme < len(bekle):
+            print(f"  Gemini {model}: HTTP {r.status_code}, {bekle[deneme]} sn sonra yeniden denenecek ({deneme + 1}/{len(bekle)})")
+            time.sleep(bekle[deneme]); continue
         if r.status_code != 200:
-            raise RuntimeError(f"Gemini hata {r.status_code}: {r.text[:400]}")
+            raise RuntimeError(f"Gemini hata {r.status_code} ({model}): {r.text[:300]}")
         p = r.json()["candidates"][0]["content"]["parts"]
         return json.loads("".join(x.get("text", "") for x in p if not x.get("thought")))
+
+def gemini(istem):
+    try:
+        return gemini_cagri(MODEL, istem, (10, 20, 40, 60))
+    except RuntimeError as ex:
+        if YEDEK_MODEL == MODEL or not re.search(r"hata (429|500|503)", str(ex)): raise
+        print(f"  Ana model yanıt vermedi, yedek model deneniyor: {YEDEK_MODEL}")
+        try:
+            return gemini_cagri(YEDEK_MODEL, istem, (10, 20))
+        except RuntimeError as ex2:
+            raise RuntimeError(f"{ex} | yedek: {ex2}")
 
 KURALLAR = """
 - Yalnızca verilen kaynak metinlerindeki bilgiyi kullan. Rakam, isim, neden, sonuç UYDURMA.
@@ -538,6 +554,42 @@ def depremler(d, test, rapor):
 def tl(x, hane=2):
     return f"{x:,.{hane}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
+def sade(t):
+    return str(t).lower().translate(str.maketrans("ığüşöçİ", "igusoci")).replace("i̇", "i")
+
+def fiyat(x):
+    """'6.543,21' / '6543.21' / 6543.21 -> float"""
+    if isinstance(x, (int, float)): return float(x)
+    ham = re.sub(r"[^\d.,]", "", str(x))
+    if "," in ham: ham = ham.replace(".", "").replace(",", ".")
+    return float(ham)
+
+def altin_bul(j):
+    """Yanit sozlugunde gram altini bulur; anahtar adi 'Gram Altın', 'gram-altin' ya da 'GRA' olabilir."""
+    for k, v in j.items():
+        if not isinstance(v, dict): continue
+        ad = sade(k) + " " + sade(v.get("Name") or v.get("name") or "")
+        if ("gram" in ad and "alt" in ad and "has" not in ad and "ceyrek" not in ad) or sade(k) == "gra":
+            for alan in ("Selling", "Satış", "Satis", "Buying", "Alış", "Alis"):
+                if v.get(alan) not in (None, ""):
+                    return fiyat(v[alan])
+    return None
+
+def gram_altin():
+    for url in ("https://finans.truncgil.com/v4/today.json", "https://finans.truncgil.com/v3/today.json",
+                "https://finans.truncgil.com/today.json"):
+        ek = url.split("/")[-2] if url.count("/") > 3 else "eski"
+        j = None
+        try:
+            j = json.loads(cek(url))
+            v = altin_bul(j)
+            if v is None: raise KeyError("gram altın bulunamadı; anahtarlar: " + ", ".join(list(j)[:12]))
+            if not 1000 < v < 100000: raise ValueError(v)
+            return v
+        except Exception as ex:
+            print(f"  Altın ({ek}): OKUNAMADI ({hata_ozeti(ex)})")
+    return None
+
 def sabah_verileri():
     satirlar, kaynaklar = [], []
     try:
@@ -557,13 +609,8 @@ def sabah_verileri():
         except Exception as ex2:
             del satirlar[:]
             print(f"  Döviz yedeği: OKUNAMADI ({hata_ozeti(ex2)})")
-    try:
-        g = json.loads(cek("https://finans.truncgil.com/today.json"))["Gram Altın"]
-        ham = str(g.get("Satış") or g["Alış"]).replace("TL", "").strip()
-        v = float(ham.replace(".", "").replace(",", ".")) if "," in ham else float(ham)
-        if not 1000 < v < 100000: raise ValueError(ham)
-        satirlar.append(f"Gram altın: {tl(v, 0)} TL"); kaynaklar.append("Truncgil")
-    except Exception as ex: print(f"  Altın: OKUNAMADI ({hata_ozeti(ex)})")
+    v = gram_altin()
+    if v: satirlar.append(f"Gram altın: {tl(v, 0)} TL"); kaynaklar.append("Truncgil")
     try:
         j = json.loads(cek("https://api.opet.com.tr/api/fuelprices/prices?ProvinceCode=34&IncludeAllProducts=true"))
         v = next(float(x["amount"]) for x in j[0]["prices"] if "kurşunsuz" in x["productName"].lower())
@@ -690,7 +737,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 5")
+    print("bot sürümü: 6")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
