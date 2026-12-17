@@ -581,6 +581,12 @@ def haber_turu(d, test, rapor):
     try:
         eski = [g for g in d["gecmis"] if g.get("tur") != "sabit"]
         adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"])
+        if not adaylar and not eski:  # gecmis bosken hic aday cikmamasi beklenmez: bir kez daha sor
+            print("Gemini boş liste döndürdü, bir kez daha deneniyor.")
+            time.sleep(5)
+            adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"])
+        print(f"Gemini aday sayısı: {len(adaylar)} ({len(haberler)} haber içinden)")
+        if not adaylar: rapor.append(f"### Haber adayı yok\nGemini {len(haberler)} haber içinden seçim yapmadı.\n")
         if not test: d["gorulen"] = [anahtar(x) for x in haberler]
         adaylar.sort(key=lambda a: -a.get("puan", 0))
         sayi, bu_tur = 0, []
