@@ -1,4 +1,4 @@
-# Test: 17.12.2026 16:38 (hiçbir şey paylaşılmadı)
+# Test: 17.12.2026 16:42 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
@@ -15,7 +15,7 @@ DEPREM | Balıkesir Sındırgı
 ---
 
 ### Haber adayı yok
-Gemini 219 haber içinden seçim yapmadı.
+Gemini 218 haber içinden seçim yapmadı.
 
 ### Örnek 2
 
