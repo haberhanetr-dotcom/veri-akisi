@@ -1,0 +1,39 @@
+name: HaberHane
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "2-59/5 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: haberhane
+jobs:
+  calis:
+    if: github.event_name == 'workflow_dispatch' || vars.MOD == 'canli'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install feedparser requests pillow
+      - run: curl -sSfL -o font.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+      - run: python bot.py
+        env:
+          MOD: ${{ vars.MOD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          for x in durum.json onizleme; do [ -e "$x" ] && git add "$x"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "durum"
+          git pull --rebase
+          git push
