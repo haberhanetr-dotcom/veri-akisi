@@ -10,11 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 TR = timezone(timedelta(hours=3))
 MOD = (os.getenv("MOD") or "test").strip().lower()
 MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
-GUNLUK_TAVAN = int(os.getenv("GUNLUK_TAVAN") or 30)
+GUNLUK_TAVAN = int(os.getenv("GUNLUK_TAVAN") or 6)
 BUFFER_AYLIK_TAVAN = 950
-TUR_BASI = 3
+TUR_BASI = 1
+MIN_ARALIK_SN = 2 * 3600 # iki haber paylaşımı arası en az 2 saat
 ACIL_PUAN = 9            # bu puan ve ustu "buyuk haber"
-NORMAL_TAVAN = 22        # siradan haberler icin gunluk hak
+NORMAL_TAVAN = 6         # siradan haberler icin gunluk hak
 SABIT_HAK = 2            # sabah postu + gunun ozeti; kalan haklar son dakika ve deprem icin
 GEMINI_GUNLUK_TAVAN = 470
 GEMINI = {"sayi": 0}
@@ -284,14 +285,20 @@ def haberleri_topla():
 YEDEK_MODEL = os.getenv("GEMINI_YEDEK_MODEL") or "gemini-3.8-flash"
 
 def gemini_cagri(model, istem, bekle):
-    """Gecici hatada (429/500/503) bekleyip tekrar dener. Basarisiz olursa RuntimeError."""
+    """Gecici hatada (429/500/503/Timeout/JSON) bekleyip tekrar dener. Basarisiz olursa RuntimeError."""
     for deneme in range(len(bekle) + 1):
         GEMINI["sayi"] += 1
-        r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120,
-            json={"contents": [{"parts": [{"text": istem}]}],
-                  "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
+        try:
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120,
+                json={"contents": [{"parts": [{"text": istem}]}],
+                      "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
+        except requests.Timeout as ex:
+            if deneme < len(bekle):
+                print(f"  Gemini {model}: zaman aşımı ({type(ex).__name__}), {bekle[deneme]} sn sonra yeniden denenecek ({deneme + 1}/{len(bekle)})")
+                time.sleep(bekle[deneme]); continue
+            raise RuntimeError(f"Gemini hata Timeout ({model}): {type(ex).__name__}: {str(ex)[:120]}")
         if r.status_code in (429, 500, 503) and deneme < len(bekle):
             print(f"  Gemini {model}: HTTP {r.status_code}, {bekle[deneme]} sn sonra yeniden denenecek ({deneme + 1}/{len(bekle)})")
             time.sleep(bekle[deneme]); continue
@@ -310,7 +317,7 @@ def gemini(istem):
     try:
         return gemini_cagri(MODEL, istem, (10, 20, 40, 60))
     except RuntimeError as ex:
-        if YEDEK_MODEL == MODEL or not re.search(r"hata (429|500|503|JSON)", str(ex)): raise
+        if YEDEK_MODEL == MODEL or not re.search(r"hata (429|500|503|JSON|Timeout)", str(ex)): raise
         print(f"  Ana model yanıt vermedi, yedek model deneniyor: {YEDEK_MODEL}")
         try:
             return gemini_cagri(YEDEK_MODEL, istem, (10, 20))
@@ -435,13 +442,14 @@ def kelimeler(s):
     return {w[:5] for w in re.findall(r"\w+", s.lower()) if len(w) >= 4} - GENEL
 
 def ayni_olay(a, b):
-    """Modelin ayni olayi iki ayri aday olarak vermesini yakalar (ortak haber id'si veya cok benzer metin)."""
+    """Modelin ayni olayi iki ayri aday olarak vermesini veya gecmiste paylasilan bir olayi tekrar etmesini yakalar."""
     if set(a.get("ids", [])) & set(b.get("ids", [])): return True
     ka = kelimeler(a.get("baslik", "") + " " + a.get("metin", ""))
     kb = kelimeler(b.get("baslik", "") + " " + b.get("metin", ""))
     ortak = len(ka & kb)
-    ayni_vurgu = a.get("vurgu") and a.get("vurgu", "").lower() == b.get("vurgu", "").lower()
+    ayni_vurgu = a.get("vurgu") and b.get("vurgu") and a.get("vurgu", "").lower() == b.get("vurgu", "").lower()
     if ayni_vurgu and ortak >= 2: return True
+    if ortak >= 2 and min(len(ka), len(kb)) > 0 and (ortak / min(len(ka), len(kb))) >= 0.45: return True
     return ortak >= max(3, min(len(ka), len(kb)) // 3)
 
 # ---------- paylasim ----------
@@ -534,9 +542,13 @@ def bugunku(d):
     bas = datetime.now(TR).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
     return [g for g in d["gecmis"] if g["t"] >= bas]
 
+def son_haber_zamani(d):
+    haberler = [g["t"] for g in d["gecmis"] if g.get("tur") != "sabit" and g.get("tur") != "deprem"]
+    return max(haberler) if haberler else 0
+
 def yer_var(d, acil):
     b = [g for g in bugunku(d) if g.get("tur") != "sabit"]
-    if len(b) >= GUNLUK_TAVAN - SABIT_HAK: return False
+    if len(b) >= GUNLUK_TAVAN: return False
     return acil or sum(not g.get("acil") for g in b) < NORMAL_TAVAN
 
 def yayinla(d, test, rapor, metin, ciz, kayit):
@@ -586,6 +598,7 @@ def depremler(d, test, rapor):
         yayinla(d, test, rapor, metin, lambda yol: gorsel_uret(h, ["AFAD"], yol, t),
                 dict(t=time.time(), baslik=f"{yer}: {buy} büyüklüğünde deprem", kategori="acil",
                      siyasi=False, acil=True, tur="deprem", puan=8 if m < 5 else 10))
+        if not test: break # tek turda en fazla 1 deprem
 
 # ---------- sabah postu ----------
 def tl(x, hane=2):
@@ -726,6 +739,11 @@ def aday_sorunu(h):
 
 def haber_turu(d, test, rapor):
     if not test and not yer_var(d, True): return print("Günlük haber hakkı doldu.")
+    if not test:
+        son_t = son_haber_zamani(d)
+        kalan = MIN_ARALIK_SN - (time.time() - son_t)
+        if son_t and kalan > 0:
+            return print(f"Son haber paylaşımından bu yana 2 saat geçmedi (kalan: {round(kalan / 60)} dk).")
     print("Kaynaklar taranıyor:")
     haberler = haberleri_topla()
     if not haberler: raise RuntimeError("Hiç taze haber okunamadı.")
@@ -767,6 +785,9 @@ def haber_turu(d, test, rapor):
             if any(ayni_olay(h, x) for x in bu_tur):
                 print(f'ATLANDI [{h.get("baslik")}] -> bu turda aynı olay zaten işlendi')
                 continue
+            if any(ayni_olay(h, x) for x in eski):
+                print(f'ATLANDI [{h.get("baslik")}] -> geçmişte aynı olay zaten paylaşıldı')
+                continue
             neden = kod_kontrolu(h, ilgili, [g for g in bugunku(d) if g.get("tur") != "sabit"])
             if not neden:
                 bu_tur.append(h)  # kod kontrolunu gecen aday: ayni olayin ikinci surumu bir daha denenmez
@@ -782,7 +803,8 @@ def haber_turu(d, test, rapor):
             metin = ("SON DAKİKA | " if sd else "") + h["metin"].strip() + f"\n\n({', '.join(kaynaklar[:2])})"
             g = dict(h, kategori="acil", ust="SON DAKİKA") if sd else h
             yayinla(d, test, rapor, metin, lambda yol: gorsel_uret(g, kaynaklar, yol),
-                    dict(t=time.time(), baslik=h["baslik"], kategori=h["kategori"], acil=acil, puan=h.get("puan", 0),
+                    dict(t=time.time(), baslik=h["baslik"], metin=h["metin"], vurgu=h["vurgu"],
+                         ids=h.get("ids", []), kategori=h["kategori"], acil=acil, puan=h.get("puan", 0),
                          siyasi=bool(h.get("siyasi") or h["kategori"] == "siyaset")))
             sayi += 1
     finally:
@@ -792,7 +814,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 12")
+    print("bot sürümü: 14")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
