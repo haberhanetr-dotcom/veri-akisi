@@ -1,4 +1,4 @@
-# Test: 17.12.2026 16:33 (hiçbir şey paylaşılmadı)
+# Test: 17.12.2026 16:38 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
@@ -14,15 +14,19 @@ DEPREM | Balıkesir Sındırgı
 
 ---
 
+### Haber adayı yok
+Gemini 219 haber içinden seçim yapmadı.
+
 ### Örnek 2
 
 Günaydın ☀️ 17 Aralık Perşembe  
   
 • Dolar: 51,31 TL  
 • Euro: 54,86 TL  
+• Benzin (İst.): 74,79 TL  
   
 Hava: İstanbul 8°, Ankara 2°, İzmir 11°  
-(TCMB, MET Norway)
+(TCMB, Opet, MET Norway)
 
 <img src="2.png" width="420">
 
