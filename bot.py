@@ -257,7 +257,13 @@ def haberleri_topla():
                 hepsi.append(dict(kaynak=ad, cizgi=cizgi, t=calendar.timegm(t),
                     baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450]))
                 n += 1
-            print(f"  {ad}: {n} taze haber" + (f" (akışta {len(girdiler)} kayıt var)" if n == 0 else ""))
+            ek = ""
+            if n == 0:
+                ts = [calendar.timegm(x.get("published_parsed") or x.get("updated_parsed")) for x in girdiler
+                      if x.get("published_parsed") or x.get("updated_parsed")]
+                ek = f" (akışta {len(girdiler)} kayıt var; " + (
+                    f"en yeni kayıt {round((simdi - max(ts)) / 60)} dk önce)" if ts else "kayıtlarda tarih yok)")
+            print(f"  {ad}: {n} taze haber{ek}")
         except Exception as ex:
             print(f"  {ad}: OKUNAMADI ({hata_ozeti(ex)})")
     hepsi.sort(key=lambda x: -x["t"])
@@ -313,6 +319,9 @@ KURALLAR = """
 - SİYASET ÇOK SIKI: yalnızca kesinleşmiş olay veya resmi açıklama, düz haber dili.
   Cumhurbaşkanı, hükümet, iktidar partileri, bakanlar, yetkililer, yargı, ordu veya emniyete yönelik
   eleştiri, suçlama, iddia, protesto, yolsuzluk, soruşturma söylentisi, muhalefetin suçlamaları HİÇ paylaşılmaz.
+  İSTİSNA: Merkez bankalarının (TCMB, AMB, Fed, İngiltere Merkez Bankası) ve istatistik kurumlarının (TÜİK vb.)
+  faiz kararı, rezerv, enflasyon gibi RESMİ EKONOMİ VERİSİ duyurusu siyaset sayılmaz, ekonomi haberidir
+  (kategori=ekonomi, siyasi=false). Yorum, eleştiri veya hükümet politikası değerlendirmesi karışırsa istisna geçerli olmaz.
   Hakaret sayılabilecek tek kelime olmaz. Siyasetçi, parti, devlet kurumu ya da yargı geçen her haber kategori=siyaset
   veya siyasi=true sayılır.
 - HAVA: Meteoroloji'nin turuncu veya kırmızı uyarıları paylaşılır; yalnızca sarı uyarı paylaşılmaz.
@@ -355,6 +364,9 @@ JSON listesi döndür (uygun yoksa []). Her öğe:
 def denetle(h, kaynak_metni):
     c = gemini(f"""Bir haber hesabının yayın öncesi hukuk ve doğruluk denetçisisin. Varsayılan cevabın RET.
 Post yalnızca aşağıdaki kuralların tamamına uyuyor VE içindeki her bilgi kaynak metinlerinde açıkça varsa onayla.
+Denetim konuların: (1) bilgi kaynakta var mı, (2) yasaklı konu veya siyaset kuralı ihlali var mı. Cümle sırası, üslup ve
+"ilk cümle" biçimi senin konun DEĞİL, bunlar yüzünden reddetme. Reddedersen ihlal edilen kuralı ve postun hangi ifadesini
+somut yaz; "emin değilim" ya da "ek doğrulama gerekir" gerekçe sayılmaz.
 KURALLAR:{KURALLAR}
 KAYNAK METİNLERİ:
 {kaynak_metni}
@@ -737,7 +749,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 6")
+    print("bot sürümü: 7")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
