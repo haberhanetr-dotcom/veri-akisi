@@ -584,10 +584,12 @@ def haber_turu(d, test, rapor):
     try:
         eski = [g for g in d["gecmis"] if g.get("tur") != "sabit"]
         adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"])
-        if not adaylar and not eski:  # gecmis bosken hic aday cikmamasi beklenmez: bir kez daha sor
-            print("Gemini boş liste döndürdü, bir kez daha deneniyor.")
-            time.sleep(5)
-            adaylar = sec_ve_yaz(haberler[::3], eski + d["reddedilen"])  # ikinci denemede daha kisa, karisik liste
+        if test and not adaylar:  # testte bos cevap: listeyi uc parcaya bolup sirayla sor
+            for i in range(3):
+                print(f"Gemini boş liste döndürdü, kısa listeyle deneniyor ({i + 1}/3).")
+                time.sleep(5)
+                adaylar = sec_ve_yaz(haberler[i::3], eski + d["reddedilen"])
+                if adaylar: break
         print(f"Gemini aday sayısı: {len(adaylar)} ({len(haberler)} haber içinden)")
         if not adaylar: rapor.append(f"### Haber adayı yok\nGemini {len(haberler)} haber içinden seçim yapmadı.\n")
         if not test: d["gorulen"] = [anahtar(x) for x in haberler]
@@ -628,6 +630,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
+    print("bot sürümü: 4")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
