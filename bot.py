@@ -340,10 +340,12 @@ KURALLAR = """
   Okul tatili yalnızca valilik veya resmi makam açıkladıysa paylaşılır; "tatil olabilir" haberi paylaşılmaz.
 - DEPREM: büyüklük/yer duyurusu ayrıca AFAD verisinden paylaşılıyor, bunu haber olarak seçme.
   Resmi hasar veya can kaybı açıklaması gibi yeni gelişmeler seçilebilir.
-- İlk cümle en çarpıcı bilgiyi doğrudan söyler; "üst sıralarda yer aldı" gibi dolaylı ifade kullanma.
-  Örnek: "Türkiye 2025'te dünyanın en çok turist ağırlayan 4. ülkesi oldu."
 - Para, sayı ve oran birimiyle birlikte yazılır (milyar dolar, milyon avro, yüzde, kişi). Birim kaynakta nasılsa öyle.
 - Emin değilsen paylaşma.
+"""
+
+USLUP = """- İlk cümle en çarpıcı bilgiyi doğrudan söyler; "üst sıralarda yer aldı" gibi dolaylı ifade kullanma.
+  Örnek: "Türkiye 2025'te dünyanın en çok turist ağırlayan 4. ülkesi oldu."
 """
 
 def sec_ve_yaz(haberler, gecmis):
@@ -359,7 +361,7 @@ hemen her zaman vardır; bunları bul. Kurallar aynen geçerli: uygun olmayan ha
 Puanla: kaç kaynak veriyor, ne kadar hızlı yayılıyor, kaç kişiyi etkiliyor, ne kadar merak uyandırıyor.
 Aynı olayı anlatan bütün haberlerin id'lerini birlikte ver. Daha önce paylaşılanları tekrar seçme
 (yalnızca önemli yeni gelişme ya da resmi yalanlama/düzeltme varsa seç).
-KURALLAR:{KURALLAR}
+KURALLAR:{KURALLAR}{USLUP}
 DAHA ÖNCE PAYLAŞILANLAR:
 {eski}
 
@@ -402,7 +404,9 @@ def kod_kontrolu(h, ilgili, bugun):
     if re.search(r"https?://|www\.|@|#", h["metin"]): return "link/etiket var"
     if len(h["metin"]) > 250: return "çok uzun"
     rakam = lambda s: set(re.findall(r"\d+", re.sub(r"(?<=\d)[.,](?=\d)", "", s)))
-    fazla = rakam(cikti) - rakam(ham)
+    yuvarlak = " ".join(f"{int(a) + int(b) / 1000:.1f}".replace(".", ",")   # 144 milyar 301 milyon = 144,3 milyar
+                        for a, b in re.findall(r"(\d+) milyar (\d{1,3}) milyon", ham.lower()))
+    fazla = rakam(cikti) - rakam(ham) - rakam(yuvarlak)
     if fazla: return f"kaynakta olmayan rakam: {sorted(fazla)}"
     if re.fullmatch(r"[\d.,\s]+", h["vurgu"].strip()): return "vurgu birimsiz rakam"
     norm = lambda t: t.lower().replace("euro", "avro").replace("€", "avro").replace("$", "dolar")
@@ -768,7 +772,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 9")
+    print("bot sürümü: 10")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
