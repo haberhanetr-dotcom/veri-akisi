@@ -269,6 +269,9 @@ def sec_ve_yaz(haberler, gecmis):
     eski = "\n".join(f'- {g["baslik"]}' for g in gecmis[-120:]) or "(yok)"
     return gemini(f"""Sen HaberHane adlı tarafsız Türkçe haber hesabının editörüsün. Saat: {datetime.now(TR):%d.%m.%Y %H:%M}.
 Aşağıdaki taze haberlerden şu an ülkenin konuştuğu EN FAZLA 6 olayı seç. Konu sınırı yok.
+Liste genişse kurallara uyan olaylar (ekonomi verisi, resmi duyuru, spor sonucu, teknoloji, dünya, yaşam)
+hemen her zaman vardır; bunları bul. Kurallar aynen geçerli: uygun olmayan haberi sayı doldurmak için seçme.
+"Emin değilsen paylaşma" tek tek haberler içindir, bütün listeyi boş bırakma gerekçesi değildir.
 "ŞU AN ÇOK ARANIYOR" işaretliler halkın o an merak ettiği konulardır; büyük sitelerde olmasa da öncelik ver.
 İşaret tek başına doğrulama değildir, arama terimindeki iddiayı bilgi olarak yazma.
 Puanla: kaç kaynak veriyor, ne kadar hızlı yayılıyor, kaç kişiyi etkiliyor, ne kadar merak uyandırıyor.
@@ -584,7 +587,7 @@ def haber_turu(d, test, rapor):
         if not adaylar and not eski:  # gecmis bosken hic aday cikmamasi beklenmez: bir kez daha sor
             print("Gemini boş liste döndürdü, bir kez daha deneniyor.")
             time.sleep(5)
-            adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"])
+            adaylar = sec_ve_yaz(haberler[::3], eski + d["reddedilen"])  # ikinci denemede daha kisa, karisik liste
         print(f"Gemini aday sayısı: {len(adaylar)} ({len(haberler)} haber içinden)")
         if not adaylar: rapor.append(f"### Haber adayı yok\nGemini {len(haberler)} haber içinden seçim yapmadı.\n")
         if not test: d["gorulen"] = [anahtar(x) for x in haberler]
