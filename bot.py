@@ -252,9 +252,12 @@ def haberleri_topla():
             girdiler = feedparser.parse(cek(url)).entries
             for e in girdiler[:40]:
                 t = e.get("published_parsed") or e.get("updated_parsed")
-                if not t or not -900 < simdi - calendar.timegm(t) < 6 * 3600:
+                if not t: continue
+                ts = calendar.timegm(t)
+                if -3.5 * 3600 < simdi - ts < -3600: ts -= 3 * 3600   # yerel saat UTC diye yazilmis (CNN Turk gibi)
+                if not -900 < simdi - ts < 6 * 3600:
                     continue
-                hepsi.append(dict(kaynak=ad, cizgi=cizgi, t=calendar.timegm(t),
+                hepsi.append(dict(kaynak=ad, cizgi=cizgi, t=ts,
                     baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450]))
                 n += 1
             ek = ""
@@ -294,14 +297,20 @@ def gemini_cagri(model, istem, bekle):
             time.sleep(bekle[deneme]); continue
         if r.status_code != 200:
             raise RuntimeError(f"Gemini hata {r.status_code} ({model}): {r.text[:300]}")
-        p = r.json()["candidates"][0]["content"]["parts"]
-        return json.loads("".join(x.get("text", "") for x in p if not x.get("thought")))
+        try:
+            p = r.json()["candidates"][0]["content"]["parts"]
+            return json.loads("".join(x.get("text", "") for x in p if not x.get("thought")))
+        except (ValueError, KeyError, IndexError) as ex:   # bozuk/kesik JSON ya da bos aday
+            if deneme < len(bekle):
+                print(f"  Gemini {model}: bozuk yanıt ({type(ex).__name__}), 5 sn sonra yeniden denenecek ({deneme + 1}/{len(bekle)})")
+                time.sleep(5); continue
+            raise RuntimeError(f"Gemini hata JSON ({model}): {type(ex).__name__}: {str(ex)[:120]}")
 
 def gemini(istem):
     try:
         return gemini_cagri(MODEL, istem, (10, 20, 40, 60))
     except RuntimeError as ex:
-        if YEDEK_MODEL == MODEL or not re.search(r"hata (429|500|503)", str(ex)): raise
+        if YEDEK_MODEL == MODEL or not re.search(r"hata (429|500|503|JSON)", str(ex)): raise
         print(f"  Ana model yanıt vermedi, yedek model deneniyor: {YEDEK_MODEL}")
         try:
             return gemini_cagri(YEDEK_MODEL, istem, (10, 20))
@@ -749,7 +758,7 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 7")
+    print("bot sürümü: 8")
     d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
