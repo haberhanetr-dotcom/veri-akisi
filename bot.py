@@ -3,14 +3,31 @@ import calendar, hashlib, html, json, os, re, sys, time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote_plus
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date
 import feedparser, requests
 from PIL import Image, ImageDraw, ImageFont
 
 TR = timezone(timedelta(hours=3))
 MOD = (os.getenv("MOD") or "test").strip().lower()
 MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
-GUNLUK_TAVAN = int(os.getenv("GUNLUK_TAVAN") or 6)
+
+# Zaman penceresi (TR saati) ve kademeli yayın tablosu
+AKTIF_BAS = int(os.getenv("AKTIF_BAS") or 7)
+AKTIF_SON = int(os.getenv("AKTIF_SON") or 24)
+BASLANGIC_TARIHI = (os.getenv("BASLANGIC_TARIHI") or "2026-12-17").strip()
+KADEME_TABLOSU = (
+    (3, 6, 180, 1),
+    (7, 8, 140, 1),
+    (13, 12, 95, 2),
+    (20, 16, 70, 2),
+    (29, 21, 50, 2),
+    (99999, 26, 40, 2),
+)
+
+_ENV_TAVAN = (os.getenv("GUNLUK_TAVAN") or "").strip()
+GUNLUK_TAVAN_OVERRIDE = int(_ENV_TAVAN) if _ENV_TAVAN.isdigit() else None
+GUNLUK_TAVAN = GUNLUK_TAVAN_OVERRIDE if GUNLUK_TAVAN_OVERRIDE is not None else 6
+
 BUFFER_AYLIK_TAVAN = 950
 TUR_BASI = 1
 MIN_ARALIK_SN = 2 * 3600 # iki haber paylaşımı arası en az 2 saat
@@ -20,6 +37,33 @@ SABIT_HAK = 2            # sabah postu + gunun ozeti; kalan haklar son dakika ve
 GEMINI_GUNLUK_TAVAN = 470
 GEMINI = {"sayi": 0}
 X_KULLANICI = "HaberHane_TR"
+
+def aktif_pencere_icinde(simdi=None):
+    saat = (simdi or datetime.now(TR)).hour
+    return AKTIF_BAS <= saat < AKTIF_SON
+
+def kademe_bilgisi(bugun=None):
+    bugun_dt = bugun or datetime.now(TR).date()
+    try:
+        bas_dt = datetime.strptime(BASLANGIC_TARIHI, "%Y-%m-%d").date()
+    except ValueError:
+        bas_dt = date(2026, 12, 17)
+    gun_no = max(1, (bugun_dt - bas_dt).days + 1)
+    tavan, aralik_dk, acil_slot = KADEME_TABLOSU[-1][1], KADEME_TABLOSU[-1][2], KADEME_TABLOSU[-1][3]
+    for ust_gun, g_tavan, g_aralik, g_acil in KADEME_TABLOSU:
+        if gun_no <= ust_gun:
+            tavan, aralik_dk, acil_slot = g_tavan, g_aralik, g_acil
+            break
+    if GUNLUK_TAVAN_OVERRIDE is not None:
+        tavan = GUNLUK_TAVAN_OVERRIDE
+    normal_alan = max(0, tavan - SABIT_HAK)
+    return {
+        "gun_no": gun_no,
+        "gunluk_tavan": tavan,
+        "normal_alan": normal_alan,
+        "normal_aralik_sn": aralik_dk * 60,
+        "esnek_acil_slot": acil_slot,
+    }
 
 # (ad, cizgi, rss). Calismayan adres atlanir, gunlukte gorunur.
 KAYNAKLAR = [
@@ -381,6 +425,7 @@ JSON listesi döndür (uygun yoksa []). Her öğe:
 {{"ids":[...], "puan":1-10, "kategori":"ekonomi|siyaset|acil|asayis|egitim|saglik|spor|teknoloji|magazin|dunya|yasam",
 "siyasi":true/false, "resmi_aciklama":true/false,
 "son_dakika":true yalnızca az önce olmuş, ülke çapında çok büyük bir olaysa; aksi halde false,
+"gelisme":true yalnızca daha önce paylaşılan bir olayın yeni/önemli gelişmesi ise; aksi halde false,
 "baslik":"görsel için en çok 70 karakter", "vurgu":"görselde dev yazılacak rakam VE BİRİMİ (örn. '144,3 MİLYAR DOLAR', '%4', '62 MİLYON ZİYARETÇİ') ya da 1-2 kelime, en çok 22 karakter; birimsiz çıplak rakam yazma",
 "metin":"X postu: tek net cümle, gerekirse boş satır ve '• ' ile en çok 3 madde, en çok 235 karakter, kaynak/link/hashtag/@ yazma"}}""")
 
@@ -441,9 +486,10 @@ GENEL = {"merke", "banka", "faiz", "faizi", "yüzde", "polit", "temel", "puan", 
 def kelimeler(s):
     return {w[:5] for w in re.findall(r"\w+", s.lower()) if len(w) >= 4} - GENEL
 
-def ayni_olay(a, b):
-    """Modelin ayni olayi iki ayri aday olarak vermesini veya gecmiste paylasilan bir olayi tekrar etmesini yakalar."""
-    if set(a.get("ids", [])) & set(b.get("ids", [])): return True
+def ayni_olay(a, b, ayni_tur=False):
+    """Modelin ayni olayi iki ayri aday olarak vermesini veya gecmiste paylasilan bir olayi tekrar etmesini yakalar.
+    ids kesişimi yalnızca aynı taramada (ayni_tur=True) geçerlidir."""
+    if ayni_tur and (set(a.get("ids", [])) & set(b.get("ids", []))): return True
     ka = kelimeler(a.get("baslik", "") + " " + a.get("metin", ""))
     kb = kelimeler(b.get("baslik", "") + " " + b.get("metin", ""))
     ortak = len(ka & kb)
@@ -522,6 +568,7 @@ def durum_oku():
     d.setdefault("gecmis", []); d.setdefault("buffer_istek", []); d.setdefault("depremler", [])
     d["gecmis"] = [g for g in d["gecmis"] if g["t"] > time.time() - 3 * 86400]
     d["buffer_istek"] = [t for t in d["buffer_istek"] if t > time.time() - 30 * 86400]
+    d["_tur_paylasti"] = False
     return d
 
 def gemini_butcesi(d):
@@ -536,7 +583,8 @@ def anahtar(h):
     return hashlib.sha1(h["baslik"].encode()).hexdigest()[:12]
 
 def durum_yaz(d):
-    with open("durum.json", "w") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    temiz = {k: v for k, v in d.items() if not str(k).startswith("_")}
+    with open("durum.json", "w") as f: json.dump(temiz, f, ensure_ascii=False, indent=1)
 
 def bugunku(d):
     bas = datetime.now(TR).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
@@ -546,13 +594,22 @@ def son_haber_zamani(d):
     haberler = [g["t"] for g in d["gecmis"] if g.get("tur") != "sabit" and g.get("tur") != "deprem"]
     return max(haberler) if haberler else 0
 
-def yer_var(d, acil):
+def son_kategori(d):
+    gecmis = d.get("gecmis") or []
+    return gecmis[-1].get("kategori", "") if gecmis else ""
+
+def yer_var(d, acil, kademe=None):
+    k = kademe or kademe_bilgisi()
     b = [g for g in bugunku(d) if g.get("tur") != "sabit"]
-    if len(b) >= GUNLUK_TAVAN: return False
-    return acil or sum(not g.get("acil") for g in b) < NORMAL_TAVAN
+    if len(b) >= k["gunluk_tavan"]: return False
+    if acil:
+        return True
+    return sum(not g.get("acil") for g in b) < k["normal_alan"]
 
 def yayinla(d, test, rapor, metin, ciz, kayit):
     """ciz(yol) gorseli uretir. Test modunda sadece onizleme yazar."""
+    if not test and d.get("_tur_paylasti"):
+        return
     if test:
         n = len(d["gecmis"]) + 1
         ciz(f"onizleme/{n}.png")
@@ -567,12 +624,16 @@ def yayinla(d, test, rapor, metin, ciz, kayit):
     d["gecmis"].append(kayit); durum_yaz(d)
     try:
         Buffer(d).gonder(metin, url)
+        d["_tur_paylasti"] = True
     finally:
         durum_yaz(d)
     print(f'PAYLAŞILDI: {kayit["baslik"]}')
 
 # ---------- deprem: dogrudan AFAD, yapay zeka yok ----------
 def depremler(d, test, rapor):
+    if not test and d.get("_tur_paylasti"):
+        return
+    kademe = kademe_bilgisi()
     simdi = datetime.now(timezone.utc)
     bicim = "%Y-%m-%dT%H:%M:%S"
     geri = timedelta(days=7) if test else timedelta(minutes=90)
@@ -585,7 +646,7 @@ def depremler(d, test, rapor):
     for k in kayitlar[:1] if test else reversed(kayitlar):
         kimlik, m = str(k["eventID"]), float(k["magnitude"])
         if kimlik in d["depremler"]: continue
-        if m < 5 and (not yer_var(d, True) or sum(g.get("tur") == "deprem" for g in bugunku(d)) >= 6):
+        if m < 5 and (not yer_var(d, True, kademe) or sum(g.get("tur") == "deprem" for g in bugunku(d)) >= 6):
             continue
         t = datetime.strptime(k["date"][:19], bicim).replace(tzinfo=timezone.utc).astimezone(TR)  # AFAD UTC verir
         yer = " ".join(x for x in (k.get("province"), k.get("district")) if x) or k["location"]
@@ -698,6 +759,8 @@ AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kası
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
 
 def sabah_postu(d, test, rapor):
+    if not test and d.get("_tur_paylasti"):
+        return
     z = datetime.now(TR)
     if not test and (not 8 <= z.hour < 11 or d.get("sabah") == str(z.date())): return
     satirlar, hava, ozel, kaynaklar = sabah_verileri()
@@ -714,6 +777,8 @@ def sabah_postu(d, test, rapor):
 
 # ---------- gunun ozeti ----------
 def gunun_ozeti(d, test, rapor):
+    if not test and d.get("_tur_paylasti"):
+        return
     z = datetime.now(TR)
     zamani = z.hour == 23 or (z.hour == 22 and z.minute >= 45)
     if not test and (not zamani or d.get("ozet") == str(z.date())): return
@@ -738,12 +803,14 @@ def aday_sorunu(h):
     return None
 
 def haber_turu(d, test, rapor):
-    if not test and not yer_var(d, True): return print("Günlük haber hakkı doldu.")
-    if not test:
-        son_t = son_haber_zamani(d)
-        kalan = MIN_ARALIK_SN - (time.time() - son_t)
-        if son_t and kalan > 0:
-            return print(f"Son haber paylaşımından bu yana 2 saat geçmedi (kalan: {round(kalan / 60)} dk).")
+    if not test and d.get("_tur_paylasti"):
+        return
+    kademe = kademe_bilgisi()
+    pencere_ici = aktif_pencere_icinde()
+    if not test and not yer_var(d, True, kademe): return print("Günlük haber hakkı doldu.")
+    son_t = son_haber_zamani(d)
+    kalan = kademe["normal_aralik_sn"] - (time.time() - son_t)
+    normal_uygun = pencere_ici and (not son_t or kalan <= 0) and yer_var(d, False, kademe)
     print("Kaynaklar taranıyor:")
     haberler = haberleri_topla()
     if not haberler: raise RuntimeError("Hiç taze haber okunamadı.")
@@ -772,20 +839,33 @@ def haber_turu(d, test, rapor):
                 print(f"ATLANDI [bozuk aday] -> {sorun}")
                 rapor.append(f"### Atlandı: bozuk aday\nNeden: {sorun}\n")
             else: saglam.append(a)
-        adaylar = saglam
-        adaylar.sort(key=lambda a: -a.get("puan", 0))
+        son_kat = son_kategori(d)
+        adaylar = sorted(
+            saglam,
+            key=lambda a: -(float(a.get("puan", 0)) - (1.0 if son_kat and a.get("kategori") == son_kat else 0.0)),
+        )
         sayi, bu_tur = 0, []
         for h in adaylar:
+            if not test and d.get("_tur_paylasti"): break
             if sayi >= (6 if test else TUR_BASI): break
             ilgili = [x for x in haberler if x["id"] in h.get("ids", [])]
             kaynaklar = sorted({x["kaynak"] for x in ilgili})
             sd = bool(h.get("son_dakika") is True and h.get("puan", 0) >= ACIL_PUAN and len(kaynaklar) >= 2)
             acil = sd or h.get("puan", 0) >= ACIL_PUAN
-            if not test and not yer_var(d, acil): continue
-            if any(ayni_olay(h, x) for x in bu_tur):
+            if not test:
+                if not acil and not normal_uygun:
+                    if not pencere_ici:
+                        print(f"ATLANDI [{h.get('baslik')}] -> aktif saat penceresi dışında ({AKTIF_BAS}-{AKTIF_SON})")
+                    elif not yer_var(d, False, kademe):
+                        print(f"ATLANDI [{h.get('baslik')}] -> günlük normal alan doldu")
+                    else:
+                        print(f"ATLANDI [{h.get('baslik')}] -> normal aralık bekleniyor (kalan: {round(kalan / 60)} dk)")
+                    continue
+                if not yer_var(d, acil, kademe): continue
+            if any(ayni_olay(h, x, ayni_tur=True) for x in bu_tur):
                 print(f'ATLANDI [{h.get("baslik")}] -> bu turda aynı olay zaten işlendi')
                 continue
-            if any(ayni_olay(h, x) for x in eski):
+            if any(ayni_olay(h, x, ayni_tur=False) for x in eski):
                 print(f'ATLANDI [{h.get("baslik")}] -> geçmişte aynı olay zaten paylaşıldı')
                 continue
             neden = kod_kontrolu(h, ilgili, [g for g in bugunku(d) if g.get("tur") != "sabit"])
@@ -800,7 +880,14 @@ def haber_turu(d, test, rapor):
                 print(f'ATLANDI [{h.get("baslik")}] -> {neden}')
                 rapor.append(f'### Atlandı: {h.get("baslik")}\nNeden: {neden}\n')
                 continue
-            metin = ("SON DAKİKA | " if sd else "") + h["metin"].strip() + f"\n\n({', '.join(kaynaklar[:2])})"
+            govde = h["metin"].strip()
+            if sd:
+                onek = "SON DAKİKA | "
+            elif h.get("gelisme") is True and not govde.startswith("SON DAKİKA |"):
+                onek = "GELİŞME | "
+            else:
+                onek = ""
+            metin = onek + govde + f"\n\n({', '.join(kaynaklar[:2])})"
             g = dict(h, kategori="acil", ust="SON DAKİKA") if sd else h
             yayinla(d, test, rapor, metin, lambda yol: gorsel_uret(g, kaynaklar, yol),
                     dict(t=time.time(), baslik=h["baslik"], metin=h["metin"], vurgu=h["vurgu"],
@@ -814,12 +901,15 @@ def main():
     if MOD not in ("test", "canli"):
         return print(f"MOD={MOD}: bot kapalı.")
     test = MOD == "test"
-    print("bot sürümü: 14")
-    d = {"gecmis": [], "buffer_istek": [], "depremler": []} if test else durum_oku()
+    kademe = kademe_bilgisi()
+    print(f"bot sürümü: 15 (gün {kademe['gun_no']}, tavan {kademe['gunluk_tavan']}, normal {kademe['normal_alan']})")
+    d = {"gecmis": [], "buffer_istek": [], "depremler": [], "_tur_paylasti": False} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
     # Bir bolum hata verirse digerleri yine calisir. Deprem her zaman ilk.
     for bolum in (depremler, haber_turu, sabah_postu, gunun_ozeti):
+        if not test and d.get("_tur_paylasti"):
+            break
         try:
             bolum(d, test, rapor)
         except Exception as ex:
