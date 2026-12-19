@@ -259,6 +259,15 @@
    "kategori": "yasam",
    "siyasi": false,
    "tur": "sabit"
+  },
+  {
+   "t": 1797714864.2102098,
+   "baslik": "Muğla Fethiye: 4,0 büyüklüğünde deprem",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -286,11 +295,13 @@
   1797659308.4056282,
   1797664482.1527646,
   1797671102.7504504,
-  1797710037.428389
+  1797710037.428389,
+  1797714864.8264992
  ],
  "depremler": [
   "737721",
-  "737729"
+  "737729",
+  "737777"
  ],
  "gemini": {
   "gun": "2026-12-19",
