@@ -234,6 +234,15 @@
    "acil": true,
    "puan": 9,
    "siyasi": true
+  },
+  {
+   "t": 1797664480.9008684,
+   "baslik": "Muğla Datça: 4,0 büyüklüğünde deprem",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -258,9 +267,12 @@
   1797639816.3177397,
   1797653022.6706119,
   1797657249.814453,
-  1797659308.4056282
+  1797659308.4056282,
+  1797664482.1527646
  ],
- "depremler": [],
+ "depremler": [
+  "737721"
+ ],
  "gemini": {
   "gun": "2026-12-18",
   "sayi": 36
