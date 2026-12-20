@@ -295,6 +295,13 @@
    "acil": true,
    "puan": 9,
    "siyasi": false
+  },
+  {
+   "t": 1797742850.0040796,
+   "baslik": "Sabah postu",
+   "kategori": "yasam",
+   "siyasi": false,
+   "tur": "sabit"
   }
  ],
  "buffer_istek": [
@@ -325,7 +332,8 @@
   1797710037.428389,
   1797714864.8264992,
   1797716645.3967083,
-  1797723080.686989
+  1797723080.686989,
+  1797742850.7029135
  ],
  "depremler": [
   "737721",
@@ -335,13 +343,9 @@
  ],
  "gemini": {
   "gun": "2026-12-19",
-  "sayi": 27
+  "sayi": 29
  },
  "reddedilen": [
-  {
-   "t": 1797731851.0258138,
-   "baslik": "Suç örgütü elebaşı Lider Camgöz Türkiye'ye getirildi"
-  },
   {
    "t": 1797733831.1009665,
    "baslik": "Suç örgütü elebaşı Lider Camgöz Arjantin'den Türkiye'ye getirildi"
@@ -357,9 +361,16 @@
   {
    "t": 1797738587.57363,
    "baslik": "Meteoroloji ve AKOM'dan İstanbul dahil birçok il için uyarı"
+  },
+  {
+   "t": 1797742841.4488738,
+   "baslik": "Van'da görevli asker şehit oldu"
   }
  ],
  "gorulen": [
+  "c46b5f9d42d6",
+  "bf46f11b3f90",
+  "3ff6321f74f7",
   "967c0203c46d",
   "08cb91c4dc37",
   "cbe7ac0fb356",
@@ -368,7 +379,10 @@
   "759b06dea704",
   "cf61f979957b",
   "c5ff5b557d59",
-  "3120c48bca6c",
+  "f9588ba890fb",
+  "0054df6cbf52",
+  "90ce58f28208",
+  "21b46fc2df4b",
   "552f0b8f4aa5",
   "0cf2f95a591a",
   "1981e1e812e8",
@@ -378,33 +392,53 @@
   "2a08ff502efc",
   "fe892c02c431",
   "ec66d0333b32",
+  "bd375b2deb60",
   "4fa4384676fb",
   "554620a6a303",
-  "af3fda7844f0",
   "4bb07880b400",
   "3c8df4dde183",
   "156869fe710a",
-  "dab92d63f01f",
-  "68b5b3c3f919",
-  "ae9cacbce9e7",
-  "30699f549a4c",
+  "e6c827b40430",
+  "7881f1bbb3c1",
   "5e68fcee3584",
-  "d498785b1109",
   "1456af64972f",
+  "d498785b1109",
   "ad5e183eced8",
+  "bee3cdabfa9b",
+  "d3f92629f814",
+  "e96c41579741",
+  "8aaf421c0873",
+  "e65c98495055",
+  "ac8d434aed8f",
+  "6c526a713e7b",
+  "31ce250a23d5",
+  "58c8cea0b27d",
+  "9eae9f9271d8",
+  "da225ff5f11e",
+  "44e51c7b0532",
+  "21a8a1fa1a10",
+  "bf7c8fc335d3",
+  "3944bf8c4b6b",
   "2b1437ac5e6d",
   "f09ad8c37b36",
+  "580297febc9c",
+  "690f1df7042c",
   "8a69c13aa2ec",
-  "c8d3221d0b99",
-  "31ce250a23d5",
+  "d70295cc4e1d",
+  "37d025e14033",
+  "f3a5ba4ef266",
   "c70b6560ede5",
   "289512d4a3fc",
-  "6c526a713e7b",
+  "12445ddd4c18",
+  "f588637c690f",
+  "25a54b250bd3",
+  "26612dc81a97",
+  "77d0f267abd2",
+  "c6d21355531a",
+  "32a14079139f",
+  "1890eb113051",
+  "47706d85b6a4",
   "fdcb4254b161",
-  "2e65c7e1c6d9",
-  "c72dd3ecfe29",
-  "7b21c40240bc",
-  "bee3cdabfa9b",
   "c588dce3e7af",
   "2b325d21db97",
   "ffdb21b90d9b",
@@ -413,6 +447,7 @@
   "b8d918b5b571",
   "d185e4530881",
   "af1cf6d9e75f",
+  "a11d9980ff8f",
   "0cc3bebfb8f5",
   "e32652a2a648",
   "95e26b449fce",
@@ -431,7 +466,6 @@
   "c60f05e72b61",
   "d57a1e371ec4",
   "2197fab9531a",
-  "5f954cd5cf7d",
   "17c9ebb42738",
   "2bfbcefee48a",
   "484187a3806d",
@@ -461,6 +495,7 @@
   "482c447d3590",
   "f322b81a5b31",
   "440d40a703b8",
+  "22b94a581484",
   "3214a4655c4e",
   "9529426ef085",
   "db96fa659a95",
@@ -469,18 +504,10 @@
   "27805c9e033a",
   "532b754e1ce5",
   "72417f4bf389",
-  "5c3e149843d3",
-  "3944bf8c4b6b",
-  "9d177aeda4c2",
-  "a8ed86e8020c",
-  "bf7c8fc335d3",
-  "a3ac4a4e0369",
-  "0c1ececd010f",
-  "c10c6e01f5f0",
-  "29139e343655"
+  "5c3e149843d3"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
  "ozet": "2026-12-19",
- "sabah": "2026-12-19"
+ "sabah": "2026-12-20"
 }
