@@ -1,12 +1,12 @@
-# Test: 17.12.2026 17:52 (hiçbir şey paylaşılmadı)
+# Test: 21.12.2026 17:40 (hiçbir şey paylaşılmadı)
 
 ### Örnek 1
 
-DEPREM | Balıkesir Sındırgı  
+DEPREM | Van Muradiye  
   
-• Büyüklük: 4,0  
-• Derinlik: 7,0 km  
-• Saat: 17.36  
+• Büyüklük: 5,4  
+• Derinlik: 13,7 km  
+• Saat: 15.40  
   
 İlk verilerdir, güncellenebilir. (AFAD)
 
@@ -14,26 +14,36 @@ DEPREM | Balıkesir Sındırgı
 
 ---
 
+### Atlandı: Van Muradiye'de 5,4 büyüklüğünde deprem
+Neden: denetçi reddetti: DEPREM kuralı: Büyüklük/yer duyurusu AFAD verisinden ayrıca paylaşılıyor, bunu haber olarak seçme.
+
+### Atlandı: 7 faili meçhul dosya yeniden açıldı
+Neden: denetçi reddetti: Siyaset yasağı kuralı ihlali: Adalet Bakanlığı gibi devlet kurumlarının adı geçen ve yargı/soruşturma süreci içeren haberlerde 'siyasi=true' kuralı geçerlidir ve bu tür içerikler siyaset yasağı kapsamında reddedilir.
+
 ### Örnek 2
 
-Avrupa Merkez Bankası, yılın son toplantısında üç temel politika faizini 25'er baz puan artırdı.  
+Toplam sanayi üretici fiyat endeksi kasımda aylık bazda yüzde 0,7, yıllık bazda ise yüzde 29,03 artış kaydetti.  
   
-• Mevduat faizi yüzde 2,75'e yükseldi  
-• Refinansman faizi yüzde 2,90 oldu  
-  
-(Anadolu Ajansı, Bloomberght)
+(Habertürk)
 
 <img src="2.png" width="420">
 
 ---
 
+### Atlandı: Kuzey Marmara Otoyolu'nda zincirleme kaza
+Neden: denetçi reddetti: Yaralı sayısı konusunda kaynaklar çelişmektedir; CNN Türk, TRT Haber ve Sözcü 11 kişi yaralandı derken, Cumhuriyet ve BirGün 12 kişi yaralandı demektedir. 'Doğrulanmamış iddia' kuralı ihlal edilmiştir.
+
+### Atlandı: Gürbulak Gümrük Kapısı'nda uyuşturucu operasyonu
+Neden: asayiş: tek kaynak
+
+### Atlandı: BAE'de kamyon ile otobüs çarpıştı
+Neden: denetçi reddetti: Kaynak metninde yer alan 31 yaralı bilgisi postta eksik bırakıldığı ve eksik bilgi aktarıldığı için doğruluk kuralına uymuyor.
+
 ### Örnek 3
 
-Birleşmiş Milletler Dünya Turizm Örgütü verilerine göre Türkiye, 2025 yılında 62 milyon uluslararası turist ağırladı.  
+Bilim insanları, erken gelişim sürecinde DNA'sının yüzde 61'ini sistematik olarak silen ancak tam genomunu yalnızca iki hücrede koruyan sıra dışı bir solucan keşfetti.  
   
-• Dünya genelinde 4. sırada yer aldı  
-  
-(Habertürk)
+(ScienceDaily)
 
 <img src="3.png" width="420">
 
@@ -41,9 +51,15 @@ Birleşmiş Milletler Dünya Turizm Örgütü verilerine göre Türkiye, 2025 y�
 
 ### Örnek 4
 
-Türkiye Cumhuriyet Merkez Bankasının toplam rezervleri, 11 Aralık haftasında bir önceki haftaya göre 4 milyar 52 milyon dolar arttı.  
+Günaydın ☀️ 21 Aralık Pazartesi  
   
-(Habertürk)
+• Dolar: 51,44 TL  
+• Euro: 55,00 TL  
+• Gram altın: 5.997 TL  
+• Benzin (İst.): 74,79 TL  
+  
+Hava: İstanbul 14°, Ankara 6°, İzmir 16°  
+(TCMB, Truncgil, Opet, MET Norway)
 
 <img src="4.png" width="420">
 
@@ -51,49 +67,10 @@ Türkiye Cumhuriyet Merkez Bankasının toplam rezervleri, 11 Aralık haftasınd
 
 ### Örnek 5
 
-Avrupa Komisyonu, bağımlılık yaratan tasarım özellikleri ve Dijital Hizmetler Yasası'nı ihlal ettiği gerekçesiyle TikTok'a 1,91 milyar avro ceza verdi.  
+Günün özeti | 21 Aralık  
   
-(AA, Ekonomim)
+Bugün Türkiye'de öne çıkan 3 olay 👇
 
 <img src="5.png" width="420">
-
----
-
-### Atlandı: Kredi kartı bahşişlerine vergi hazırlığı
-Neden: denetçi reddetti: Siyaset ve ekonomi kuralı ihlali: Maliye ve Meclis gibi devlet kurumlarını/süreçlerini içeren, henüz kesinleşmemiş bir hazırlık/iddia haberi yer almaktadır.
-
-### Örnek 6
-
-İstanbul Büyükşehir Belediyesi Meclisinde alınan kararla kentteki boş mezar yeri ücretleri 13 bin 713 lira ile 428 bin 97 lira arasında değişti.  
-  
-(AA, Sözcü)
-
-<img src="6.png" width="420">
-
----
-
-### Örnek 7
-
-Günaydın ☀️ 17 Aralık Perşembe  
-  
-• Dolar: 51,31 TL  
-• Euro: 54,86 TL  
-• Gram altın: 6.063 TL  
-• Benzin (İst.): 74,79 TL  
-  
-Hava: İstanbul 7°, Ankara 0°, İzmir 10°  
-(TCMB, Truncgil, Opet, MET Norway)
-
-<img src="7.png" width="420">
-
----
-
-### Örnek 8
-
-Günün özeti | 17 Aralık  
-  
-Bugün Türkiye'de öne çıkan 5 olay 👇
-
-<img src="8.png" width="420">
 
 ---
