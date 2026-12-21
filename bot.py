@@ -51,7 +51,7 @@ ILGINC_GUNLUK_TAVAN = 2
 ILGINC_IZ_TTL_SN = 14 * 86400
 ILGINC_VIDEO_AKTIF = (os.getenv("ILGINC_VIDEO_AKTIF") or "0").strip() in ("1", "true", "True", "evet", "acik")
 ILGINC_MEDYA_KAYNAKLAR = {
-    "NASA", "ESA", "ESO", "NOAA", "USGS", "CERN", "NSF", "JAXA", "Smithsonian",
+    "NASA", "ESA", "ESA Exploration", "ESO", "NOAA", "USGS", "CERN", "NSF", "JAXA", "Smithsonian",
     "Nature", "Phys.org", "ScienceDaily", "ScienceDaily Science",
     "Quanta", "BBC Science", "The Guardian Science", "Guinness",
 }
@@ -139,11 +139,12 @@ CIZGI = {a: c for a, c, _ in KAYNAKLAR}
 # İlginç katmanı güvenilir kaynakları (tek kaynak kabul; topluluk/video yalnızca radar, otomatik yayın yok)
 ILGINC_KAYNAKLAR = [
     ("NASA", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
-    ("ESA", "https://www.esa.int/rssfeed/Our_Activities/Space_News"),
+    ("ESA", "https://www.esa.int/rss/earth-observation-programmes.rss"),
+    ("ESA Exploration", "https://www.esa.int/rss/human-and-robotic-exploration.rss"),
     ("ESO", "https://www.eso.org/public/news/feed/"),
     ("NOAA", "https://www.noaa.gov/news/feed"),
     ("USGS", "https://www.usgs.gov/news/all/feed"),
-    ("CERN", "https://home.cern/news/rss"),
+    ("CERN", "https://home.cern/api/news/news/feed.rss"),
     ("NSF", "https://new.nsf.gov/rss/rss_www_news.xml"),
     ("Nature", "https://www.nature.com/nature.rss"),
     ("Phys.org", "https://phys.org/rss-feed/"),
@@ -151,7 +152,7 @@ ILGINC_KAYNAKLAR = [
     ("ScienceDaily Science", "https://www.sciencedaily.com/rss/top/science.xml"),
     ("Quanta", "https://www.quantamagazine.org/feed/"),
     ("BBC Science", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
-    ("The Guardian Science", "https://www.theguardian.com/science/rss"),
+    # ("The Guardian Science", "https://www.theguardian.com/science/rss"),  # GitHub IP HTTP 403
     ("Guinness", "https://www.guinnessworldrecords.com/news/rss"),
 ]
 ILGINC_IZINLI_ADLAR = {ad for ad, _ in ILGINC_KAYNAKLAR} | {"AA", "TRT Haber", "DHA", "İHA", "BBC Türkçe", "DW Türkçe"}
@@ -692,7 +693,10 @@ def kod_kontrolu(h, ilgili, bugun, nihai_metin=None):
         return f"çok uzun ({x_uzunluk(son_metin)}/{X_KARAKTER_LIMIT})"
     yuvarlak = " ".join(f"{int(a) + int(b) / 1000:.1f}".replace(".", ",")
                         for a, b in re.findall(r"(\d+) milyar (\d{1,3}) milyon", ham.lower()))
-    fazla = rakamlar(cikti) - rakamlar(ham) - rakamlar(yuvarlak)
+    izinli_rakam = rakamlar(ham) | rakamlar(yuvarlak)
+    if h["kategori"] == "ilginc":
+        izinli_rakam |= rakamlar(metrik_cevir(ham))
+    fazla = rakamlar(cikti) - izinli_rakam
     if fazla: return f"kaynakta olmayan rakam: {sorted(fazla)}"
     if re.fullmatch(r"[\d.,\s]+", h["vurgu"].strip()): return "vurgu birimsiz rakam"
     norm = lambda t: t.lower().replace("euro", "avro").replace("€", "avro").replace("$", "dolar")
