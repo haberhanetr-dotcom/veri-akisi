@@ -8,7 +8,7 @@ import feedparser, requests
 from PIL import Image, ImageDraw, ImageFont
 
 TR = timezone(timedelta(hours=3))
-BOT_SURUM = "16 (Aşama 1)"
+BOT_SURUM = "17 (Aşama 2)"
 MOD = (os.getenv("MOD") or "test").strip().lower()
 MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
@@ -18,11 +18,14 @@ AKTIF_SON = int(os.getenv("AKTIF_SON") or 24)
 BASLANGIC_TARIHI = (os.getenv("BASLANGIC_TARIHI") or "2026-12-17").strip()
 KADEME_TABLOSU = (
     (3, 6, 180, 1),
-    (7, 8, 140, 1),
-    (13, 12, 95, 2),
-    (20, 16, 70, 2),
-    (29, 21, 50, 2),
-    (99999, 26, 40, 2),
+    (4, 8, 140, 1),
+    (5, 12, 95, 2),      # 21.12.2026 (bugün)
+    (6, 15, 75, 2),      # 22.12.2026
+    (7, 18, 60, 2),      # 23.12.2026
+    (8, 21, 50, 2),      # 24.12.2026
+    (9, 23, 45, 2),      # 25.12.2026
+    (10, 25, 42, 2),     # 26.12.2026
+    (99999, 28, 38, 2),  # 27.12.2026 ve sonrası
 )
 
 _ENV_TAVAN = (os.getenv("GUNLUK_TAVAN") or "").strip()
@@ -62,6 +65,24 @@ ILGINC_MEDYA_ALANLAR = (
     "guinnessworldrecords.com",
 )
 ILGINC_MAX_GORSEL_BYTE = 8 * 1024 * 1024
+
+# Aşama 2: Seçici ikinci dalga / follow-up ayarları
+TAKIP_AKTIF = (os.getenv("TAKIP_AKTIF") or "1").strip() in ("1", "true", "True", "evet", "acik")
+TAKIP_TTL_SN = int(os.getenv("TAKIP_TTL_SAAT") or 24) * 3600
+TAKIP_MAX_DEVAM = 3
+TAKIP_KATMANLARI = ("resmi_aciklama", "goruntu_hasar", "fiyat_tablo", "tepki", "sonuc_etki")
+TAKIP_TETIK_RE = re.compile(
+    r"\b(?:deprem|afet|yangın|sel|fırtına|patlama|zam|tarife|fiyat|asgari ücret|emekli|"
+    r"faiz|enflasyon|şampiyon|final|derbi|milli takım|rekor|viral|can kaybı|hasar)\b",
+    re.I,
+)
+TAKIP_KATMAN_RE = (
+    ("resmi_aciklama", re.compile(r"\b(?:açıklad|duyurd|bakanlık|valilik|afad|tcmb|tüik|resmî|resmi|sözcü)\b", re.I)),
+    ("goruntu_hasar", re.compile(r"\b(?:görüntü|hasar|enkaz|yıkım|müdahale|ekipler|kurtarma|tahliye|yaralı)\b", re.I)),
+    ("fiyat_tablo", re.compile(r"\b(?:fiyat|tablo|tarife|liste|zam|indirim|kur|altın|akaryakıt|benzin|motorin)\b", re.I)),
+    ("tepki", re.compile(r"\b(?:tepki|eleştir|çağrı|açıklama yaptı|konuştu|değerlendird)\b", re.I)),
+    ("sonuc_etki", re.compile(r"\b(?:sonuç|etki|karar|tamamland|kesint|iptal|ertelend|ulaşım|normal)\b", re.I)),
+)
 
 def aktif_pencere_icinde(simdi=None):
     saat = (simdi or datetime.now(TR)).hour
@@ -521,7 +542,7 @@ USLUP = """- İlk cümle en çarpıcı bilgiyi doğrudan söyler; "üst sıralar
   Örnek: "Türkiye 2025'te dünyanın en çok turist ağırlayan 4. ülkesi oldu."
 """
 
-def sec_ve_yaz(haberler, gecmis, bekleme=None):
+def sec_ve_yaz(haberler, gecmis, bekleme=None, takipler=None):
     liste = "\n".join(f'[{h["id"]}] ({h["kaynak"]}) ' + (f'[ŞU AN ÇOK ARANIYOR: {h["trend"]}] ' if h.get("trend") else "") + f'{h["baslik"]} — {h["ozet"]}' for h in haberler)
     eski = "\n".join(f'- {g["baslik"]}' for g in gecmis[-120:]) or "(yok)"
     bekleme_blok = ""
@@ -529,6 +550,14 @@ def sec_ve_yaz(haberler, gecmis, bekleme=None):
         satirlar = "\n".join(f'- {b.get("baslik", "")}' for b in bekleme[-10:] if b.get("baslik"))
         if satirlar:
             bekleme_blok = f"\nÖNCEKİ TURLARDAN BEKLEYEN İYİ ADAYLAR (hala güncelse değerlendir):\n{satirlar}\n"
+    takip_blok = ""
+    if takipler:
+        t_sat = "\n".join(
+            f'- {t.get("baslik", "")} [kalan: {max(0, TAKIP_MAX_DEVAM - t.get("devam_sayisi", 0))}, işlenen: {", ".join(t.get("islenen_katmanlar", [])) or "yok"}]'
+            for t in takipler[-8:]
+        )
+        if t_sat:
+            takip_blok = f"\nAKTİF TAKİPTEKİ OLAYLAR (yalnızca yeni katman varsa gelisme=true ve takip_katman doldur):\n{t_sat}\n"
     return gemini(f"""Sen HaberHane adlı tarafsız Türkçe haber hesabının editörüsün. Saat: {datetime.now(TR):%d.%m.%Y %H:%M}.
 Aşağıdaki taze haberlerden şu an ülkenin konuştuğu EN FAZLA 6 olayı seç. Konu sınırı yok.
 Liste genişse kurallara uyan olaylar (ekonomi verisi, resmi duyuru, spor sonucu, teknoloji, dünya, yaşam)
@@ -542,7 +571,7 @@ Aynı olayı anlatan bütün haberlerin id'lerini birlikte ver. Daha önce payla
 KURALLAR:{KURALLAR}{USLUP}
 DAHA ÖNCE PAYLAŞILANLAR:
 {eski}
-{bekleme_blok}
+{bekleme_blok}{takip_blok}
 HABERLER:
 {liste}
 
@@ -551,6 +580,7 @@ JSON listesi döndür (uygun yoksa []). Her öğe:
 "siyasi":true/false, "resmi_aciklama":true/false,
 "son_dakika":true yalnızca az önce olmuş, ülke çapında çok büyük bir olaysa; aksi halde false,
 "gelisme":true yalnızca daha önce paylaşılan bir olayın yeni/önemli gelişmesi ise; aksi halde false,
+"takip_katman":"gelisme=true ise resmi_aciklama|goruntu_hasar|fiyat_tablo|tepki|sonuc_etki; değilse boş string",
 "baslik":"görsel için en çok 70 karakter", "vurgu":"görselde dev yazılacak rakam VE BİRİMİ (örn. '144,3 MİLYAR DOLAR', '%4', '62 MİLYON ZİYARETÇİ') ya da 1-2 kelime, en çok 22 karakter; birimsiz çıplak rakam yazma",
 "metin":"X postu: tek net cümle, gerekirse boş satır ve '• ' ile en çok 3 madde, en çok 220 karakter, kaynak/link/hashtag/@ yazma"}}""")
 
@@ -815,11 +845,16 @@ def durum_oku():
     d.setdefault("gonderilen_iz", [])
     d.setdefault("bekleme_listesi", [])
     d.setdefault("ilginc_iz", [])
+    d.setdefault("takipler", [])
     d["gecmis"] = [g for g in d["gecmis"] if g["t"] > simdi - 3 * 86400]
     d["buffer_istek"] = [t for t in d["buffer_istek"] if t > simdi - 30 * 86400]
     d["gonderilen_iz"] = [x for x in d["gonderilen_iz"] if x.get("t", 0) > simdi - 7 * 86400][-500:]
     d["bekleme_listesi"] = [x for x in d["bekleme_listesi"] if x.get("t", 0) > simdi - 12 * 3600][-10:]
     d["ilginc_iz"] = [x for x in d["ilginc_iz"] if x.get("t", 0) > simdi - ILGINC_IZ_TTL_SN][-300:]
+    d["takipler"] = [
+        x for x in d["takipler"]
+        if x.get("bitis_t", 0) > simdi and x.get("devam_sayisi", 0) < TAKIP_MAX_DEVAM
+    ][-25:]
     d["_tur_paylasti"] = False
     return d
 
@@ -935,9 +970,11 @@ def depremler(d, test, rapor):
         )
         h = dict(kategori="acil", ust="DEPREM", vurgu=buy, baslik=yer)
         d["depremler"] = (d["depremler"] + [kimlik])[-300:]
-        yayinla(d, test, rapor, metin, lambda yol: gorsel_uret(h, ["AFAD"], yol, t),
-                dict(t=time.time(), baslik=f"{yer}: {buy} büyüklüğünde deprem", kategori="acil",
-                     siyasi=False, acil=True, tur="deprem", puan=8 if m < 5 else 10))
+        deprem_kayit = dict(t=time.time(), baslik=f"{yer}: {buy} büyüklüğünde deprem", metin=metin, vurgu=buy,
+                            kategori="acil", siyasi=False, acil=True, tur="deprem", puan=8 if m < 5 else 10)
+        yayinla(d, test, rapor, metin, lambda yol: gorsel_uret(h, ["AFAD"], yol, t), deprem_kayit)
+        if not test or d.get("takipler") is not None:
+            takip_ac(d, deprem_kayit, tur="deprem")
         if not test: break
 
 # ---------- sabah postu ----------
@@ -1230,6 +1267,68 @@ def acil_ihtimali_var(haberler, gorulen, simdi=None):
             return True
     return False
 
+# ---------- aşama 2: seçici ikinci dalga / follow-up ----------
+def takip_uygun_mu(h, tur="haber"):
+    if not TAKIP_AKTIF:
+        return False
+    if tur == "deprem":
+        return True
+    puan = float(h.get("puan", 0))
+    if puan >= 8:
+        return True
+    metin = f'{h.get("baslik", "")} {h.get("metin", "")}'
+    return puan >= 7 and (h.get("kategori") in ("acil", "ekonomi", "spor") or bool(TAKIP_TETIK_RE.search(metin)))
+
+def takip_ac(d, h, tur="haber"):
+    if not takip_uygun_mu(h, tur=tur):
+        return False
+    takipler = d.setdefault("takipler", [])
+    if any(ayni_olay(h, t, ayni_tur=False) for t in takipler):
+        return False
+    simdi = time.time()
+    takipler.append({
+        "baslik": h.get("baslik", "")[:100],
+        "metin": h.get("metin", "")[:240],
+        "vurgu": h.get("vurgu", "")[:30],
+        "kategori": h.get("kategori", "yasam"),
+        "puan": h.get("puan", 0),
+        "acilis_t": simdi,
+        "bitis_t": simdi + TAKIP_TTL_SN,
+        "devam_sayisi": 0,
+        "islenen_katmanlar": [],
+    })
+    d["takipler"] = takipler[-25:]
+    return True
+
+def takip_katman_bul(h):
+    secim = (h.get("takip_katman") or "").strip().lower()
+    if secim in TAKIP_KATMANLARI:
+        return secim
+    metin = f'{h.get("baslik", "")} {h.get("metin", "")}'
+    for katman, desen in TAKIP_KATMAN_RE:
+        if desen.search(metin):
+            return katman
+    return "sonuc_etki"
+
+def takip_bul(d, h):
+    simdi = time.time()
+    for t in d.get("takipler", []):
+        if t.get("bitis_t", 0) > simdi and ayni_olay(h, t, ayni_tur=False):
+            return t
+    return None
+
+def takip_kontrol(d, h):
+    """Takip kaydı varsa max 3 devam ve aynı katman tekrar yasağını uygular."""
+    t = takip_bul(d, h)
+    if not t:
+        return True, "", None, ""
+    if t.get("devam_sayisi", 0) >= TAKIP_MAX_DEVAM:
+        return False, "", t, "takip limiti doldu (3/3)"
+    katman = takip_katman_bul(h)
+    if katman in t.get("islenen_katmanlar", []):
+        return False, katman, t, f"takip katmanı zaten işlendi: {katman}"
+    return True, katman, t, ""
+
 def aday_sorunu(h):
     if not isinstance(h, dict): return "aday nesne değil"
     if not isinstance(h.get("kategori"), str) or h["kategori"] not in AD: return f'kategori eksik veya geçersiz: {h.get("kategori")!r}'
@@ -1265,7 +1364,8 @@ def haber_turu(d, test, rapor):
     GEMINI["sayi"] = 0
     try:
         eski = [g for g in d["gecmis"] if g.get("tur") != "sabit"]
-        adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"], bekleme=d.get("bekleme_listesi") if normal_uygun else None)
+        aktif_takipler = [t for t in d.get("takipler", []) if t.get("bitis_t", 0) > time.time() and t.get("devam_sayisi", 0) < TAKIP_MAX_DEVAM] if TAKIP_AKTIF else []
+        adaylar = sec_ve_yaz(haberler, eski + d["reddedilen"], bekleme=d.get("bekleme_listesi") if normal_uygun else None, takipler=aktif_takipler or None)
         if not test and normal_uygun:
             d["bekleme_listesi"] = []
         if test and not adaylar:
@@ -1318,6 +1418,7 @@ def haber_turu(d, test, rapor):
                 continue
             gecmis_eslesme = next((x for x in eski if ayni_olay(h, x, ayni_tur=False)), None)
             gelisme = bool(h.get("gelisme") is True)
+            aktif_takip, takip_katman = None, ""
             if gecmis_eslesme:
                 yeni_rakam = bool(rakamlar(h.get("metin", "")) - rakamlar(gecmis_eslesme.get("metin", "")))
                 yeni_kelime = len(kelimeler(h.get("metin", "")) - kelimeler(gecmis_eslesme.get("metin", "")))
@@ -1325,7 +1426,12 @@ def haber_turu(d, test, rapor):
                 if not (gelisme and yeni_bilgi):
                     print(f'ATLANDI [{h.get("baslik")}] -> geçmişte aynı olay zaten paylaşıldı')
                     continue
-                print(f'GELİŞME KABUL [{h.get("baslik")}] -> yeni bilgi tespit edildi')
+                if TAKIP_AKTIF:
+                    t_ok, takip_katman, aktif_takip, t_neden = takip_kontrol(d, h)
+                    if not t_ok:
+                        print(f'ATLANDI [{h.get("baslik")}] -> {t_neden}')
+                        continue
+                print(f'GELİŞME KABUL [{h.get("baslik")}] -> yeni bilgi' + (f' (katman: {takip_katman})' if takip_katman else ''))
             nihai = nihai_metin_kur(h, kaynaklar, sd=sd, gelisme=gelisme)
             neden = kod_kontrolu(h, ilgili, [g for g in bugunku(d) if g.get("tur") != "sabit"], nihai_metin=nihai)
             if not neden:
@@ -1343,7 +1449,14 @@ def haber_turu(d, test, rapor):
             yayinla(d, test, rapor, nihai, lambda yol: gorsel_uret(g, kaynaklar, yol),
                     dict(t=time.time(), baslik=h["baslik"], metin=h["metin"], vurgu=h["vurgu"],
                          ids=h.get("ids", []), kategori=h["kategori"], acil=acil, puan=h.get("puan", 0),
-                         gelisme=gelisme, siyasi=bool(h.get("siyasi") or h["kategori"] == "siyaset")))
+                         gelisme=gelisme, takip_katman=takip_katman,
+                         siyasi=bool(h.get("siyasi") or h["kategori"] == "siyaset")))
+            if aktif_takip is not None and takip_katman:
+                aktif_takip.setdefault("islenen_katmanlar", []).append(takip_katman)
+                aktif_takip["devam_sayisi"] = aktif_takip.get("devam_sayisi", 0) + 1
+                print(f'TAKİP GÜNCELLENDİ [{aktif_takip["baslik"]}] -> {aktif_takip["devam_sayisi"]}/{TAKIP_MAX_DEVAM} ({takip_katman})')
+            elif not gecmis_eslesme and takip_ac(d, h):
+                print(f'TAKİP AÇILDI [{h["baslik"]}] (TTL {round(TAKIP_TTL_SN / 3600)}s)')
             sayi += 1
     finally:
         if not test: d["gemini"]["sayi"] += GEMINI["sayi"]
@@ -1354,7 +1467,7 @@ def main():
     test = MOD == "test"
     kademe = kademe_bilgisi()
     print(f"bot sürümü: {BOT_SURUM} (gün {kademe['gun_no']}, tavan {kademe['gunluk_tavan']}, normal {kademe['normal_alan']}, ilginc={int(ILGINC_AKTIF)})")
-    d = {"gecmis": [], "buffer_istek": [], "depremler": [], "gonderilen_iz": [], "bekleme_listesi": [], "ilginc_iz": [], "_tur_paylasti": False} if test else durum_oku()
+    d = {"gecmis": [], "buffer_istek": [], "depremler": [], "gonderilen_iz": [], "bekleme_listesi": [], "ilginc_iz": [], "takipler": [], "_tur_paylasti": False} if test else durum_oku()
     rapor, hatalar = [], []
     if test: os.makedirs("onizleme", exist_ok=True)
     # Bir bölüm hata verirse diğerleri yine çalışır. Deprem her zaman ilk.
