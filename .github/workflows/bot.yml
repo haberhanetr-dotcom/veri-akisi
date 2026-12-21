@@ -34,6 +34,8 @@ jobs:
           MOD: ${{ inputs.mod || vars.MOD || 'canli' }}
           ILGINC_AKTIF: ${{ vars.ILGINC_AKTIF || '1' }}
           ILGINC_VIDEO_AKTIF: ${{ vars.ILGINC_VIDEO_AKTIF || '0' }}
+          TAKIP_AKTIF: ${{ vars.TAKIP_AKTIF || '1' }}
+          TAKIP_TTL_SAAT: ${{ vars.TAKIP_TTL_SAAT || '24' }}
           DHA_RSS_URL: ${{ vars.DHA_RSS_URL || '' }}
           IHA_RSS_URL: ${{ vars.IHA_RSS_URL || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
