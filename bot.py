@@ -2,7 +2,7 @@
 import calendar, hashlib, html, json, os, re, sys, time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 from datetime import datetime, timedelta, timezone, date
 import feedparser, requests
 from PIL import Image, ImageDraw, ImageFont
@@ -46,6 +46,22 @@ X_KARAKTER_LIMIT = 280
 ILGINC_AKTIF = (os.getenv("ILGINC_AKTIF") or "0").strip() in ("1", "true", "True", "evet", "acik")
 ILGINC_GUNLUK_TAVAN = 2
 ILGINC_IZ_TTL_SN = 14 * 86400
+ILGINC_VIDEO_AKTIF = (os.getenv("ILGINC_VIDEO_AKTIF") or "0").strip() in ("1", "true", "True", "evet", "acik")
+ILGINC_MEDYA_KAYNAKLAR = {
+    "NASA", "ESA", "ESO", "NOAA", "USGS", "CERN", "NSF", "JAXA", "Smithsonian",
+    "Nature", "Phys.org", "ScienceDaily", "ScienceDaily Science",
+    "Quanta", "BBC Science", "The Guardian Science", "Guinness",
+}
+ILGINC_MEDYA_ALANLAR = (
+    "nasa.gov", "esa.int", "eso.org", "noaa.gov", "usgs.gov",
+    "cern.ch", "home.cern", "nsf.gov", "jaxa.jp", "si.edu", "upload.wikimedia.org",
+    "nature.com", "springernature.com", "phys.org", "b-cdn.net",
+    "sciencedaily.com", "quantamagazine.org",
+    "bbc.co.uk", "bbci.co.uk", "bbc.com",
+    "theguardian.com", "guim.co.uk",
+    "guinnessworldrecords.com",
+)
+ILGINC_MAX_GORSEL_BYTE = 8 * 1024 * 1024
 
 def aktif_pencere_icinde(simdi=None):
     saat = (simdi or datetime.now(TR)).hour
@@ -103,6 +119,11 @@ CIZGI = {a: c for a, c, _ in KAYNAKLAR}
 ILGINC_KAYNAKLAR = [
     ("NASA", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("ESA", "https://www.esa.int/rssfeed/Our_Activities/Space_News"),
+    ("ESO", "https://www.eso.org/public/news/feed/"),
+    ("NOAA", "https://www.noaa.gov/news/feed"),
+    ("USGS", "https://www.usgs.gov/news/all/feed"),
+    ("CERN", "https://home.cern/news/rss"),
+    ("NSF", "https://new.nsf.gov/rss/rss_www_news.xml"),
     ("Nature", "https://www.nature.com/nature.rss"),
     ("Phys.org", "https://phys.org/rss-feed/"),
     ("ScienceDaily", "https://www.sciencedaily.com/rss/strange_offbeat.xml"),
@@ -413,8 +434,10 @@ def ilginc_topla():
                 ts = calendar.timegm(t) if t else simdi
                 if not -900 < simdi - ts < 48 * 3600:
                     continue
+                gorsel_url, video_url = ilginc_medya_bul(ad, e)
                 hepsi.append(dict(kaynak=ad, cizgi="bilim", t=ts,
-                    baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450]))
+                    baslik=temizle(e.get("title"))[:220], ozet=temizle(e.get("summary"))[:450],
+                    gorsel_url=gorsel_url, video_url=video_url))
                 n += 1
             print(f"  [ilginc] {ad}: {n} taze kayıt")
         except Exception as ex:
@@ -1053,6 +1076,52 @@ def gunun_ozeti(d, test, rapor):
             dict(t=time.time(), baslik="Günün özeti", kategori="yasam", siyasi=False, tur="sabit"))
 
 # ---------- ilginç katmanı ----------
+def _izinli_medya_url(url):
+    if not url or not url.startswith("https://"):
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in ILGINC_MEDYA_ALANLAR)
+
+def ilginc_medya_bul(kaynak, entry):
+    """İzinli kamu/açık lisanslı bilim ve uzay kurumlarından (NASA, ESA, ESO, NOAA, USGS, CERN, NSF, JAXA, Smithsonian) görsel/video URL'si çıkarır."""
+    adaylar = []
+    for k in ("media_content", "media_thumbnail", "enclosures"):
+        for item in (entry.get(k) or []):
+            if isinstance(item, dict):
+                adaylar.append((item.get("url") or item.get("href") or "", (item.get("type") or "").lower()))
+    gorsel, video = "", ""
+    for url, tip in adaylar:
+        if not _izinli_medya_url(url):
+            continue
+        yol = urlparse(url).path.lower()
+        if not gorsel and (tip.startswith("image/") or yol.endswith((".jpg", ".jpeg", ".png", ".webp"))):
+            gorsel = url
+        elif not video and (tip == "video/mp4" or yol.endswith(".mp4")):
+            video = url
+    return gorsel, video
+
+def ilginc_gorsel_indir(url, yol):
+    """İzinli açık kaynak görselini indirir, doğrular ve güvenli boyuta getirir."""
+    if not _izinli_medya_url(url):
+        return False
+    try:
+        r = requests.get(url, timeout=15, headers=UA, stream=True)
+        r.raise_for_status()
+        veri = bytearray()
+        for parca in r.iter_content(chunk_size=65536):
+            veri.extend(parca)
+            if len(veri) > ILGINC_MAX_GORSEL_BYTE:
+                return False
+        from io import BytesIO
+        im = Image.open(BytesIO(veri))
+        im = im.convert("RGB")
+        im.thumbnail((1600, 1600))
+        im.save(yol, "PNG", optimize=True)
+        return True
+    except Exception as ex:
+        print(f"  [ilginc] dış görsel indirilemedi ({type(ex).__name__}), tabela görseline dönülüyor")
+        return False
+
 def ilginc_iz_temiz(baslik):
     return hashlib.sha1(re.sub(r"\W+", "", (baslik or "").lower()).encode()).hexdigest()[:14]
 
@@ -1109,7 +1178,18 @@ def ilginc_turu(d, test, rapor):
             h["metin"] = metrik_cevir(h["metin"])
             h["vurgu"] = metrik_cevir(h["vurgu"])
             kaynaklar = sorted({x["kaynak"] for x in ilgili})
+            medya_item = next((x for x in ilgili if x.get("gorsel_url")), None)
+            video_item = next((x for x in ilgili if x.get("video_url")), None)
+            if video_item:
+                durum = "ILGINC_VIDEO_AKTIF=1 ama Buffer video şeması henüz doğrulanmadı" if ILGINC_VIDEO_AKTIF else "ILGINC_VIDEO_AKTIF=0 (önce test videosu gerekli)"
+                print(f"  [ilginc] video adayı ({video_item['kaynak']}): {video_item['video_url']} — {durum}, görsel/tabela ile devam ediliyor.")
+            gorsel_url = medya_item["gorsel_url"] if medya_item else ""
+            gorsel_kaynak = medya_item["kaynak"] if medya_item else ""
             nihai = nihai_metin_kur(h, kaynaklar)
+            if gorsel_kaynak:
+                atif_ek = f"\n(Görsel: {gorsel_kaynak})"
+                if x_uzunluk(nihai + atif_ek) <= X_KARAKTER_LIMIT:
+                    nihai = nihai + atif_ek
             neden = kod_kontrolu(h, ilgili, [g for g in bugunku(d) if g.get("tur") != "sabit"], nihai_metin=nihai)
             if neden:
                 print(f'ATLANDI [ilginç] -> {h["baslik"]}: {neden}')
@@ -1119,7 +1199,11 @@ def ilginc_turu(d, test, rapor):
                 print(f'DRY-RUN [ilginç]: {h["baslik"]} ({", ".join(kaynaklar[:2])})')
                 rapor.append(f'### Dry-Run İlginç: {h["baslik"]}\n\n{nihai}\n')
                 continue
-            yayinla(d, test, rapor, nihai, lambda yol: gorsel_uret(h, kaynaklar, yol),
+            def ciz_ilginc(yol, _url=gorsel_url, _h=h, _k=kaynaklar):
+                if _url and ilginc_gorsel_indir(_url, yol):
+                    return
+                gorsel_uret(_h, _k, yol)
+            yayinla(d, test, rapor, nihai, ciz_ilginc,
                     dict(t=time.time(), baslik=h["baslik"], metin=h["metin"], vurgu=h["vurgu"],
                          ids=h.get("ids", []), kategori="ilginc", acil=False, puan=h.get("puan", 6), siyasi=False))
             break
