@@ -336,6 +336,19 @@
    "acil": true,
    "puan": 9,
    "siyasi": false
+  },
+  {
+   "t": 1797865422.3912728,
+   "baslik": "Kendi DNA'sının Yüzde 61'ini Silen Garip Solucan",
+   "metin": "Bilim insanları, erken gelişim evresinde DNA'sının yaklaşık yüzde 61'ini sistematik olarak silen, ancak tam genomunu yalnızca iki hücrede korumayı başaran olağanüstü bir solucan keşfetti.",
+   "vurgu": "%61 DNA SİLME",
+   "ids": [
+    11
+   ],
+   "kategori": "ilginc",
+   "acil": false,
+   "puan": 10,
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -382,7 +395,8 @@
   1797846671.9340098,
   1797852413.1004956,
   1797858498.9963217,
-  1797862066.9353364
+  1797862066.9353364,
+  1797865423.3463616
  ],
  "depremler": [
   "737721",
@@ -394,14 +408,9 @@
  ],
  "gemini": {
   "gun": "2026-12-21",
-  "sayi": 23
+  "sayi": 35
  },
- "reddedilen": [
-  {
-   "t": 1797852409.4263544,
-   "baslik": "Rekabet Kurumu'ndan Şirketlere 35 Milyar Liralık Ceza"
-  }
- ],
+ "reddedilen": [],
  "gorulen": [
   "280046794553",
   "8b4d6340560d",
@@ -739,5 +748,21 @@
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
  "ozet": "2026-12-20",
- "sabah": "2026-12-21"
+ "sabah": "2026-12-21",
+ "gonderilen_iz": [
+  {
+   "iz": "3a582301b427f843",
+   "t": 1797865423.3457782,
+   "baslik": "Kendi DNA'sının Yüzde 61'ini Silen Garip Solucan"
+  }
+ ],
+ "bekleme_listesi": [],
+ "ilginc_iz": [
+  {
+   "iz": "c8796ba2bfada9",
+   "t": 1797865422.3912709,
+   "baslik": "Scientists discover a bizarre worm that deletes 61% of its own DNA"
+  }
+ ],
+ "takipler": []
 }
