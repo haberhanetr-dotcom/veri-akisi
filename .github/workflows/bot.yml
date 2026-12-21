@@ -22,6 +22,9 @@ jobs:
       - run: python bot.py
         env:
           MOD: ${{ vars.MOD }}
+          ILGINC_AKTIF: ${{ vars.ILGINC_AKTIF || '0' }}
+          DHA_RSS_URL: ${{ vars.DHA_RSS_URL || '' }}
+          IHA_RSS_URL: ${{ vars.IHA_RSS_URL || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
@@ -35,5 +38,10 @@ jobs:
           for x in durum.json onizleme; do [ -e "$x" ] && git add "$x"; done
           git diff --cached --quiet && exit 0
           git commit -m "durum"
-          git pull --rebase
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "git push deneme $i basarisiz, bekleniyor..."
+            sleep $((i * 5))
+          done
+          echo "::error::durum.json push edilemedi; mukerrer paylasim riski!"
+          exit 1
