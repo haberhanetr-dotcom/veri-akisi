@@ -1,19 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1797653021.7350047,
-   "baslik": "Mevduat sigortası üst limiti artırıldı",
-   "metin": "Mevduat sigortası üst limiti 1,6 milyon liraya yükseltildi.",
-   "vurgu": "1,6 MİLYON LİRA",
-   "ids": [
-    30
-   ],
-   "kategori": "ekonomi",
-   "acil": true,
-   "puan": 9,
-   "siyasi": false
-  },
-  {
    "t": 1797657248.709913,
    "baslik": "Sabah postu",
    "kategori": "yasam",
@@ -470,56 +457,90 @@
  ],
  "gemini": {
   "gun": "2026-12-21",
-  "sayi": 92
+  "sayi": 95
  },
- "reddedilen": [],
+ "reddedilen": [
+  {
+   "t": 1797913082.0166004,
+   "baslik": "Kuveyt'teki Üsse Füze ve İHA Saldırısı"
+  }
+ ],
  "gorulen": [
-  "48ed334e567b",
-  "f8c9747a0680",
-  "cd0ecd175b1f",
-  "97bc6cf4d208",
-  "bb643af38424",
-  "15c56071a44c",
-  "a1b6eec0bfc8",
-  "57e82351bee9",
-  "4706cb7692cb",
-  "e74a5644f030",
-  "76cfcb85aa9f",
-  "3bf7bc0fba8b",
-  "f234feba8ffd",
-  "96daf4d13db8",
-  "a56d82e65565",
-  "d829b2e13afd",
-  "1185e7150b97",
-  "169cbc8b8af4",
-  "06636d00ce36",
-  "bdad8e510d40",
-  "2e17424f372d",
-  "9f05e3fa542d",
-  "a8bce6217629",
-  "a6cdf0949db1",
-  "02163e659f62",
-  "e4ebcf94b77e",
-  "b33606a59cd4",
-  "f54fc27685b4",
-  "d8f7af804ff4",
-  "253754692de4",
+  "4bce9ea7afbb",
+  "8ac5796fd70a",
+  "807c5eb505e7",
+  "0485b1562195",
+  "63e27c866243",
+  "6036f15da8c1",
+  "c2527e55e13d",
+  "35b54d48507a",
+  "6c02e6969256",
+  "19ece3db4605",
+  "6b4c636b111c",
+  "6cb79598a5e8",
+  "23444fce3860",
+  "1ea707afc4d3",
+  "cc7662a2879a",
+  "aa18874f0b80",
+  "caed1bea473d",
+  "ca21fae2799b",
+  "9c5b912baa59",
+  "66c14824af9f",
+  "a2a7ca6c4c68",
+  "8a8d87b29043",
+  "6fbeb624548b",
+  "ef3a2be5b61f",
+  "edc9603277ae",
+  "e5d90ec8ffbe",
+  "3fd15b725f7d",
+  "95bf544ada6a",
   "6792d2fa3326",
   "459d216d80c7",
   "857a948f6857",
   "52d7020ea190",
   "21dc95c90667",
   "0b959842c8a6",
-  "52e1bc7210b4",
-  "f8b48acb5ae8",
-  "71786cc0a84b",
+  "846eb3977d7c",
+  "d5dfee71789f",
+  "d035b668f1ec",
+  "34cb544f8866",
+  "3c216fa879d3",
   "b0224cc10926",
-  "fa23eef41e1b",
-  "60b35e00366f",
+  "d52f43c1e554",
+  "887a252d8f27",
   "15896fa4f3e0",
-  "09d4d280581b",
-  "16911788e07b",
+  "60b35e00366f",
+  "81fc6dd622b9",
+  "faa75e4f25ce",
+  "a0d7ba3b84a8",
+  "decafb21dbcd",
+  "2e15df41596e",
   "48fb818a7b4f",
+  "a25de3b9edca",
+  "5defac527fdb",
+  "5d6a003fa25c",
+  "908d480dd3c5",
+  "ca815c2b4e64",
+  "f9f0a45313c9",
+  "78a45c43f86b",
+  "78e8df9c589b",
+  "b26f29c40b39",
+  "1c1a0cd93063",
+  "cd60d7944f23",
+  "b687ceb4caf6",
+  "2cf91dc85c9f",
+  "44e51c7b0532",
+  "2b1437ac5e6d",
+  "c5bedddeb5f1",
+  "fa23eef41e1b",
+  "d07fdff1fc0c",
+  "bd08818cfc18",
+  "364d147a4de9",
+  "74bcf7f93874",
+  "09d4d280581b",
+  "b66ae529a0a9",
+  "16911788e07b",
+  "462a87755d0d",
   "3560c7abe8cb",
   "d940b3263f2c",
   "ad8b1ad7425d",
@@ -537,6 +558,7 @@
   "74c518cff19e",
   "8a7237ff63f9",
   "8ce25d8179e8",
+  "0801ad8da8bb",
   "ecc1225d02a6",
   "c583060a718e",
   "f6cff893cf38",
@@ -551,6 +573,7 @@
   "8565da044b36",
   "e7ab46be3129",
   "3ec7cb13bf53",
+  "127a289def55",
   "6001dde9b119",
   "114097874e85",
   "a4fe6e5464a4",
@@ -619,11 +642,7 @@
   "a8e948cf33bb",
   "a75a5596a211",
   "991806b5dfe4",
-  "6687377e4225",
-  "637e4b2feb98",
-  "acb37a396103",
-  "5f936ceb81a4",
-  "c2f97b86f1dd"
+  "6687377e4225"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -666,58 +685,7 @@
    "baslik": "Fed'den büyük bankalara ek sermaye kararı"
   }
  ],
- "bekleme_listesi": [
-  {
-   "t": 1797891962.124889,
-   "baslik": "Irak'ta araca İHA saldırısı düzenlendi",
-   "puan": 8
-  },
-  {
-   "t": 1797897754.654624,
-   "baslik": "Van'da okul servisinde vurulan 8 yaşındaki çocuk öldü",
-   "puan": 8
-  },
-  {
-   "t": 1797897754.654693,
-   "baslik": "Meteoroloji'den altı şehir için sarı kodlu uyarı",
-   "puan": 8
-  },
-  {
-   "t": 1797904449.1616147,
-   "baslik": "İBB davasında mütalaa açıklandı: 377 yıla kadar hapis istemi",
-   "puan": 10
-  },
-  {
-   "t": 1797904449.1616676,
-   "baslik": "YÖK'ten engelli adaylar için yeni sınav ve kontenjan düzenlemesi",
-   "puan": 8
-  },
-  {
-   "t": 1797904449.1630843,
-   "baslik": "Sağlık Bakanlığı taşra teşkilatına 8 bin 939 işçi alacak",
-   "puan": 8
-  },
-  {
-   "t": 1797904449.16313,
-   "baslik": "Slovakya Türkiye'den 40 adet SUNGUR hava savunma sistemi alacak",
-   "puan": 8
-  },
-  {
-   "t": 1797907125.675504,
-   "baslik": "YÖK engelli adayların sınav ve kontenjan şartlarını değiştirdi",
-   "puan": 8
-  },
-  {
-   "t": 1797907125.6755683,
-   "baslik": "Devlet Arşivleri Başkanlığı 30 sözleşmeli personel alacak",
-   "puan": 8
-  },
-  {
-   "t": 1797907125.6756282,
-   "baslik": "Fed, büyük bankaların ek sermaye gerekliliğini sabitledi",
-   "puan": 8
-  }
- ],
+ "bekleme_listesi": [],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
