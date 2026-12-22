@@ -1,19 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1797639815.319749,
-   "baslik": "Anthropic'in piyasa değeri 2 trilyon doları aştı",
-   "metin": "Claude yapay zeka modellerinin geliştiricisi Anthropic'in piyasa değeri, hisselerindeki yükselişle ilk kez 2 trilyon doların üzerine çıktı.",
-   "vurgu": "2 TRİLYON DOLAR",
-   "ids": [
-    76
-   ],
-   "kategori": "teknoloji",
-   "acil": true,
-   "puan": 9,
-   "siyasi": false
-  },
-  {
    "t": 1797653021.7350047,
    "baslik": "Mevduat sigortası üst limiti artırıldı",
    "metin": "Mevduat sigortası üst limiti 1,6 milyon liraya yükseltildi.",
@@ -402,6 +389,22 @@
    "gelisme": true,
    "takip_katman": "resmi_aciklama",
    "siyasi": true
+  },
+  {
+   "t": 1797901050.3688703,
+   "baslik": "Fed'den büyük bankalara ek sermaye kararı",
+   "metin": "ABD Merkez Bankası Fed, en büyük ve en karmaşık bankalara yönelik ek sermaye gerekliliğinin 2027 sonuna kadar mevcut seviyesinde tutulacağını duyurdu.",
+   "vurgu": "2027 SONUNA KADAR",
+   "ids": [
+    55,
+    61
+   ],
+   "kategori": "ekonomi",
+   "acil": true,
+   "puan": 9,
+   "gelisme": false,
+   "takip_katman": "",
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -454,7 +457,8 @@
   1797877379.8611295,
   1797882897.9778023,
   1797894136.5452127,
-  1797895830.2445886
+  1797895830.2445886,
+  1797901051.1831985
  ],
  "depremler": [
   "737721",
@@ -466,17 +470,9 @@
  ],
  "gemini": {
   "gun": "2026-12-21",
-  "sayi": 86
+  "sayi": 88
  },
  "reddedilen": [
-  {
-   "t": 1797887370.3524404,
-   "baslik": "Konya'da beş katlı bina çöktü"
-  },
-  {
-   "t": 1797889615.0098522,
-   "baslik": "Konya'da 5 Katlı Bina Çöktü"
-  },
   {
    "t": 1797891949.0089486,
    "baslik": "Konya'da bina çöktü: 1 kişi hayatını kaybetti"
@@ -499,12 +495,12 @@
   }
  ],
  "gorulen": [
+  "5d0932580792",
+  "dd867b648b91",
+  "c7aea5cdc531",
   "d829b2e13afd",
   "1185e7150b97",
   "169cbc8b8af4",
-  "a6e17d61b5fe",
-  "05676fa7b3aa",
-  "58284913b168",
   "bdad8e510d40",
   "2e17424f372d",
   "a6167e2948cf",
@@ -514,69 +510,64 @@
   "02163e659f62",
   "e4ebcf94b77e",
   "af6c13615cd6",
+  "f54fc27685b4",
+  "d8f7af804ff4",
+  "253754692de4",
   "503990ba1b03",
-  "0a056f9e870f",
-  "85a81a2b4a10",
+  "75cd234c70f9",
+  "688171014e20",
   "6cec21e8fe09",
   "9d2c76f9282e",
   "10d62c888e34",
+  "535b9529fcc7",
   "218b654264e2",
   "d38bfb9334d1",
   "d40005617840",
-  "f234feba8ffd",
-  "3ec4117b6fa1",
-  "a8964e6c8c14",
-  "2356c6ca513b",
-  "92c820381e60",
-  "96023fe58a0e",
   "6cb79598a5e8",
   "6792d2fa3326",
   "459d216d80c7",
-  "21dc95c90667",
   "52d7020ea190",
-  "92ffd13d4b8d",
+  "21dc95c90667",
+  "0b959842c8a6",
   "3c24deb0b794",
   "1f5632864594",
   "74c6cc011942",
   "f5d3d2b8e094",
-  "4d2adb37ddef",
   "27362f8a9092",
-  "6d4195d51a43",
-  "31417aac2da7",
-  "3e60aaa08845",
-  "83b916dbf88d",
-  "dfc7901c0d56",
+  "4d2adb37ddef",
   "d2bcd908b9c7",
   "cb863b130c83",
-  "d6c3b4455792",
+  "21ed9ef893dc",
   "a75166874a4b",
+  "dfc7901c0d56",
   "af82212f81bc",
   "4e96f2f26152",
-  "ac86f96809e4",
-  "d4654b7511b4",
   "699e7c148c71",
-  "ed23853e045a",
   "dc2e6f4ba7d1",
-  "8320f02804fe",
-  "457075ba377d",
-  "8ed0682e123d",
   "f8b48acb5ae8",
-  "2a0743834f1d",
   "fa490833bd56",
   "71786cc0a84b",
   "aaf10100f333",
   "b0224cc10926",
-  "762ec8880dbc",
-  "c1dd10e18a66",
-  "e8aa1ed1b546",
-  "1919297520bf",
-  "2c4e5f829a38",
+  "6b63a6110dee",
+  "ed86aef6324d",
   "48fb818a7b4f",
+  "67b75873443d",
+  "15896fa4f3e0",
+  "8c0fb122d8dc",
+  "762ec8880dbc",
+  "994fcc6ba6f4",
+  "7954a67fa8b4",
+  "35d7d89b3a51",
+  "c9cbbfdf414c",
+  "23a4b26e2885",
+  "2c4e5f829a38",
+  "c1dd10e18a66",
+  "1919297520bf",
+  "e8aa1ed1b546",
   "660c5bfe0fb9",
   "967e9c99e572",
-  "abbc1bd40d8d",
   "6471352058e8",
-  "7954a67fa8b4",
   "f040d15ba880",
   "30fa6bc6cbe0",
   "0085842d55c6",
@@ -601,15 +592,11 @@
   "8a7237ff63f9",
   "8ce25d8179e8",
   "b1d4180b3daf",
-  "1f3bffc0f1c7",
-  "72acfec4c45c",
+  "a240fdf24f43",
   "4a716a153420",
-  "0c0985b1cb44",
   "d7854874f5ea",
   "5ef96546616a",
-  "dbdf0ba9b060",
   "a8e948cf33bb",
-  "11a16f4f591b",
   "a75a5596a211",
   "991806b5dfe4",
   "6687377e4225",
@@ -691,6 +678,7 @@
   "f1471718f6f2",
   "0aa7402b33ad",
   "bf44e55d44ce",
+  "d4654b7511b4",
   "af353a35a7ae",
   "e4a9d9aa2f5a",
   "0f80ecb7eb8e",
@@ -706,34 +694,7 @@
   "dcf9fa5cf8a3",
   "4cf2a47c2471",
   "af4242edc9e1",
-  "5220942d10f9",
-  "aec421057385",
-  "2cd07082751b",
-  "63fff2088409",
-  "97fa1585b99b",
-  "40c83987a3a4",
-  "429812092a9c",
-  "6876b2f88fd7",
-  "6f330d90e021",
-  "ce7823649622",
-  "b28d94d63858",
-  "c5a355ae3e73",
-  "48e5073245e8",
-  "335d1817ce47",
-  "3a8895ead28a",
-  "ce7c16003dbf",
-  "830c9c106ab2",
-  "639d11b1de92",
-  "1c0d6256c1f6",
-  "24db61ce1c24",
-  "6049f8040778",
-  "5239904da6bf",
-  "678057b7b65f",
-  "43d99c2895f6",
-  "3771feee17d8",
-  "b735a2daee7f",
-  "32883f93a1bd",
-  "f0c5176ae2cc"
+  "5220942d10f9"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -769,19 +730,14 @@
    "iz": "27c0726b270a7fe9",
    "t": 1797895830.2434173,
    "baslik": "Konya'da 6 katlı bina çöktü: 1 kişi hayatını kaybetti"
+  },
+  {
+   "iz": "001fb79f214dc17d",
+   "t": 1797901051.1819375,
+   "baslik": "Fed'den büyük bankalara ek sermaye kararı"
   }
  ],
  "bekleme_listesi": [
-  {
-   "t": 1797887370.3526819,
-   "baslik": "Slovakya Türkiye'den hava savunma sistemi alacak",
-   "puan": 8
-  },
-  {
-   "t": 1797887370.352721,
-   "baslik": "Evlilik kredisinde destek tutarları artırıldı",
-   "puan": 8
-  },
   {
    "t": 1797887370.3527806,
    "baslik": "İBB davasında mütalaa açıklandı",
@@ -869,6 +825,17 @@
    "islenen_katmanlar": [
     "resmi_aciklama"
    ]
+  },
+  {
+   "baslik": "Fed'den büyük bankalara ek sermaye kararı",
+   "metin": "ABD Merkez Bankası Fed, en büyük ve en karmaşık bankalara yönelik ek sermaye gerekliliğinin 2027 sonuna kadar mevcut seviyesinde tutulacağını duyurdu.",
+   "vurgu": "2027 SONUNA KADAR",
+   "kategori": "ekonomi",
+   "puan": 9,
+   "acilis_t": 1797901053.0627277,
+   "bitis_t": 1797987453.0627277,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
   }
  ]
 }
