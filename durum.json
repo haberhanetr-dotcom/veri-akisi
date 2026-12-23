@@ -536,6 +536,17 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798000860.037498,
+   "baslik": "İzmir Dikili: 4,0 büyüklüğünde deprem",
+   "metin": "DEPREM | İzmir Dikili\n\n• Büyüklük: 4,0\n• Derinlik: 15,8 km\n• Saat: 06.49\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,0",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -603,7 +614,8 @@
   1797970712.50885,
   1797979536.9451742,
   1797981491.1959713,
-  1797995400.7328568
+  1797995400.7328568,
+  1798000860.6686306
  ],
  "depremler": [
   "737721",
@@ -611,7 +623,8 @@
   "737777",
   "737783",
   "738095",
-  "738308"
+  "738308",
+  "738661"
  ],
  "gemini": {
   "gun": "2026-12-22",
@@ -915,34 +928,14 @@
    "iz": "41f13c32cbf5c3d9",
    "t": 1797995400.7317698,
    "baslik": "Clint Eastwood Hayatını Kaybetti"
+  },
+  {
+   "iz": "2cdfd31922b40bdb",
+   "t": 1798000860.6672802,
+   "baslik": "İzmir Dikili: 4,0 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [
-  {
-   "t": 1797975025.4859858,
-   "baslik": "Hürmüz Boğazı'nda iki petrol tankeri deniz mayınına çarparak yandı",
-   "puan": 8
-  },
-  {
-   "t": 1797975025.486067,
-   "baslik": "Envanterdeki Kızılelma insansız savaş uçağı sayısı 5'e yükseldi",
-   "puan": 8
-  },
-  {
-   "t": 1797975025.4861698,
-   "baslik": "Fenerbahçe, Ziraat Türkiye Kupası'nda Erzincanspor'u 6-1 yendi",
-   "puan": 7
-  },
-  {
-   "t": 1797977421.8014643,
-   "baslik": "2027 Yılı Noterlik Ücret Tarifesi Yayımlandı",
-   "puan": 7
-  },
-  {
-   "t": 1797992567.6835632,
-   "baslik": "Clint Eastwood Hayatını Kaybetti",
-   "puan": 10
-  },
   {
    "t": 1797992567.683654,
    "baslik": "2027 Yılı Asgari Ücreti Belli Oldu",
@@ -1126,6 +1119,17 @@
    "puan": 10,
    "acilis_t": 1797995402.5689316,
    "bitis_t": 1798081802.5689316,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
+  },
+  {
+   "baslik": "İzmir Dikili: 4,0 büyüklüğünde deprem",
+   "metin": "DEPREM | İzmir Dikili\n\n• Büyüklük: 4,0\n• Derinlik: 15,8 km\n• Saat: 06.49\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,0",
+   "kategori": "acil",
+   "puan": 8,
+   "acilis_t": 1798000861.7963505,
+   "bitis_t": 1798087261.7963505,
    "devam_sayisi": 0,
    "islenen_katmanlar": []
   }
