@@ -1,22 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1797808948.771623,
-   "baslik": "Beşiktaş Sahasında Rizespor'u 3-0 Yendi",
-   "metin": "Trendyol Süper Lig'in 16. haftasında Beşiktaş, evinde Çaykur Rizespor'u 3-0 mağlup etti.\n• Siyah-beyazlılar puanını 35'e yükseltti\n• Liderle fark 4 puana indi",
-   "vurgu": "35 PUAN",
-   "ids": [
-    223,
-    215,
-    218,
-    224
-   ],
-   "kategori": "spor",
-   "acil": true,
-   "puan": 9,
-   "siyasi": false
-  },
-  {
    "t": 1797828584.1163557,
    "baslik": "TMSF, 26 Bin İğ Kapasiteli Ege'deki İplik Tesisini Satışa Çıkardı",
    "metin": "TMSF, Ege bölgesindeki dev iplik tesisinin makinelerini 14,26 milyon TL bedelle ihaleye çıkardı.",
@@ -1268,31 +1252,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798062820.779246,
-   "baslik": "Suudi Arabistan Süper Kupası Al Nassr'ın",
-   "puan": 8
-  },
-  {
-   "t": 1798062820.7792997,
-   "baslik": "Peru'daki Toprak Kaymasında Can Kaybı",
-   "puan": 8
-  },
-  {
-   "t": 1798062820.779361,
-   "baslik": "BM Tarihinde Bir İlk",
-   "puan": 8
-  },
-  {
-   "t": 1798062820.7794194,
-   "baslik": "Rusya ile Ukrayna Arasında Ateşkes",
-   "puan": 8
-  },
-  {
-   "t": 1798064817.9286556,
-   "baslik": "Merdan Yanardağ ev hapsi şartıyla tahliye edildi",
-   "puan": 8
-  },
-  {
    "t": 1798064817.9287286,
    "baslik": "Eyüpsultan Belediye Başkanı Mithat Bülent Özmen'e tahliye",
    "puan": 8
@@ -1376,17 +1335,6 @@
   }
  ],
  "takipler": [
-  {
-   "baslik": "2027 Yılı Asgari Ücreti Belli Oldu",
-   "metin": "Çalışma ve Sosyal Güvenlik Bakanlığı, 2027 yılında uygulanacak net asgari ücretin 36 bin 521 lira 10 kuruş olduğunu açıkladı.\n• Yaklaşık yüzde 30 zam yapıldı\n• Brüt asgari ücret 42 bin 966 lira oldu",
-   "vurgu": "36.521 TL",
-   "kategori": "ekonomi",
-   "puan": 10,
-   "acilis_t": 1797981492.9191625,
-   "bitis_t": 1798067892.9191625,
-   "devam_sayisi": 0,
-   "islenen_katmanlar": []
-  },
   {
    "baslik": "Clint Eastwood Hayatını Kaybetti",
    "metin": "Oscar ödüllü ABD'li oyuncu ve yönetmen Clint Eastwood, 96 yaşında yaşamını yitirdi.\n\n• Ailesinin sözcüsü ölümü doğruladı\n• Sinema tarihine damga vurdu",
