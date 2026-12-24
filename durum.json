@@ -778,10 +778,15 @@
  ],
  "gemini": {
   "gun": "2026-12-23",
-  "sayi": 63,
+  "sayi": 66,
   "uyari_80": false
  },
- "reddedilen": [],
+ "reddedilen": [
+  {
+   "t": 1798083474.3048973,
+   "baslik": "Yalancı bahar bitiyor: Sıcaklıklar 4 dereceye düşecek"
+  }
+ ],
  "gorulen": [
   "d31494c70336",
   "767f9c2908ca",
@@ -789,15 +794,18 @@
   "5d282d363ff7",
   "f940f9220e98",
   "88c9d5d12899",
+  "d5bab1127b92",
+  "63905168a32b",
+  "35482e337ae2",
   "3a1e524ed7e0",
   "ee5043cb240f",
   "9d5a4e8ed42a",
   "1dd460f3ee31",
   "8d6434fb6b6c",
   "6fc3b82c378e",
-  "db86a838491c",
-  "947f05dc3d7f",
-  "467a40237c56",
+  "6dd4d741282d",
+  "c7366db8ed96",
+  "a10b4d8f3995",
   "5b8c051ac904",
   "d6cd1e6e2e69",
   "c51d45f19803",
@@ -806,23 +814,31 @@
   "7bf7fa174b1e",
   "43bd757ab210",
   "6d7ce0de8db0",
-  "7aa7220dc053",
-  "a9057c037943",
-  "47c026572df2",
-  "14ec2159634c",
-  "117e29bc3937",
-  "bdd5325fc547",
-  "5333ce8ce7cc",
-  "0d603e67b86f",
+  "08a10c0e23a7",
   "1607c4566a9c",
+  "52f1c938d16d",
+  "117e29bc3937",
   "94a3b4cc33a7",
-  "12ab8b6bed2c",
+  "40a11eea4129",
   "004864c56386",
   "937bcd2fde4c",
   "76616ffed5ae",
-  "214d82556950",
-  "2ab4c940fd45",
+  "8b80c4d2996d",
   "8230c57d2707",
+  "5c5cb989dc8b",
+  "6c465124bdf0",
+  "8ff6b17214eb",
+  "5118c989303a",
+  "7e4b3956d0cb",
+  "3f8ee1b81b46",
+  "fa23eef41e1b",
+  "e36a2c857af5",
+  "26889566abc4",
+  "18f75c2c4434",
+  "ec63afa79ea9",
+  "a56a096abaf1",
+  "3a287a228c66",
+  "2ab4c940fd45",
   "302a00f1f7ed",
   "ef3dc215d5a1",
   "538bd6ca45d7",
@@ -873,7 +889,6 @@
   "273a18e9bf8d",
   "2268f14febc0",
   "cb2c10862e23",
-  "4541ec9e335a",
   "fb6aa649735a",
   "1046025ff9b9",
   "ba0f21d51ad2",
@@ -910,7 +925,6 @@
   "2838466ba33e",
   "1ef7091b9aa3",
   "dd3010342164",
-  "7e4b3956d0cb",
   "2f8eded6a441",
   "c83af2cf5fe2",
   "03dd3f4da7c9",
@@ -928,47 +942,7 @@
   "1c307dd95634",
   "cce9501eba18",
   "3a301d308133",
-  "395f2dcee5a8",
-  "ec040fac1905",
-  "c619231b9f35",
-  "ec6356f4dbf4",
-  "fa70ea2ff5bc",
-  "41238a4f47cb",
-  "15d53b9f4140",
-  "faf5af7208ff",
-  "4360fc9ee2ab",
-  "489b527c2a0f",
-  "ec8988a4c776",
-  "697745dd004a",
-  "c5bedddeb5f1",
-  "bc4d116f07b9",
-  "17d0ea9f4226",
-  "26889566abc4",
-  "16fb57d5aa15",
-  "cf0510975d9a",
-  "5118c989303a",
-  "fa23eef41e1b",
-  "9aadcb403c23",
-  "89fb77fda926",
-  "abc67b82e7fb",
-  "2b2a3adb195f",
-  "835a44ce3412",
-  "866d7f5f1b15",
-  "079f680685d5",
-  "c2ea12552c45",
-  "35f2e9e7d294",
-  "300dd9e51eaf",
-  "69a0761ddcc8",
-  "b18f17d94d96",
-  "c7b81ae60a02",
-  "d209ca19436d",
-  "c1f5182b375c",
-  "3a9c4765f072",
-  "0b3b30306b56",
-  "9cb7e00877b7",
-  "c22cf1f21a46",
-  "fcd701c1ddcc",
-  "12029faa7d6e"
+  "395f2dcee5a8"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1158,26 +1132,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798074512.4828997,
-   "baslik": "Aile ve Gençlik Fonu Kapsamındaki Evlilik Kredisi Artırıldı",
-   "puan": 8
-  },
-  {
-   "t": 1798074512.4829538,
-   "baslik": "Rusya ile Ukrayna Arasında Noel ve Yılbaşı Ateşkesi Başladı",
-   "puan": 9
-  },
-  {
-   "t": 1798074512.4830136,
-   "baslik": "Dünya Genelinde İnfluenza ve Kovid-19 Vakalarında Artış Sürüyor",
-   "puan": 8
-  },
-  {
-   "t": 1798074512.483065,
-   "baslik": "Hazine ve Maliye Bakanlığı'nda Görevden Alma ve Atama Kararları",
-   "puan": 7
-  },
-  {
    "t": 1798074512.4831147,
    "baslik": "Peru'daki Toprak Kaymasında Can Kaybı ve Kayıp Sayısı Artıyor",
    "puan": 7
@@ -1226,6 +1180,31 @@
    "t": 1798080849.5459528,
    "baslik": "2016 model elektrik sayaçları için değişim zorunluluğu getirildi",
    "puan": 8
+  },
+  {
+   "t": 1798083474.3050709,
+   "baslik": "Elektrik sayaçlarında muayene ve değişim zorunluluğu",
+   "puan": 9
+  },
+  {
+   "t": 1798083474.3051534,
+   "baslik": "Brent petrolün varil fiyatı 88,25 dolara geriledi",
+   "puan": 8
+  },
+  {
+   "t": 1798083474.3052323,
+   "baslik": "Taksilerde hasılat esaslı vergilendirme düzenlemesi",
+   "puan": 8
+  },
+  {
+   "t": 1798083474.3053224,
+   "baslik": "BM tarihinde bir ilk: Catherine Pollard Genel Sekreter oldu",
+   "puan": 9
+  },
+  {
+   "t": 1798083474.3054118,
+   "baslik": "ABD ve Çin Busan Mutabakatı'nı uzatma kararı aldı",
+   "puan": 8
   }
  ],
  "ilginc_iz": [
@@ -1261,19 +1240,6 @@
   }
  ],
  "takipler": [
-  {
-   "baslik": "Clint Eastwood Hayatını Kaybetti",
-   "metin": "Oscar ödüllü ABD'li oyuncu ve yönetmen Clint Eastwood, 96 yaşında yaşamını yitirdi.\n\n• Ailesinin sözcüsü ölümü doğruladı\n• Sinema tarihine damga vurdu",
-   "vurgu": "96 YAŞINDA",
-   "kategori": "dunya",
-   "puan": 10,
-   "acilis_t": 1797995402.5689316,
-   "bitis_t": 1798081802.5689316,
-   "devam_sayisi": 1,
-   "islenen_katmanlar": [
-    "sonuc_etki"
-   ]
-  },
   {
    "baslik": "İzmir Dikili: 4,0 büyüklüğünde deprem",
    "metin": "DEPREM | İzmir Dikili\n\n• Büyüklük: 4,0\n• Derinlik: 15,8 km\n• Saat: 06.49\n\nİlk verilerdir, güncellenebilir. (AFAD)",
