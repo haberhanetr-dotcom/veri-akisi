@@ -778,17 +778,23 @@
  ],
  "gemini": {
   "gun": "2026-12-23",
-  "sayi": 62,
+  "sayi": 63,
   "uyari_80": false
  },
  "reddedilen": [],
  "gorulen": [
-  "dba79febc764",
-  "2e306944de2d",
-  "b224b7a0c970",
-  "9e7f24021475",
+  "d31494c70336",
+  "767f9c2908ca",
+  "dddc15a5aa7f",
+  "5d282d363ff7",
+  "f940f9220e98",
+  "88c9d5d12899",
+  "3a1e524ed7e0",
+  "ee5043cb240f",
+  "9d5a4e8ed42a",
+  "1dd460f3ee31",
+  "8d6434fb6b6c",
   "6fc3b82c378e",
-  "50ac7fa61ca4",
   "db86a838491c",
   "947f05dc3d7f",
   "467a40237c56",
@@ -797,42 +803,34 @@
   "c51d45f19803",
   "54c1ee18d818",
   "bebe4749cc69",
-  "256fc0d261c5",
+  "7bf7fa174b1e",
   "43bd757ab210",
   "6d7ce0de8db0",
   "7aa7220dc053",
   "a9057c037943",
-  "6de6501dc1bd",
-  "893e33a9bad1",
-  "0dcb607db5ef",
-  "a229665aa116",
-  "aa6c608b6092",
-  "79e7e820de48",
-  "9a9adae15289",
+  "47c026572df2",
   "14ec2159634c",
   "117e29bc3937",
   "bdd5325fc547",
   "5333ce8ce7cc",
   "0d603e67b86f",
   "1607c4566a9c",
-  "c3e1a28b8e52",
   "94a3b4cc33a7",
-  "e90ce82c7c65",
-  "40a11eea4129",
-  "426c9bc85c8f",
+  "12ab8b6bed2c",
   "004864c56386",
-  "bb4f88f638d2",
   "937bcd2fde4c",
   "76616ffed5ae",
-  "eba611eb0dfb",
   "214d82556950",
-  "97aa89636760",
+  "2ab4c940fd45",
   "8230c57d2707",
+  "302a00f1f7ed",
+  "ef3dc215d5a1",
   "538bd6ca45d7",
   "3f03e531eeac",
-  "d4e5cf4180cf",
   "f6473e5ae58e",
+  "d4e5cf4180cf",
   "427953d881a0",
+  "cf51afbf2ad5",
   "1e2899011131",
   "d3b1b0801a02",
   "b51dd675c97d",
@@ -970,25 +968,7 @@
   "9cb7e00877b7",
   "c22cf1f21a46",
   "fcd701c1ddcc",
-  "12029faa7d6e",
-  "bdc0cdf9e0cc",
-  "76d4f4aed288",
-  "349201d3d02b",
-  "96542adce67b",
-  "4007ab239644",
-  "cfd8ec82e95e",
-  "30180a054c5a",
-  "07120a8f29e8",
-  "034e4119188a",
-  "3a4cf9bab2ff",
-  "858c369a37dc",
-  "657e4759b189",
-  "af76d380bff5",
-  "9792dc1c718d",
-  "54d21d4f3820",
-  "9e9916e83fc8",
-  "e80c3a4821c9",
-  "20beca72c3dc"
+  "12029faa7d6e"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1178,31 +1158,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798067030.630006,
-   "baslik": "Hazine ve Maliye Bakanlığı'nda atama kararları",
-   "puan": 8
-  },
-  {
-   "t": 1798067030.6300578,
-   "baslik": "Rusya ile Ukrayna arasında geçici ateşkes başladı",
-   "puan": 8
-  },
-  {
-   "t": 1798067030.6301122,
-   "baslik": "Catherine Pollard BM Geçici Genel Sekreteri oldu",
-   "puan": 8
-  },
-  {
-   "t": 1798067030.63016,
-   "baslik": "Al Nassr Suudi Arabistan Süper Kupa'nın sahibi oldu",
-   "puan": 7
-  },
-  {
-   "t": 1798067030.6302118,
-   "baslik": "TBMM çalışmalarına 5 Ocak'a kadar ara verdi",
-   "puan": 7
-  },
-  {
    "t": 1798074512.4828997,
    "baslik": "Aile ve Gençlik Fonu Kapsamındaki Evlilik Kredisi Artırıldı",
    "puan": 8
@@ -1250,6 +1205,26 @@
   {
    "t": 1798078035.3091643,
    "baslik": "Peru'daki Toprak Kaymasında Can Kaybı Yükseldi",
+   "puan": 8
+  },
+  {
+   "t": 1798080849.54571,
+   "baslik": "BM'de ilk kez bir kadın geçici genel sekreter oldu",
+   "puan": 9
+  },
+  {
+   "t": 1798080849.5457788,
+   "baslik": "Rusya ile Ukrayna arasında geçici Noel ateşkesi başladı",
+   "puan": 9
+  },
+  {
+   "t": 1798080849.5458372,
+   "baslik": "ABD'de 1,4 trilyon dolarlık tarım yasası yürürlüğe girdi",
+   "puan": 8
+  },
+  {
+   "t": 1798080849.5459528,
+   "baslik": "2016 model elektrik sayaçları için değişim zorunluluğu getirildi",
    "puan": 8
   }
  ],
