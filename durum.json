@@ -683,6 +683,19 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798086653.9395728,
+   "baslik": "Işıkla Görünmeyen Atomu Görmek",
+   "metin": "MIT fizikçileri, bir el fenerini karanlık odaya tutup ışık huzmesinin tamamen dışındaki bir nesneyi görmeyi sağlayan yöntemi kuantum ölçekte başardı.",
+   "vurgu": "KUANTUM ÖLÇEK",
+   "ids": [
+    8
+   ],
+   "kategori": "ilginc",
+   "acil": false,
+   "puan": 10,
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -765,7 +778,8 @@
   1798053835.2542992,
   1798056137.4639485,
   1798058378.752528,
-  1798060565.7447479
+  1798060565.7447479,
+  1798086654.42745
  ],
  "depremler": [
   "737721",
@@ -778,7 +792,7 @@
  ],
  "gemini": {
   "gun": "2026-12-23",
-  "sayi": 66,
+  "sayi": 69,
   "uyari_80": false
  },
  "reddedilen": [
@@ -788,43 +802,70 @@
   }
  ],
  "gorulen": [
-  "d31494c70336",
-  "767f9c2908ca",
-  "dddc15a5aa7f",
-  "5d282d363ff7",
-  "f940f9220e98",
-  "88c9d5d12899",
-  "d5bab1127b92",
-  "63905168a32b",
-  "35482e337ae2",
-  "3a1e524ed7e0",
-  "ee5043cb240f",
-  "9d5a4e8ed42a",
-  "1dd460f3ee31",
-  "8d6434fb6b6c",
-  "6fc3b82c378e",
-  "6dd4d741282d",
-  "c7366db8ed96",
-  "a10b4d8f3995",
-  "5b8c051ac904",
-  "d6cd1e6e2e69",
-  "c51d45f19803",
-  "54c1ee18d818",
-  "bebe4749cc69",
-  "7bf7fa174b1e",
-  "43bd757ab210",
-  "6d7ce0de8db0",
-  "08a10c0e23a7",
-  "1607c4566a9c",
+  "dd2775bca791",
+  "a6a3f322b87a",
+  "cd3dc110709a",
+  "e5e41c8cd89c",
+  "fc97c65e3d99",
+  "94c0ebfa1ef9",
+  "39fca4d93d9b",
+  "463990c32136",
+  "06a48821e781",
+  "ec040fac1905",
+  "6092b3420b02",
+  "ca2b8d4a9f7a",
+  "27d6bec95ac0",
+  "6a1361717d0d",
+  "cd5864df5af7",
+  "adeb842099a9",
+  "e4582e10b085",
+  "8aa4f23bdda6",
+  "1871a785bebc",
+  "6abc96b89427",
+  "42c9d19cc609",
+  "68111b3f83d4",
+  "a1c9b288d9df",
+  "dfe28ed33afe",
+  "103b45f0e453",
+  "0c54fafcd359",
+  "2e974d0e4991",
+  "341bedafd3b2",
+  "c3eeafdc893c",
+  "cf8ceffa6876",
+  "99c2822d22b6",
   "52f1c938d16d",
   "117e29bc3937",
-  "94a3b4cc33a7",
-  "40a11eea4129",
-  "004864c56386",
-  "937bcd2fde4c",
-  "76616ffed5ae",
-  "8b80c4d2996d",
+  "1607c4566a9c",
+  "4f2d7d852edd",
+  "ff78dcd50c1c",
+  "1b6302449cb4",
+  "917746ea17cd",
+  "093682821d60",
+  "2911aaf47cc4",
+  "028255ee482b",
+  "bebc0b732aba",
+  "489b527c2a0f",
+  "ee5043cb240f",
+  "909a84568ed8",
+  "eb12b22da5e7",
+  "55b5ed5ac2e2",
+  "d75fb3f869db",
   "8230c57d2707",
+  "e6071761f87f",
+  "4b5d731cc4da",
+  "fa6b91ae51b8",
+  "8e0b1df3df6d",
+  "01a85d0b4e29",
+  "69c4038d480f",
+  "a1a2ea7996ee",
+  "050c19e33a6d",
+  "03b43b7f5a64",
+  "98a62bccc740",
+  "7173d452987b",
+  "7df57e7ee6b5",
+  "d19d7ff39dbc",
+  "dd9dfa597aa2",
+  "8b80c4d2996d",
   "5c5cb989dc8b",
   "6c465124bdf0",
   "8ff6b17214eb",
@@ -836,8 +877,11 @@
   "26889566abc4",
   "18f75c2c4434",
   "ec63afa79ea9",
+  "0fabe3c5afae",
+  "862c69aa80bb",
   "a56a096abaf1",
   "3a287a228c66",
+  "8135165a1797",
   "2ab4c940fd45",
   "302a00f1f7ed",
   "ef3dc215d5a1",
@@ -894,7 +938,6 @@
   "ba0f21d51ad2",
   "af4a7851e86f",
   "7de457f95e1e",
-  "1ad1ba462f9b",
   "535ae35335de",
   "37dab81c64ae",
   "e9e1cdbd8693",
@@ -923,26 +966,10 @@
   "0098dd340b66",
   "19a264febfdd",
   "2838466ba33e",
-  "1ef7091b9aa3",
   "dd3010342164",
-  "2f8eded6a441",
   "c83af2cf5fe2",
   "03dd3f4da7c9",
-  "111ea17ce419",
-  "14e24be5b29e",
-  "66af81f9a1ea",
-  "dd9dfa597aa2",
-  "726590188afa",
-  "8c38ae1d6763",
-  "7855524e508f",
-  "fd5d6e930222",
-  "263618a60f1f",
-  "b7c0e1db38d1",
-  "691f1638b0b1",
-  "1c307dd95634",
-  "cce9501eba18",
-  "3a301d308133",
-  "395f2dcee5a8"
+  "458b7da67ea3"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1128,85 +1155,14 @@
    "iz": "02236a22df446166",
    "t": 1798060565.7429695,
    "baslik": "BM tarihinin ilk kadın Genel Sekreteri seçildi"
+  },
+  {
+   "iz": "43edff4514d4d511",
+   "t": 1798086654.425685,
+   "baslik": "Işıkla Görünmeyen Atomu Görmek"
   }
  ],
- "bekleme_listesi": [
-  {
-   "t": 1798074512.4831147,
-   "baslik": "Peru'daki Toprak Kaymasında Can Kaybı ve Kayıp Sayısı Artıyor",
-   "puan": 7
-  },
-  {
-   "t": 1798078035.30895,
-   "baslik": "BM Tarihinde İlk Kez Bir Kadın Genel Sekreter Oldu",
-   "puan": 9
-  },
-  {
-   "t": 1798078035.309,
-   "baslik": "ABD ve Çin Busan Mutabakatı'nı Uzatma Konusunda Anlaştı",
-   "puan": 8
-  },
-  {
-   "t": 1798078035.309046,
-   "baslik": "Almanya'da Grip ve Kovid-19 Vakalarında Artış Yaşanıyor",
-   "puan": 8
-  },
-  {
-   "t": 1798078035.3091178,
-   "baslik": "Paraguay'da El Nino Nedeniyle İklim Felaketi İlan Edildi",
-   "puan": 8
-  },
-  {
-   "t": 1798078035.3091643,
-   "baslik": "Peru'daki Toprak Kaymasında Can Kaybı Yükseldi",
-   "puan": 8
-  },
-  {
-   "t": 1798080849.54571,
-   "baslik": "BM'de ilk kez bir kadın geçici genel sekreter oldu",
-   "puan": 9
-  },
-  {
-   "t": 1798080849.5457788,
-   "baslik": "Rusya ile Ukrayna arasında geçici Noel ateşkesi başladı",
-   "puan": 9
-  },
-  {
-   "t": 1798080849.5458372,
-   "baslik": "ABD'de 1,4 trilyon dolarlık tarım yasası yürürlüğe girdi",
-   "puan": 8
-  },
-  {
-   "t": 1798080849.5459528,
-   "baslik": "2016 model elektrik sayaçları için değişim zorunluluğu getirildi",
-   "puan": 8
-  },
-  {
-   "t": 1798083474.3050709,
-   "baslik": "Elektrik sayaçlarında muayene ve değişim zorunluluğu",
-   "puan": 9
-  },
-  {
-   "t": 1798083474.3051534,
-   "baslik": "Brent petrolün varil fiyatı 88,25 dolara geriledi",
-   "puan": 8
-  },
-  {
-   "t": 1798083474.3052323,
-   "baslik": "Taksilerde hasılat esaslı vergilendirme düzenlemesi",
-   "puan": 8
-  },
-  {
-   "t": 1798083474.3053224,
-   "baslik": "BM tarihinde bir ilk: Catherine Pollard Genel Sekreter oldu",
-   "puan": 9
-  },
-  {
-   "t": 1798083474.3054118,
-   "baslik": "ABD ve Çin Busan Mutabakatı'nı uzatma kararı aldı",
-   "puan": 8
-  }
- ],
+ "bekleme_listesi": [],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
@@ -1237,6 +1193,11 @@
    "iz": "26ce1bdf418b93",
    "t": 1798017546.2108648,
    "baslik": "Stanford scientists discover a surprising seafood that may reverse signs of aging"
+  },
+  {
+   "iz": "852b523a01f78e",
+   "t": 1798086653.9395704,
+   "baslik": "Physicists use light to 'see' an atom, without actually illuminating it"
   }
  ],
  "takipler": [
