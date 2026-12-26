@@ -753,6 +753,13 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798262876.8157172,
+   "baslik": "Sabah postu",
+   "kategori": "yasam",
+   "siyasi": false,
+   "tur": "sabit"
   }
  ],
  "buffer_istek": [
@@ -868,7 +875,8 @@
   1798233977.6448536,
   1798243858.928113,
   1798258034.7698598,
-  1798260664.4727843
+  1798260664.4727843,
+  1798262877.5500894
  ],
  "depremler": [
   "737721",
@@ -881,7 +889,7 @@
  ],
  "gemini": {
   "gun": "2026-12-25",
-  "sayi": 71,
+  "sayi": 73,
   "uyari_80": false
  },
  "reddedilen": [
@@ -907,6 +915,24 @@
   }
  ],
  "gorulen": [
+  "d8a51e50b5e1",
+  "5128351edd64",
+  "e638901823b6",
+  "098f6fe80d9a",
+  "b66ba02a7cb1",
+  "4c35c9fab572",
+  "0d5c45a1b5e2",
+  "dc062b0aa742",
+  "f0acc1bf9328",
+  "2e3030dba6f3",
+  "4c09f09d4cea",
+  "9c5168f99da2",
+  "9a1075151e26",
+  "054f94a8df2b",
+  "4a6e9015d881",
+  "741e9e638bf3",
+  "1ef73b7c593d",
+  "a9af1ac64491",
   "f9818d17f8d4",
   "391990203506",
   "9137321745d0",
@@ -916,47 +942,51 @@
   "232ed97431c7",
   "2d11689c38e5",
   "13e19de3dd40",
-  "37007c235e72",
-  "4c2fc2304f8f",
-  "45b8e6aa6ef6",
-  "9f941557d40e",
-  "87ad5195c00c",
-  "0d45e0ce5b34",
-  "0a03376502bd",
-  "7161ed5b692a",
-  "0f1074860150",
-  "8c9ef560abc0",
-  "874f224e508c",
-  "fa36f068d307",
-  "4c417f990293",
-  "514fc30b70a4",
-  "43ed13966756",
-  "c2f51b5ca4cc",
-  "10bedab2a6e6",
-  "385ddd072ddd",
-  "3c398aae7d61",
-  "69b006a68d4e",
-  "e9da857e2940",
+  "274e099aeb68",
+  "cecaef02fe09",
+  "7577fecf160c",
   "bcc3b8806454",
-  "c0908264a28b",
-  "24992d50b4e9",
+  "8944c81ee53b",
+  "dfa841f0be57",
   "ff4e70a66d06",
   "aaebc2a2d30f",
-  "7834cb291983",
+  "0f68da32ac19",
+  "28437caf0652",
+  "592e129ac3d8",
   "d077ce0e346b",
+  "cb3846d6841f",
+  "1fd4dc1307e5",
+  "b6c413fe8d4c",
+  "f2bbf2c6a45d",
+  "c39800b4afe6",
+  "0315d9f869ba",
+  "d131bf786dd7",
+  "574a234d1f37",
+  "5e7f51daa40f",
+  "e9c84d87de00",
+  "ec6a635af9fd",
+  "6535225828d0",
+  "5f2635e39196",
   "9a55c46645c0",
   "f28f9fe4f7d7",
-  "5e7f51daa40f",
+  "0fc508dc338d",
   "46d5234084f5",
   "ed4eded1fc8a",
+  "902395634cdb",
   "554ce01120c4",
   "ca3be6395551",
+  "2e42e9207020",
   "2c2345180ffe",
-  "ec6a635af9fd",
+  "085c98351506",
   "253e78bd1168",
   "b09924af7b32",
   "ed667f6d74a6",
   "fb95b946a542",
+  "9e062773500c",
+  "5ab7648fc3bd",
+  "be2e04bd551c",
+  "1f89a7a138a1",
+  "dd3cb88229aa",
   "48651d4c248d",
   "f328f9e4d87b",
   "a23be8671b40",
@@ -964,6 +994,7 @@
   "80c98e7c837d",
   "6c89db4db65b",
   "c6b3a0799746",
+  "f40f42660add",
   "be21db0f6fc2",
   "84e05dacad81",
   "9f8f688575fa",
@@ -1031,8 +1062,8 @@
   "e27de9cca41f",
   "3e9432510af2",
   "f96954d88ad1",
-  "386e22e3f1b8",
   "987fa8efb839",
+  "386e22e3f1b8",
   "5381918c8a51",
   "ffa535bdbbb9",
   "002f16167af2",
@@ -1040,21 +1071,12 @@
   "d2d8b134534e",
   "bb3bf6585ebc",
   "b571eba3d486",
-  "127cb1647ff9",
-  "21593e9b6e0e",
-  "d3fe3083639f",
-  "51bba1960aa2",
-  "b087a2102b43",
-  "fa1a971a2764",
-  "db8405febb69",
-  "f98ceb7d0cf8",
-  "4177e0881999",
-  "7fa11704b05d"
+  "127cb1647ff9"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
  "ozet": "2026-12-25",
- "sabah": "2026-12-25",
+ "sabah": "2026-12-26",
  "gonderilen_iz": [
   {
    "iz": "3a582301b427f843",
@@ -1400,9 +1422,40 @@
    "iz": "7c696d3d715544f7",
    "t": 1798260664.470694,
    "baslik": "Peru'daki toprak kaymasında can kaybı arttı"
+  },
+  {
+   "iz": "ba3be2eda61ab008",
+   "t": 1798262877.5483994,
+   "baslik": "Sabah postu"
   }
  ],
- "bekleme_listesi": [],
+ "bekleme_listesi": [
+  {
+   "t": 1798262854.3745766,
+   "baslik": "Nijerya'da difteri salgını",
+   "puan": 8
+  },
+  {
+   "t": 1798262854.37463,
+   "baslik": "Ankara merkezli suç örgütü operasyonu",
+   "puan": 8
+  },
+  {
+   "t": 1798262854.3746634,
+   "baslik": "Ekvador'da heyelan felaketi",
+   "puan": 8
+  },
+  {
+   "t": 1798262854.374694,
+   "baslik": "Aydın'da trafik kazası",
+   "puan": 7
+  },
+  {
+   "t": 1798262854.3747258,
+   "baslik": "Peru'daki toprak kaymasında can kaybı arttı",
+   "puan": 8
+  }
+ ],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
