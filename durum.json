@@ -736,6 +736,19 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798258033.9360454,
+   "baslik": "Lazer rengi değiştirilerek elektronlar yönlendirildi",
+   "metin": "Araştırmacılar, ışık demetini hareket ettirmeden sadece lazerin rengini değiştirerek tek bir molekülden elektronların kaçış noktasını kontrol etmeyi başardı.",
+   "vurgu": "TEK MOLEKÜL",
+   "ids": [
+    24
+   ],
+   "kategori": "ilginc",
+   "acil": false,
+   "puan": 8,
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -849,7 +862,8 @@
   1798225487.4564745,
   1798229918.9606683,
   1798233977.6448536,
-  1798243858.928113
+  1798243858.928113,
+  1798258034.7698598
  ],
  "depremler": [
   "737721",
@@ -862,55 +876,68 @@
  ],
  "gemini": {
   "gun": "2026-12-25",
-  "sayi": 59,
+  "sayi": 65,
   "uyari_80": false
  },
  "reddedilen": [
   {
-   "t": 1798247131.3803458,
-   "baslik": "Kuveyt'teki ABD üssüne İHA saldırısı"
+   "t": 1798258006.813461,
+   "baslik": "Nijerya'da difteri salgını: 118 kişi hayatını kaybetti"
+  },
+  {
+   "t": 1798258009.5812588,
+   "baslik": "2027 yılı altın fiyatları için yeni beklentiler açıklandı"
+  },
+  {
+   "t": 1798258014.4158278,
+   "baslik": "Rusya ile Ukrayna arasında 48 saatlik geçici ateşkes sona erdi"
+  },
+  {
+   "t": 1798258019.4527113,
+   "baslik": "Endonezya'da 5.5 büyüklüğünde deprem meydana geldi"
   }
  ],
  "gorulen": [
-  "cdb50bf0e6cf",
-  "e33edda7a536",
-  "8ad1f11f9963",
+  "ec282ab8344d",
+  "cafdda6dfb40",
+  "4be1ea186f2f",
+  "68402d4e15e8",
+  "42ad4b8734be",
+  "c5326d60080f",
+  "b03bca528c9d",
+  "e280229f4241",
+  "116a6ad629cb",
+  "5c448c203bb4",
   "92bf984d163e",
   "a03f8a74fbf8",
   "2fdceed38cfd",
-  "3c398aae7d61",
-  "69b006a68d4e",
-  "e9da857e2940",
+  "85dcdccad7df",
+  "a5d45b2ca296",
+  "a5ec0718307c",
   "03db146a65d9",
   "447b9128d47b",
   "0c1540d8413f",
   "743f097d156b",
   "4134d1566305",
-  "6ac512da89dd",
+  "d4f2d5138421",
   "0c5233ecf475",
   "0814921e59d0",
   "21566885af6b",
   "3acf160ec836",
-  "ee785cc95185",
   "5101db1728cf",
-  "549537c156a8",
-  "8d223776ffac",
-  "7895ea8eb6b0",
-  "97a86d77f87c",
-  "17dea7f04075",
-  "8526c462924d",
-  "7ad59dcba33e",
-  "d66d00a0a479",
-  "b1346e69445f",
+  "9f975381dd9a",
   "0b3183cf679e",
+  "24992d50b4e9",
   "ff4e70a66d06",
   "856c9cf8f3a1",
-  "ae4d05623357",
   "d077ce0e346b",
-  "1cc52bfb6d27",
   "5e7f51daa40f",
+  "c6b3a0799746",
+  "be21db0f6fc2",
+  "84e05dacad81",
   "e50dfe24eb40",
   "cedc5627d950",
+  "15d65c03ce5a",
   "b6ce30fc0657",
   "cc5bbc4269a4",
   "5dde11b94ec8",
@@ -921,7 +948,6 @@
   "30a34406af1e",
   "50e460e57a87",
   "174300225fcd",
-  "15d65c03ce5a",
   "3f0aee4d1b17",
   "4ced743d438e",
   "23275228e796",
@@ -968,13 +994,12 @@
   "3cfc2492b90d",
   "e8249ea2deb9",
   "d76ac8763739",
-  "193d62f5165f",
   "772488adc91d",
   "e27de9cca41f",
   "3e9432510af2",
   "f96954d88ad1",
-  "987fa8efb839",
   "386e22e3f1b8",
+  "987fa8efb839",
   "5381918c8a51",
   "ffa535bdbbb9",
   "002f16167af2",
@@ -1004,30 +1029,7 @@
   "f011283b39d1",
   "0386709d9618",
   "d0aa09e021ab",
-  "1d022173d784",
-  "b7647e6084e2",
-  "7fdc4ede244e",
-  "21fa854db9ca",
-  "7f8e8726485e",
-  "db4a8c588c6c",
-  "e8a83d54f49f",
-  "6dd1c9e135fd",
-  "809dce7a501f",
-  "26200ffc7d87",
-  "35ccb3c423f4",
-  "6c28dee4beb2",
-  "65659c721296",
-  "ce895dc00608",
-  "ceb5e9cb1691",
-  "eb16c7b9ae8d",
-  "97cddf4ebeaf",
-  "a0c16f6b56c1",
-  "225af43ea01c",
-  "a4a061856fdf",
-  "54155c229b31",
-  "52986d8c9782",
-  "a74bc284271c",
-  "97b9573d7b86"
+  "1d022173d784"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1368,90 +1370,14 @@
    "iz": "cc921e3e695c994e",
    "t": 1798243858.9260132,
    "baslik": "Kuveyt'teki ABD askeri üssüne İHA saldırısı"
+  },
+  {
+   "iz": "72e4f7a43d99eb07",
+   "t": 1798258034.7679253,
+   "baslik": "Lazer rengi değiştirilerek elektronlar yönlendirildi"
   }
  ],
- "bekleme_listesi": [
-  {
-   "t": 1798247128.6627216,
-   "baslik": "Suç örgütü soruşturmasında tutuklu sayısı arttı",
-   "puan": 9
-  },
-  {
-   "t": 1798247131.3805661,
-   "baslik": "Kadınlar Türkiye Kupası'nda finalin adı Galatasaray-Fenerbahçe",
-   "puan": 8
-  },
-  {
-   "t": 1798247131.380637,
-   "baslik": "Sivil Havacılık Genel Müdürlüğünde atama",
-   "puan": 7
-  },
-  {
-   "t": 1798247131.3807073,
-   "baslik": "Nijerya'da difteri salgını can aldı",
-   "puan": 7
-  },
-  {
-   "t": 1798252736.9168816,
-   "baslik": "Suç örgütü soruşturmasında tutuklu sayısı 144'e yükseldi",
-   "puan": 9
-  },
-  {
-   "t": 1798252736.9169545,
-   "baslik": "11 kuruluş ve 9 kişinin mal varlıkları donduruldu",
-   "puan": 8
-  },
-  {
-   "t": 1798252736.917027,
-   "baslik": "Nijerya'da difteri salgını: 118 kişi hayatını kaybetti",
-   "puan": 8
-  },
-  {
-   "t": 1798252736.9170969,
-   "baslik": "Mersin'de soba faciası: 4 kişilik aile ölü bulundu",
-   "puan": 8
-  },
-  {
-   "t": 1798252736.9171681,
-   "baslik": "Peru'daki toprak kaymasında ölenlerin sayısı 73'e yükseldi",
-   "puan": 8
-  },
-  {
-   "t": 1798252736.9172435,
-   "baslik": "Hürmüz Boğazı'nda iki petrol tankerinde patlama meydana geldi",
-   "puan": 8
-  },
-  {
-   "t": 1798255254.605802,
-   "baslik": "Suç örgütü operasyonunda 144 tutuklu",
-   "puan": 9
-  },
-  {
-   "t": 1798255254.6058884,
-   "baslik": "Nijerya'da difteri salgını: 118 can kaybı",
-   "puan": 8
-  },
-  {
-   "t": 1798255254.6059723,
-   "baslik": "Avrupa'da solunum yolu enfeksiyonları artıyor",
-   "puan": 8
-  },
-  {
-   "t": 1798255254.6060534,
-   "baslik": "Mersin'de soba zehirlenmesi: 4 ölü",
-   "puan": 8
-  },
-  {
-   "t": 1798255254.6061373,
-   "baslik": "Sivil Havacılık Genel Müdürlüğüne atama",
-   "puan": 8
-  },
-  {
-   "t": 1798255254.606225,
-   "baslik": "Rusya ile Ukrayna geçici ateşkemi sona erdi",
-   "puan": 7
-  }
- ],
+ "bekleme_listesi": [],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
@@ -1502,6 +1428,11 @@
    "iz": "547c86413afbf3",
    "t": 1798178270.2076857,
    "baslik": "Ultrastrong fields reveal a fractional magnetization plateau in a kagome quantum magnet"
+  },
+  {
+   "iz": "b5886526e2ccfe",
+   "t": 1798258033.936043,
+   "baslik": "Changing laser color redirects electrons from a single molecule without moving the beam"
   }
  ],
  "takipler": [
