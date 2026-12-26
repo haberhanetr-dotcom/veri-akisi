@@ -1,24 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1797995399.9698057,
-   "baslik": "Clint Eastwood Hayatını Kaybetti",
-   "metin": "Oscar ödüllü ABD'li oyuncu ve yönetmen Clint Eastwood, 96 yaşında yaşamını yitirdi.\n\n• Ailesinin sözcüsü ölümü doğruladı\n• Sinema tarihine damga vurdu",
-   "vurgu": "96 YAŞINDA",
-   "ids": [
-    0,
-    1,
-    40,
-    41
-   ],
-   "kategori": "dunya",
-   "acil": true,
-   "puan": 10,
-   "gelisme": false,
-   "takip_katman": "",
-   "siyasi": false
-  },
-  {
    "t": 1798000860.037498,
    "baslik": "İzmir Dikili: 4,0 büyüklüğünde deprem",
    "metin": "DEPREM | İzmir Dikili\n\n• Büyüklük: 4,0\n• Derinlik: 15,8 km\n• Saat: 06.49\n\nİlk verilerdir, güncellenebilir. (AFAD)",
@@ -880,23 +862,19 @@
  ],
  "gemini": {
   "gun": "2026-12-25",
-  "sayi": 58,
+  "sayi": 59,
   "uyari_80": false
  },
  "reddedilen": [
-  {
-   "t": 1798243844.384743,
-   "baslik": "Suç örgütü soruşturmasında tutuklu sayısı 144'e yükseldi"
-  },
   {
    "t": 1798247131.3803458,
    "baslik": "Kuveyt'teki ABD üssüne İHA saldırısı"
   }
  ],
  "gorulen": [
-  "3f99676f362a",
-  "093295ce61b6",
-  "c6d8ebc803ce",
+  "cdb50bf0e6cf",
+  "e33edda7a536",
+  "8ad1f11f9963",
   "92bf984d163e",
   "a03f8a74fbf8",
   "2fdceed38cfd",
@@ -907,51 +885,45 @@
   "447b9128d47b",
   "0c1540d8413f",
   "743f097d156b",
-  "f3ba680eb65f",
-  "91ebd9b307bd",
-  "21566885af6b",
-  "0814921e59d0",
+  "4134d1566305",
+  "6ac512da89dd",
   "0c5233ecf475",
+  "0814921e59d0",
+  "21566885af6b",
   "3acf160ec836",
   "ee785cc95185",
   "5101db1728cf",
-  "030f3d6284e7",
-  "ffa48c77412f",
   "549537c156a8",
-  "9e2a1a68b039",
-  "c4aa6fa78cfe",
-  "27bcd54ad6c8",
+  "8d223776ffac",
+  "7895ea8eb6b0",
+  "97a86d77f87c",
+  "17dea7f04075",
+  "8526c462924d",
   "7ad59dcba33e",
   "d66d00a0a479",
   "b1346e69445f",
-  "38c80d4b70c9",
   "0b3183cf679e",
-  "24992d50b4e9",
-  "7db00551f633",
   "ff4e70a66d06",
   "856c9cf8f3a1",
-  "e1d1cd7c78c2",
-  "2d86035968bb",
-  "7834cb291983",
-  "f9818d17f8d4",
   "ae4d05623357",
+  "d077ce0e346b",
   "1cc52bfb6d27",
   "5e7f51daa40f",
   "e50dfe24eb40",
-  "318784a284f5",
+  "cedc5627d950",
+  "b6ce30fc0657",
+  "cc5bbc4269a4",
   "5dde11b94ec8",
   "27458d78d10a",
-  "cedc5627d950",
-  "30a34406af1e",
+  "318784a284f5",
   "5dee942d4648",
-  "cc5bbc4269a4",
+  "a0fa770358b9",
+  "30a34406af1e",
   "50e460e57a87",
-  "b6ce30fc0657",
   "174300225fcd",
   "15d65c03ce5a",
   "3f0aee4d1b17",
   "4ced743d438e",
-  "a0fa770358b9",
   "23275228e796",
   "f178978c4fa2",
   "30400e7c1e76",
@@ -962,8 +934,6 @@
   "b3bc05655c93",
   "3c75ad5d0a63",
   "61ea49f3ecac",
-  "3e383c9b3ae0",
-  "c39800b4afe6",
   "31229b1de7b7",
   "823300feac9f",
   "74a57c0bbe3d",
@@ -1008,9 +978,11 @@
   "5381918c8a51",
   "ffa535bdbbb9",
   "002f16167af2",
-  "d077ce0e346b",
   "8e2ea985c724",
   "d2d8b134534e",
+  "b571eba3d486",
+  "127cb1647ff9",
+  "21593e9b6e0e",
   "d3fe3083639f",
   "51bba1960aa2",
   "b087a2102b43",
@@ -1028,6 +1000,7 @@
   "45c2b5f847c6",
   "b1b9c51f6258",
   "b2b7bc18d2ef",
+  "6b5387c728a9",
   "f011283b39d1",
   "0386709d9618",
   "d0aa09e021ab",
@@ -1042,6 +1015,7 @@
   "809dce7a501f",
   "26200ffc7d87",
   "35ccb3c423f4",
+  "6c28dee4beb2",
   "65659c721296",
   "ce895dc00608",
   "ceb5e9cb1691",
@@ -1049,40 +1023,11 @@
   "97cddf4ebeaf",
   "a0c16f6b56c1",
   "225af43ea01c",
+  "a4a061856fdf",
   "54155c229b31",
   "52986d8c9782",
   "a74bc284271c",
-  "97b9573d7b86",
-  "a20afb22e85b",
-  "75d5eb2a43cc",
-  "2bbf62ecb2ed",
-  "de80aefd1e8a",
-  "aed896ce4bc0",
-  "fb6438dbaeb1",
-  "e782587b9e34",
-  "0bc6d920df3e",
-  "b68bb54ed12c",
-  "b7244397d861",
-  "e6d319a14d01",
-  "6a438838ce68",
-  "6c5b4cec95d9",
-  "ce7c23cd755d",
-  "885dcb7d46a7",
-  "73c18f95e721",
-  "a2214964e83a",
-  "19d66fbc4e9d",
-  "04a90d646058",
-  "4d8bacc33b88",
-  "e65e5a55bd9f",
-  "8c8cb064e569",
-  "6b3cd1046d61",
-  "01c53d5e6b22",
-  "2a9f33ae277d",
-  "5773c676dee1",
-  "c65ac852cbc1",
-  "0c1003b29632",
-  "9eec776dc4ca",
-  "d076b3073b76"
+  "97b9573d7b86"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1427,36 +1372,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798242003.4340594,
-   "baslik": "Ankara merkezli operasyonda 14 şüpheli tutuklandı",
-   "puan": 8
-  },
-  {
-   "t": 1798242003.4341109,
-   "baslik": "Yıllıklandırılmış mal ihracatında rekor kırıldı",
-   "puan": 8
-  },
-  {
-   "t": 1798242003.434178,
-   "baslik": "Avrupa'da solunum yolu enfeksiyonları arttı",
-   "puan": 8
-  },
-  {
-   "t": 1798242003.4342387,
-   "baslik": "İSKİ arıtma tesisinin 2. kademesi hizmete açıldı",
-   "puan": 7
-  },
-  {
-   "t": 1798243841.5296874,
-   "baslik": "Türkiye'nin yıllık ihracatında 287 milyar dolar rekoru",
-   "puan": 10
-  },
-  {
-   "t": 1798243841.5297742,
-   "baslik": "Mersin'de soba zehirlenmesi faciası",
-   "puan": 10
-  },
-  {
    "t": 1798247128.6627216,
    "baslik": "Suç örgütü soruşturmasında tutuklu sayısı arttı",
    "puan": 9
@@ -1505,6 +1420,36 @@
    "t": 1798252736.9172435,
    "baslik": "Hürmüz Boğazı'nda iki petrol tankerinde patlama meydana geldi",
    "puan": 8
+  },
+  {
+   "t": 1798255254.605802,
+   "baslik": "Suç örgütü operasyonunda 144 tutuklu",
+   "puan": 9
+  },
+  {
+   "t": 1798255254.6058884,
+   "baslik": "Nijerya'da difteri salgını: 118 can kaybı",
+   "puan": 8
+  },
+  {
+   "t": 1798255254.6059723,
+   "baslik": "Avrupa'da solunum yolu enfeksiyonları artıyor",
+   "puan": 8
+  },
+  {
+   "t": 1798255254.6060534,
+   "baslik": "Mersin'de soba zehirlenmesi: 4 ölü",
+   "puan": 8
+  },
+  {
+   "t": 1798255254.6061373,
+   "baslik": "Sivil Havacılık Genel Müdürlüğüne atama",
+   "puan": 8
+  },
+  {
+   "t": 1798255254.606225,
+   "baslik": "Rusya ile Ukrayna geçici ateşkemi sona erdi",
+   "puan": 7
   }
  ],
  "ilginc_iz": [
