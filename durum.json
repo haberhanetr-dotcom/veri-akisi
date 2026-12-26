@@ -732,6 +732,28 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798243858.1782255,
+   "baslik": "Kuveyt'teki ABD askeri üssüne İHA saldırısı",
+   "metin": "Kuveyt yönetimi, dün düzenlenen ve bir ABD üssünü hedef alan insansız hava aracı saldırısının Irak topraklarından geldiğini açıkladı.",
+   "vurgu": "ABD ÜSSÜ",
+   "ids": [
+    25,
+    26,
+    27,
+    29,
+    128,
+    146,
+    149,
+    153
+   ],
+   "kategori": "dunya",
+   "acil": true,
+   "puan": 9,
+   "gelisme": false,
+   "takip_katman": "",
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -844,7 +866,8 @@
   1798220562.811127,
   1798225487.4564745,
   1798229918.9606683,
-  1798233977.6448536
+  1798233977.6448536,
+  1798243858.928113
  ],
  "depremler": [
   "737721",
@@ -857,7 +880,7 @@
  ],
  "gemini": {
   "gun": "2026-12-25",
-  "sayi": 51,
+  "sayi": 55,
   "uyari_80": false
  },
  "reddedilen": [
@@ -876,6 +899,10 @@
   {
    "t": 1798240206.1942825,
    "baslik": "Mersin'de soba zehirlenmesi faciası"
+  },
+  {
+   "t": 1798243844.384743,
+   "baslik": "Suç örgütü soruşturmasında tutuklu sayısı 144'e yükseldi"
   }
  ],
  "gorulen": [
@@ -891,15 +918,15 @@
   "21566885af6b",
   "0814921e59d0",
   "0c5233ecf475",
-  "a88c43e9a5f1",
-  "cb31efdc5e45",
-  "5e47dc942544",
+  "3acf160ec836",
+  "ee785cc95185",
+  "5101db1728cf",
   "030f3d6284e7",
   "ffa48c77412f",
   "549537c156a8",
   "50864f2c9074",
-  "402743b8a5c9",
-  "f749368f6bd9",
+  "4968e2f6ce73",
+  "15537060b950",
   "7ad59dcba33e",
   "d66d00a0a479",
   "b1346e69445f",
@@ -910,17 +937,19 @@
   "fc53463cbaeb",
   "e807288c0da4",
   "cdfc93bcabaa",
+  "bd526298ad24",
   "0b3183cf679e",
   "6b7083a78f8b",
   "992ede74280c",
+  "24992d50b4e9",
   "5560ab26a5d0",
   "daca567cf02d",
   "4ca36d19194d",
   "044b3a2559af",
   "0bd2e88264a2",
   "1f56b2221b51",
-  "e1d1cd7c78c2",
   "856c9cf8f3a1",
+  "b50dc3b5dc2e",
   "bdd2211e63b7",
   "858dcd7d3782",
   "51b9a694ef0e",
@@ -932,13 +961,19 @@
   "ae4efc0dccd4",
   "ae4d05623357",
   "173aff7d0b8a",
-  "14e5cae3c751",
   "3d1e8d9268f7",
+  "772488adc91d",
+  "3e9432510af2",
+  "f96954d88ad1",
+  "987fa8efb839",
+  "386e22e3f1b8",
+  "5e7f51daa40f",
+  "5381918c8a51",
   "ffa535bdbbb9",
   "002f16167af2",
+  "d077ce0e346b",
   "8e2ea985c724",
   "d2d8b134534e",
-  "5e7f51daa40f",
   "d3fe3083639f",
   "51bba1960aa2",
   "b087a2102b43",
@@ -964,11 +999,7 @@
   "1d022173d784",
   "b7647e6084e2",
   "7fdc4ede244e",
-  "c39800b4afe6",
-  "31229b1de7b7",
   "21fa854db9ca",
-  "0751d6139544",
-  "e8249ea2deb9",
   "7f8e8726485e",
   "db4a8c588c6c",
   "e8a83d54f49f",
@@ -1099,23 +1130,7 @@
   "8ed0a20d39d0",
   "d09b1305cfb5",
   "c57756682633",
-  "45826306572f",
-  "4c417f990293",
-  "f4166102f8be",
-  "7a3ecc28fcd9",
-  "efb951aa76e1",
-  "acf521282419",
-  "87cbd33de88c",
-  "8ced8317a62b",
-  "e3d5adeba3e2",
-  "fc53f2a034c3",
-  "4d288cdba6b5",
-  "8ff4382895ff",
-  "2beb340866b5",
-  "e1f6593bb7b1",
-  "f1ab60d36b7b",
-  "f07cf1bdef85",
-  "a0ae1d88e64d"
+  "45826306572f"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1451,24 +1466,14 @@
    "iz": "1dbdf52a29b203eb",
    "t": 1798233977.6432412,
    "baslik": "Kadınlar Türkiye Kupası'nda finalin adı Galatasaray-Fenerbahçe"
+  },
+  {
+   "iz": "cc921e3e695c994e",
+   "t": 1798243858.9260132,
+   "baslik": "Kuveyt'teki ABD askeri üssüne İHA saldırısı"
   }
  ],
  "bekleme_listesi": [
-  {
-   "t": 1798235962.1742542,
-   "baslik": "Satılmak istenen 22 bebek bulundu",
-   "puan": 9
-  },
-  {
-   "t": 1798235981.4679277,
-   "baslik": "Türkiye'nin yıllık ihracatında rekor",
-   "puan": 9
-  },
-  {
-   "t": 1798235981.4679742,
-   "baslik": "Peru'daki toprak kaymasında can kaybı arttı",
-   "puan": 8
-  },
   {
    "t": 1798235981.468027,
    "baslik": "Rusya ile Ukrayna arasında ateşkes sona erdi",
@@ -1518,6 +1523,16 @@
    "t": 1798242003.4342387,
    "baslik": "İSKİ arıtma tesisinin 2. kademesi hizmete açıldı",
    "puan": 7
+  },
+  {
+   "t": 1798243841.5296874,
+   "baslik": "Türkiye'nin yıllık ihracatında 287 milyar dolar rekoru",
+   "puan": 10
+  },
+  {
+   "t": 1798243841.5297742,
+   "baslik": "Mersin'de soba zehirlenmesi faciası",
+   "puan": 10
   }
  ],
  "ilginc_iz": [
@@ -1638,6 +1653,17 @@
    "puan": 9,
    "acilis_t": 1798233979.310327,
    "bitis_t": 1798320379.310327,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
+  },
+  {
+   "baslik": "Kuveyt'teki ABD askeri üssüne İHA saldırısı",
+   "metin": "Kuveyt yönetimi, dün düzenlenen ve bir ABD üssünü hedef alan insansız hava aracı saldırısının Irak topraklarından geldiğini açıkladı.",
+   "vurgu": "ABD ÜSSÜ",
+   "kategori": "dunya",
+   "puan": 9,
+   "acilis_t": 1798243860.3697357,
+   "bitis_t": 1798330260.3697357,
    "devam_sayisi": 0,
    "islenen_katmanlar": []
   }
