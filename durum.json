@@ -886,7 +886,7 @@
  ],
  "gemini": {
   "gun": "2026-12-26",
-  "sayi": 84,
+  "sayi": 85,
   "uyari_80": false
  },
  "reddedilen": [
@@ -908,8 +908,11 @@
   }
  ],
  "gorulen": [
+  "527ea36b3de8",
+  "1ea2d9e45c3b",
+  "4a858a1f87e6",
+  "6ffbb6099a5d",
   "3da28d623d43",
-  "9bd5e07697e6",
   "360ac04a44eb",
   "c677285dd07e",
   "69b006a68d4e",
@@ -918,9 +921,6 @@
   "9c07a6b8a162",
   "327dd01c6f9d",
   "fcc04cbf066e",
-  "4c0f83b16854",
-  "e03c7afb8ef0",
-  "d5a58beab3f7",
   "2e62ed61684e",
   "65d77981c910",
   "b0dcebcb5d4f",
@@ -938,41 +938,45 @@
   "ef45c97c66a6",
   "a2f28a4132bc",
   "36528a1d95aa",
-  "2fd7e0e77bc4",
   "3afd8c60fe73",
   "b61d0addbb08",
-  "87718e0cea42",
-  "32ccb9fbbd30",
-  "1737ccdc6cd1",
+  "0a67bd48d5d5",
+  "9a5b8ac52805",
   "e8f3dddc1e7a",
   "7f758cdd70ec",
   "b2355ebc8db1",
-  "a9d685c00531",
   "5130a1de7149",
+  "32ccb9fbbd30",
   "6fa35e1176a6",
   "632c345fa564",
-  "bd0be068a621",
+  "0a7e146d8e56",
   "7ccdc61543f8",
-  "78a4f97fd12c",
-  "a648ef420640",
+  "3fa5c542f8a0",
+  "bd0be068a621",
+  "cdd5bbfb6eb0",
   "fbbeb24d3647",
   "b537551d3b63",
   "fa6a61ef0b20",
-  "51a1db386259",
   "ead7e7af178d",
   "dc7ae180a9d3",
   "197873984f15",
   "d87d4bafc47f",
-  "284397523532",
   "2e3ac248b671",
   "8cf676c8ea8f",
-  "4d333e5998cd",
-  "dbeed5cc36d1",
   "7da38cd708d9",
+  "a7051251cf8a",
+  "dbeed5cc36d1",
+  "246b5be36432",
+  "6e43c7bbe3a3",
+  "0758afccdccc",
+  "f943f6ff4125",
+  "673bc91ca513",
+  "f5b83e0aa957",
   "e8bcfc68e508",
   "a1b08f799049",
-  "0758afccdccc",
+  "bf7c82ff9c3e",
   "11d541834e5f",
+  "0525b01f5de4",
   "726d18e8816d",
   "905d19b016b6",
   "68c053a314fc",
@@ -984,8 +988,11 @@
   "25ee8dc58371",
   "5e6eed8e71a9",
   "08aa60f542d7",
+  "f1efa6d0febc",
+  "e1feeeacb7f4",
   "ebb83ae8c744",
   "3960d07243ac",
+  "7a9b18946c09",
   "db9613c9c6ef",
   "40dd832f8928",
   "7b874caf4888",
@@ -1002,9 +1009,12 @@
   "b56531adc0f8",
   "fdeffa0a22b0",
   "1a2bd7b336f1",
-  "ff1c6cd8ab1d",
+  "5714fc5dd860",
   "0bd347b750da",
   "fe047c96f4fa",
+  "a11f7ba38662",
+  "757ae8819a6a",
+  "0b10ff0ea1f1",
   "aed172726e46",
   "da287606d188",
   "6222c73d9721",
@@ -1017,7 +1027,6 @@
   "db84a7435ec4",
   "535904177f5f",
   "77566c496ce2",
-  "0a7e146d8e56",
   "f0f9128d648c",
   "e4f69161f6f1",
   "db252835eba1",
@@ -1065,36 +1074,12 @@
   "f3902e6492fd",
   "4f6a54e44549",
   "819bab0e2296",
-  "0a67bd48d5d5",
   "574ba1104513",
   "ffbc2977b511",
   "c534249e918e",
   "aee101ee93a0",
-  "9a5b8ac52805",
   "c4abe8137028",
-  "5a23daf2d49e",
-  "6d106c046185",
-  "3f3ab1112226",
-  "4b82ff35ada3",
-  "13ca8b75b9e8",
-  "92b3b615705e",
-  "f9ecdd507489",
-  "987b959e7e94",
-  "35cd0ecba34e",
-  "b8613fbec799",
-  "29e05943cb84",
-  "46ab91b984aa",
-  "df03883cca29",
-  "c748ce5df45d",
-  "c7f0f3a9d8bc",
-  "edfae97d88d4",
-  "31ef519b147c",
-  "e3ab281c3166",
-  "75162dbeb084",
-  "24c24d75077f",
-  "df9658cbb349",
-  "97f4126f5ebe",
-  "8cc008430dbe"
+  "5a23daf2d49e"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1519,26 +1504,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798320815.3871737,
-   "baslik": "Suudi Arabistan'ın başkenti Riyad'a hava saldırısı",
-   "puan": 8
-  },
-  {
-   "t": 1798320815.3872168,
-   "baslik": "Çad'da askeri devriyeye terör saldırısı",
-   "puan": 8
-  },
-  {
-   "t": 1798320815.3872633,
-   "baslik": "Dünya Hızlı ve Yıldırım Satranç Şampiyonası başladı",
-   "puan": 8
-  },
-  {
-   "t": 1798322711.3699205,
-   "baslik": "Diyarbakır'da iş yerine silahlı saldırı",
-   "puan": 7
-  },
-  {
    "t": 1798322711.3699782,
    "baslik": "Elektrik tarifesinde yeni sınır uyarısı",
    "puan": 7
@@ -1586,6 +1551,36 @@
   {
    "t": 1798329737.5836234,
    "baslik": "Florida'da askeri hareketlilik",
+   "puan": 7
+  },
+  {
+   "t": 1798332899.9030156,
+   "baslik": "Van Muradiye Depreminin Hasar Bilançosu Açıklandı",
+   "puan": 9
+  },
+  {
+   "t": 1798332899.9030745,
+   "baslik": "2027 Yılı Ramazan İmsakiyesi Yayımlandı",
+   "puan": 8
+  },
+  {
+   "t": 1798332899.9031303,
+   "baslik": "2027 Yılı SGK Teşvikleri ve Destekleri Artırıldı",
+   "puan": 8
+  },
+  {
+   "t": 1798332899.903189,
+   "baslik": "Polonya Hava Sahasını İhlal Eden Rus İHA'sı Düştü",
+   "puan": 8
+  },
+  {
+   "t": 1798332899.9032571,
+   "baslik": "İstanbul Pendik'te Doğalgaz Patlaması: 4 Yaralı",
+   "puan": 8
+  },
+  {
+   "t": 1798332899.9033175,
+   "baslik": "Coinbase'de Yazılım Hatası Nedenli Varlık Hırsızlığı",
    "puan": 7
   }
  ],
@@ -1652,17 +1647,6 @@
   }
  ],
  "takipler": [
-  {
-   "baslik": "Kuveyt'teki ABD askeri üssüne İHA saldırısı",
-   "metin": "Kuveyt yönetimi, dün düzenlenen ve bir ABD üssünü hedef alan insansız hava aracı saldırısının Irak topraklarından geldiğini açıkladı.",
-   "vurgu": "ABD ÜSSÜ",
-   "kategori": "dunya",
-   "puan": 9,
-   "acilis_t": 1798243860.3697357,
-   "bitis_t": 1798330260.3697357,
-   "devam_sayisi": 0,
-   "islenen_katmanlar": []
-  },
   {
    "baslik": "Peru'daki toprak kaymasında can kaybı arttı",
    "metin": "Peru'nun güneyindeki toprak kaymasında nehir yakınındaki araçların sürüklenmesi sonucu hayatını kaybedenlerin sayısı 73'e çıktı.\n\n• Otomobil ve otobüsler sürüklendi\n• Arama kurtarma çalışmaları sürüyor",
