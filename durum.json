@@ -1,23 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798150014.0651946,
-   "baslik": "İkinci el araç satışında yeni düzenleme Resmi Gazete'de",
-   "metin": "İkinci el motorlu kara taşıtları satışındaki 6 ay ve 6 bin kilometre şartı değiştirildi.\n\n• Süre 4 aya indirildi, kilometre şartı kaldırıldı.\n• İlan kısıtlaması 1 Temmuz 2027'ye uzatıldı.",
-   "vurgu": "4 AY",
-   "ids": [
-    75,
-    50,
-    93
-   ],
-   "kategori": "ekonomi",
-   "acil": true,
-   "puan": 9,
-   "gelisme": true,
-   "takip_katman": "",
-   "siyasi": true
-  },
-  {
    "t": 1798172183.916403,
    "baslik": "Kongo'da sel felaketi: 115 ölü",
    "metin": "Kongo Demokratik Cumhuriyeti'nin başkentini vuran sel felaketinde en az 115 kişi yaşamını yitirdi.",
@@ -792,6 +775,17 @@
    "acil": true,
    "tur": "deprem",
    "puan": 8
+  },
+  {
+   "t": 1798411103.1732144,
+   "baslik": "Muğla Datça: 5,0 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 5,0\n• Derinlik: 6,8 km\n• Saat: 01.04\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "5,0",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 10
   }
  ],
  "buffer_istek": [
@@ -939,7 +933,8 @@
   1798391827.5533073,
   1798397849.7647095,
   1798401620.046767,
-  1798407156.0238242
+  1798407156.0238242,
+  1798411103.7759404
  ],
  "depremler": [
   "737721",
@@ -949,7 +944,8 @@
   "738095",
   "738308",
   "738661",
-  "739271"
+  "739271",
+  "739275"
  ],
  "gemini": {
   "gun": "2026-12-27",
@@ -1715,14 +1711,14 @@
    "iz": "dc8f33fccc029109",
    "t": 1798407156.0221617,
    "baslik": "Muğla Datça: 4,8 büyüklüğünde deprem"
+  },
+  {
+   "iz": "bae27bcf10aaf68d",
+   "t": 1798411103.771598,
+   "baslik": "Muğla Datça: 5,0 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [
-  {
-   "t": 1798405350.2364414,
-   "baslik": "Bitcoin 50 bin doların üzerine çıktı",
-   "puan": 8
-  },
   {
    "t": 1798405350.2364707,
    "baslik": "Hürmüz Boğazı'nda ABD'ye ait İHA düşürüldü",
