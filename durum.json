@@ -886,7 +886,7 @@
  ],
  "gemini": {
   "gun": "2026-12-26",
-  "sayi": 82,
+  "sayi": 84,
   "uyari_80": false
  },
  "reddedilen": [
@@ -901,12 +901,16 @@
   {
    "t": 1798328147.9847333,
    "baslik": "2027 yılı Ramazan imsakiyesi yayımlandı"
+  },
+  {
+   "t": 1798329737.5833642,
+   "baslik": "Van Muradiye depreminde hasar tespiti"
   }
  ],
  "gorulen": [
-  "6ffbb6099a5d",
-  "ea0ae092fd58",
   "3da28d623d43",
+  "9bd5e07697e6",
+  "360ac04a44eb",
   "c677285dd07e",
   "69b006a68d4e",
   "9efd09ef3446",
@@ -934,42 +938,42 @@
   "ef45c97c66a6",
   "a2f28a4132bc",
   "36528a1d95aa",
-  "7631a5b7edd8",
+  "2fd7e0e77bc4",
   "3afd8c60fe73",
   "b61d0addbb08",
+  "87718e0cea42",
   "32ccb9fbbd30",
-  "6fa35e1176a6",
+  "1737ccdc6cd1",
   "e8f3dddc1e7a",
   "7f758cdd70ec",
+  "b2355ebc8db1",
   "a9d685c00531",
   "5130a1de7149",
-  "0b37d9c08e83",
-  "4c3909fdff58",
-  "694b8351c046",
+  "6fa35e1176a6",
   "632c345fa564",
-  "fbefe3a15669",
-  "7ccdc61543f8",
-  "39073e019440",
-  "197873984f15",
   "bd0be068a621",
-  "3fa5c542f8a0",
-  "d977397ba473",
+  "7ccdc61543f8",
+  "78a4f97fd12c",
+  "a648ef420640",
   "fbbeb24d3647",
-  "9b14fea6d787",
+  "b537551d3b63",
   "fa6a61ef0b20",
   "51a1db386259",
   "ead7e7af178d",
   "dc7ae180a9d3",
+  "197873984f15",
   "d87d4bafc47f",
-  "009f1444675f",
   "284397523532",
   "2e3ac248b671",
   "8cf676c8ea8f",
-  "58be7cc83de7",
   "4d333e5998cd",
-  "7da38cd708d9",
   "dbeed5cc36d1",
+  "7da38cd708d9",
+  "e8bcfc68e508",
+  "a1b08f799049",
   "0758afccdccc",
+  "11d541834e5f",
+  "726d18e8816d",
   "905d19b016b6",
   "68c053a314fc",
   "1387d48b15bf",
@@ -985,13 +989,11 @@
   "db9613c9c6ef",
   "40dd832f8928",
   "7b874caf4888",
-  "246b5be36432",
   "48351c9df6af",
   "0429e6fedfcf",
   "c42e823b5a6f",
   "2eae8f06527d",
   "14e057cdeb4c",
-  "6e43c7bbe3a3",
   "6dd96e939281",
   "2d1ab03c02fc",
   "49243cecebac",
@@ -1003,6 +1005,8 @@
   "ff1c6cd8ab1d",
   "0bd347b750da",
   "fe047c96f4fa",
+  "aed172726e46",
+  "da287606d188",
   "6222c73d9721",
   "0c1ed7d9823b",
   "dffcda21a09f",
@@ -1090,19 +1094,7 @@
   "24c24d75077f",
   "df9658cbb349",
   "97f4126f5ebe",
-  "8cc008430dbe",
-  "b4aeb2e61e32",
-  "e5d288a8fd16",
-  "8d60c442c67b",
-  "825959f93988",
-  "76dba0a11bac",
-  "22c4547bbd2f",
-  "75229a1c2cad",
-  "ff32cdf15606",
-  "decf787a3888",
-  "81eca1989644",
-  "464f4fdfa5ea",
-  "c2985aa568b2"
+  "8cc008430dbe"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1527,31 +1519,6 @@
  ],
  "bekleme_listesi": [
   {
-   "t": 1798319025.8171747,
-   "baslik": "MİT'ten yasa dışı ödeme sistemine operasyon",
-   "puan": 7
-  },
-  {
-   "t": 1798319025.8172076,
-   "baslik": "Küba'da Alzheimer ilacına resmi onay",
-   "puan": 7
-  },
-  {
-   "t": 1798319025.817242,
-   "baslik": "Riyad'a hava saldırısı düzenlendi",
-   "puan": 7
-  },
-  {
-   "t": 1798320815.3870418,
-   "baslik": "Meteoroloji'den sarı kodlu uyarı: Kuvvetli yağış bekleniyor",
-   "puan": 8
-  },
-  {
-   "t": 1798320815.3871315,
-   "baslik": "Altı ilde kaçak medikal ürün operasyonu",
-   "puan": 8
-  },
-  {
    "t": 1798320815.3871737,
    "baslik": "Suudi Arabistan'ın başkenti Riyad'a hava saldırısı",
    "puan": 8
@@ -1600,6 +1567,26 @@
    "t": 1798328147.985124,
    "baslik": "Diyarbakır'da işyerine silahlı saldırı: 1 ölü, 2 yaralı",
    "puan": 8
+  },
+  {
+   "t": 1798329737.5834892,
+   "baslik": "Çad'da Boko Haram saldırısı",
+   "puan": 8
+  },
+  {
+   "t": 1798329737.5835345,
+   "baslik": "Emeklilik dilekçesi için kritik tarih",
+   "puan": 8
+  },
+  {
+   "t": 1798329737.58358,
+   "baslik": "Bolu'da ATV kazası",
+   "puan": 8
+  },
+  {
+   "t": 1798329737.5836234,
+   "baslik": "Florida'da askeri hareketlilik",
+   "puan": 7
   }
  ],
  "ilginc_iz": [
