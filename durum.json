@@ -1,21 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798172183.916403,
-   "baslik": "Kongo'da sel felaketi: 115 ölü",
-   "metin": "Kongo Demokratik Cumhuriyeti'nin başkentini vuran sel felaketinde en az 115 kişi yaşamını yitirdi.",
-   "vurgu": "115 KİŞİ",
-   "ids": [
-    42
-   ],
-   "kategori": "dunya",
-   "acil": false,
-   "puan": 8,
-   "gelisme": false,
-   "takip_katman": "",
-   "siyasi": false
-  },
-  {
    "t": 1798175418.1290982,
    "baslik": "Babunlarda şaşırtan insani özellik",
    "metin": "İki babun, kolay yemek ödüllerini defalarca reddederek daha zorlu görevleri seçti. Bu şaşırtıcı keşif, bazı maymunların öğrenmeyi ödül olarak gördüğünü gösteriyor.",
@@ -797,6 +782,23 @@
    "acil": true,
    "tur": "deprem",
    "puan": 8
+  },
+  {
+   "t": 1798433556.1124022,
+   "baslik": "Bakan Tekin'den yarıyıl ve ara tatil açıklaması",
+   "metin": "Milli Eğitim Bakanı Yusuf Tekin, yarıyıl tatilinin ertelenmesinin gündemde olmadığını açıkladı.\n\n• Takvim aynen uygulanacak\n• İkinci dönem ara tatili bayramla birleşti",
+   "vurgu": "DEĞİŞİKLİK YOK",
+   "ids": [
+    135,
+    5,
+    188
+   ],
+   "kategori": "egitim",
+   "acil": false,
+   "puan": 8,
+   "gelisme": false,
+   "takip_katman": "",
+   "siyasi": true
   }
  ],
  "buffer_istek": [
@@ -946,7 +948,8 @@
   1798401620.046767,
   1798407156.0238242,
   1798411103.7759404,
-  1798420374.4660943
+  1798420374.4660943,
+  1798433556.827872
  ],
  "depremler": [
   "737721",
@@ -962,40 +965,118 @@
  ],
  "gemini": {
   "gun": "2026-12-27",
-  "sayi": 66,
+  "sayi": 71,
   "uyari_80": false
  },
  "reddedilen": [
   {
    "t": 1798430199.8632112,
    "baslik": "Aydın'da trenin altında kalan kadın hayatını kaybetti"
+  },
+  {
+   "t": 1798433535.801003,
+   "baslik": "Riyad semalarında İHA'lar imha edildi"
+  },
+  {
+   "t": 1798433551.5061839,
+   "baslik": "Hürmüz Boğazı'nda ABD'ye ait İHA düşürüldü"
   }
  ],
  "gorulen": [
-  "87ca5f891446",
-  "6bcc1caa712d",
-  "c4c83fc8faed",
-  "b43527f97afc",
-  "57addf9a3560",
-  "49ac85e05a4f",
-  "8876a32fa048",
-  "853336d4b8ad",
-  "81057f915945",
-  "9ade42595acb",
-  "b3b09e2c410d",
-  "f11e19fe380c",
-  "b6499af4ff2b",
-  "efc00e76dc81",
-  "9796a6cb3f94",
-  "2aff02c3e7fe",
-  "e9424f1ddaff",
-  "f9d700001e99",
-  "bf9113413f49",
-  "1a326bbf3551",
-  "600b0f8d355d",
-  "58cc639ee63d",
+  "1432ffbb766d",
+  "ae04bb6f3af0",
+  "7db96736bf0f",
+  "e9fc00325382",
+  "70a7b7e04f48",
+  "4fdb1d3381d5",
+  "5b86122fd909",
+  "8fd070e76fe5",
+  "205843d871bb",
+  "6f1dae04d001",
+  "dfb2e7b39859",
+  "12c60f051252",
+  "c41647c6eafb",
+  "4384f216ca1c",
+  "4c0abf37123e",
+  "19b82344648e",
+  "63417b81dac2",
+  "4de4e369737a",
+  "20e1f5778d86",
+  "31d2d2b03586",
+  "efb0db3e8247",
+  "7f89a8b0c514",
+  "e30bb08efb74",
+  "bd44829fe2b4",
+  "e3774641b501",
+  "b308733dd8d3",
+  "5dff3f4379a6",
+  "b1cc694d10a1",
+  "6391ee73039c",
+  "37c5ff2081a9",
+  "51b48a31d8e6",
+  "f5bb670535b9",
+  "e205647c0b67",
+  "16f805c37663",
+  "e8b726ed1ab0",
+  "85c6531e3592",
+  "3d633e363363",
+  "8dcbac47de08",
+  "bbb1c270b145",
+  "4a62d027c630",
+  "e6a14135ef50",
+  "48266814059e",
+  "d614d17e1312",
+  "99b8544bcdfe",
+  "4b10e13af8b0",
+  "c34e66117e6f",
+  "ced1f38a28d7",
+  "ecfc7d900eb1",
+  "b0017f9b0937",
+  "918989bc17e8",
+  "1495c64b13b4",
   "21eb9f77df31",
+  "11a62b553f0f",
+  "a6f54c5456b1",
+  "17a58337cf84",
+  "2762be327f3d",
+  "430c51166983",
+  "9a7db1041c3d",
+  "c2e2d4f27064",
+  "ba44a661c15f",
+  "5f9b600604bd",
+  "9598deae91f1",
+  "c297df4cb4c5",
+  "a97d95c25589",
+  "c18244ad2152",
+  "3a6b9606fcba",
+  "ebd5dee02250",
+  "ff649772f14d",
+  "b1b4273e2493",
+  "cb010165e8d1",
+  "7440a43c34dc",
+  "6750de93d5d0",
+  "cf2010e3969a",
+  "b684d68fb31c",
+  "2e19142ac444",
+  "7164fa6f165f",
+  "9a3751193e2e",
+  "9dab615e310c",
+  "a3bf7f110f63",
+  "fb043b1e61f8",
+  "ae555dc8f74c",
+  "a1d04cb655b7",
+  "b7c7addd4a5c",
+  "e856b8cf35ad",
+  "e2eb6c65e8b0",
+  "403892a577d1",
+  "cbc2c2252a50",
+  "f4c4e1c35b72",
+  "58cc639ee63d",
+  "5cb283bd94d4",
+  "b84bb2c04071",
+  "9a34bda0c493",
   "86997c5471d4",
+  "9f7b2a3efba9",
   "594eea521c38",
   "21a4b2eb997e",
   "26200ffc7d87",
@@ -1006,13 +1087,11 @@
   "9632797462d0",
   "a142b79ea20a",
   "11c13c5d5317",
-  "7d389ac8fb5e",
   "6b4a912c021d",
   "b8e909ea0f8f",
   "521b094db2b4",
   "8d989047cbeb",
   "fa5b711159da",
-  "1da28e610705",
   "c6c5265b5c1c",
   "8ef88fb20196",
   "633888cd7bcd",
@@ -1022,16 +1101,6 @@
   "f96f0fc0fedc",
   "eeddcfd22ff6",
   "b4775f0f2bf0",
-  "76a991e94790",
-  "7f685b14abba",
-  "5024bb118bce",
-  "7431e2615273",
-  "c2177164feff",
-  "8424e10ee712",
-  "8ce1958e9ed6",
-  "ece1953fb67a",
-  "155e3beec9a3",
-  "2588a0c0153d",
   "6b9368b4d3d0",
   "7ac6d8eba601",
   "86b79e62b905",
@@ -1039,6 +1108,16 @@
   "a2e0e296314f",
   "bbec57adb4c1",
   "2a01d1e1163e",
+  "2588a0c0153d",
+  "155e3beec9a3",
+  "ece1953fb67a",
+  "8ce1958e9ed6",
+  "8424e10ee712",
+  "c2177164feff",
+  "7431e2615273",
+  "5024bb118bce",
+  "7f685b14abba",
+  "76a991e94790",
   "a31ec4173e21",
   "10984b969968",
   "9d1e453fa6ac",
@@ -1051,9 +1130,9 @@
   "f06a616f907d",
   "63bfee3f5eb5",
   "e93cc723def3",
-  "af417c65c9f0",
+  "74b805db5460",
   "ea0f2719d871",
-  "0dc7ae775fd8",
+  "e655f9445970",
   "2b9b6a6a01b4",
   "d68c9f875d29",
   "99623c68bbb3",
@@ -1070,20 +1149,20 @@
   "6994ad51668a",
   "f51e5d2b5c43",
   "5d12bbfc0fd5",
-  "c2e2d4f27064",
-  "501d8bcec2d2",
+  "de24ec395f3b",
   "4bcb99679b0b",
   "35da77079cf5",
   "51ecbabc0797",
-  "71ec93fed3c6",
-  "ce5929b2bf30",
-  "cbc32a20db83",
-  "0e2c980f7b74",
   "2eca2747a4f7",
+  "0e2c980f7b74",
+  "cbc32a20db83",
+  "ce5929b2bf30",
+  "71ec93fed3c6",
   "80da114d2c92",
   "7cd5474002a3",
   "920160450b04",
   "51a07a15170e",
+  "853336d4b8ad",
   "d064233d1f04",
   "7a4bf2848880",
   "1e172b03ade5",
@@ -1096,28 +1175,7 @@
   "74b56419ab21",
   "bfb9cf8acd2b",
   "18b25253119f",
-  "5637d98bc643",
-  "f433d80dbcf4",
-  "bec1e9cd929e",
-  "b9058eb41761",
-  "ac109b3428a6",
-  "294300ff319a",
-  "8aff5464ad11",
-  "61a17c6cd270",
-  "f0e937cb6845",
-  "90bdd5f21e3b",
-  "09c458b8419a",
-  "3f9c9cbc1a9f",
-  "fbbe2868101d",
-  "e2ff63d20b60",
-  "e36edfbf0a71",
-  "228f5f9805ae",
-  "513ce6828f1b",
-  "4030ac85c408",
-  "07b8869b633d",
-  "0af9754b2d74",
-  "9345528b38e6",
-  "089ccddc4689"
+  "5637d98bc643"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1638,85 +1696,14 @@
    "iz": "bc43fbd0f5560b4c",
    "t": 1798420374.4639442,
    "baslik": "Muğla Datça: 4,5 büyüklüğünde deprem"
+  },
+  {
+   "iz": "f4f93f1cd76cf3f8",
+   "t": 1798433556.8256083,
+   "baslik": "Bakan Tekin'den yarıyıl ve ara tatil açıklaması"
   }
  ],
- "bekleme_listesi": [
-  {
-   "t": 1798416599.1636524,
-   "baslik": "Mardin'de soba zehirlenmesi: 2 ölü",
-   "puan": 8
-  },
-  {
-   "t": 1798416599.1637275,
-   "baslik": "Bazı ilçelerde kar nedeniyle eğitime ara",
-   "puan": 7
-  },
-  {
-   "t": 1798416599.163792,
-   "baslik": "Kamerun'da konser girişinde izdiham: 9 ölü",
-   "puan": 7
-  },
-  {
-   "t": 1798416599.1638572,
-   "baslik": "Bitcoin 50 bin dolar eşiğini aştı",
-   "puan": 7
-  },
-  {
-   "t": 1798426783.8325326,
-   "baslik": "Trump'tan Fed Açıklaması",
-   "puan": 8
-  },
-  {
-   "t": 1798426783.8326077,
-   "baslik": "Samsun Çarşamba Havalimanı Yenilendi",
-   "puan": 7
-  },
-  {
-   "t": 1798426783.8326876,
-   "baslik": "Ege Denizi'nde Deprem",
-   "puan": 8
-  },
-  {
-   "t": 1798426783.8327577,
-   "baslik": "Hürmüz Boğazı'nda İHA Düşürüldü",
-   "puan": 7
-  },
-  {
-   "t": 1798426783.8328295,
-   "baslik": "Bitcoin 50 Bin Doları Aştı",
-   "puan": 7
-  },
-  {
-   "t": 1798426783.832905,
-   "baslik": "Uzaktan Sağlık Hizmeti Verileri",
-   "puan": 7
-  },
-  {
-   "t": 1798430197.1582189,
-   "baslik": "Ömer Kutluay El Clasico'da sahneye çıktı",
-   "puan": 9
-  },
-  {
-   "t": 1798430199.863338,
-   "baslik": "Hürmüz Boğazı'nda ABD'ye ait İHA düşürüldü",
-   "puan": 9
-  },
-  {
-   "t": 1798430199.8633895,
-   "baslik": "Manisa'da otomobil ile minibüs çarpıştı: 5 yaralı",
-   "puan": 8
-  },
-  {
-   "t": 1798430199.863434,
-   "baslik": "Kamerun'da rap konserinde izdiham: 9 ölü",
-   "puan": 8
-  },
-  {
-   "t": 1798430199.8634796,
-   "baslik": "Samsun Çarşamba Havalimanı'nın iniş sistemi yenilendi",
-   "puan": 8
-  }
- ],
+ "bekleme_listesi": [],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
@@ -1790,17 +1777,6 @@
   }
  ],
  "takipler": [
-  {
-   "baslik": "Van Muradiye'de deprem nedeniyle okullara 5 gün ara verildi",
-   "metin": "Van'ın Muradiye ilçesinde meydana gelen depremlerin ardından okullarda eğitime 5 gün ara verildi.\n• Kaymakamlık, bazı kamu personeline idari izin verildiğini duyurdu.",
-   "vurgu": "5 GÜN",
-   "kategori": "egitim",
-   "puan": 10,
-   "acilis_t": 1798344235.501573,
-   "bitis_t": 1798430635.501573,
-   "devam_sayisi": 0,
-   "islenen_katmanlar": []
-  },
   {
    "baslik": "Ekvador'da sel ve heyelan felaketi: 17 ölü",
    "metin": "Ekvador'un kuzeyindeki Esmeraldas eyaletinde şiddetli yağışların yol açtığı sel ve heyelanlarda 17 kişi yaşamını yitirdi.\n\n• 8 eyalette acil durum ilan edildi",
@@ -1930,6 +1906,17 @@
    "puan": 8,
    "acilis_t": 1798407157.0894346,
    "bitis_t": 1798493557.0894346,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
+  },
+  {
+   "baslik": "Bakan Tekin'den yarıyıl ve ara tatil açıklaması",
+   "metin": "Milli Eğitim Bakanı Yusuf Tekin, yarıyıl tatilinin ertelenmesinin gündemde olmadığını açıkladı.\n\n• Takvim aynen uygulanacak\n• İkinci dönem ara tatili bayramla birleşti",
+   "vurgu": "DEĞİŞİKLİK YOK",
+   "kategori": "egitim",
+   "puan": 8,
+   "acilis_t": 1798433557.750911,
+   "bitis_t": 1798519957.750911,
    "devam_sayisi": 0,
    "islenen_katmanlar": []
   }
