@@ -786,6 +786,17 @@
    "acil": true,
    "tur": "deprem",
    "puan": 10
+  },
+  {
+   "t": 1798420373.6369233,
+   "baslik": "Muğla Datça: 4,5 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,5\n• Derinlik: 6,1 km\n• Saat: 03.29\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,5",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -934,7 +945,8 @@
   1798397849.7647095,
   1798401620.046767,
   1798407156.0238242,
-  1798411103.7759404
+  1798411103.7759404,
+  1798420374.4660943
  ],
  "depremler": [
   "737721",
@@ -945,7 +957,8 @@
   "738308",
   "738661",
   "739271",
-  "739275"
+  "739275",
+  "739290"
  ],
  "gemini": {
   "gun": "2026-12-27",
@@ -1686,34 +1699,14 @@
    "iz": "bae27bcf10aaf68d",
    "t": 1798411103.771598,
    "baslik": "Muğla Datça: 5,0 büyüklüğünde deprem"
+  },
+  {
+   "iz": "bc43fbd0f5560b4c",
+   "t": 1798420374.4639442,
+   "baslik": "Muğla Datça: 4,5 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [
-  {
-   "t": 1798409103.233637,
-   "baslik": "Uzaktan Hasta Değerlendirme Sistemi ile binlerce muayene yapıldı",
-   "puan": 7
-  },
-  {
-   "t": 1798412986.1691704,
-   "baslik": "Kamerun'daki konser girişinde izdiham: 9 ölü",
-   "puan": 9
-  },
-  {
-   "t": 1798412986.169228,
-   "baslik": "Hürmüz Boğazı'nda tanker vuruldu, İHA düşürüldü",
-   "puan": 9
-  },
-  {
-   "t": 1798412986.1693072,
-   "baslik": "Uzaktan Hasta Değerlendirme Sistemi açıklaması",
-   "puan": 8
-  },
-  {
-   "t": 1798412986.1693578,
-   "baslik": "Kadınlar Türkiye Kupası finali ertelendi",
-   "puan": 8
-  },
   {
    "t": 1798414721.676835,
    "baslik": "Türkiye dahil 6 ülkeden Sudan açıklaması",
