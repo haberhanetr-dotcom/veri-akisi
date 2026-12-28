@@ -774,6 +774,17 @@
    "gelisme": true,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798460342.3252754,
+   "baslik": "Muğla Datça: 4,8 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,8\n• Derinlik: 10,9 km\n• Saat: 14.26\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,8",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -929,7 +940,8 @@
   1798440068.830764,
   1798445183.5158966,
   1798454775.5934608,
-  1798457533.9538765
+  1798457533.9538765,
+  1798460342.938617
  ],
  "depremler": [
   "737721",
@@ -943,7 +955,8 @@
   "739275",
   "739290",
   "739313",
-  "739337"
+  "739337",
+  "739341"
  ],
  "gemini": {
   "gun": "2026-12-28",
@@ -1860,6 +1873,11 @@
    "iz": "8dc48ae5f6e2f2df",
    "t": 1798457533.9506056,
    "baslik": "Tasfiye edilen fonlarda ödemeler sürüyor"
+  },
+  {
+   "iz": "448ac41faa39979b",
+   "t": 1798460342.9371383,
+   "baslik": "Muğla Datça: 4,8 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [],
