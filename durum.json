@@ -1,19 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798178270.2076874,
-   "baslik": "Kagome Kuantum Mıknatısta 5/9 Kesirli Mıknatıslanma",
-   "metin": "Uluslararası bir araştırma ekibi, 120 tesla gibi ultra yüksek manyetik alanlar kullanarak bir kagome kuantum mıknatusta ilk kez 5/9 kesirli mıknatıslanma platosu gözlemledi.",
-   "vurgu": "120 Tesla",
-   "ids": [
-    17
-   ],
-   "kategori": "ilginc",
-   "acil": false,
-   "puan": 9,
-   "siyasi": false
-  },
-  {
    "t": 1798181551.0941875,
    "baslik": "İkinci el araç satışında yeni düzenleme Resmi Gazete'de",
    "metin": "Resmi Gazete'de yayımlanan yönetmelikle ikinci el araç ticaretinde bekleme süresi 4 aya indirildi.\n\n• 6 bin kilometre şartı kaldırıldı\n• Tavsiye fiyat kısıtı uzatıldı",
@@ -801,6 +788,17 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": false
+  },
+  {
+   "t": 1798440068.233203,
+   "baslik": "Van Muradiye: 4,4 büyüklüğünde deprem",
+   "metin": "DEPREM | Van Muradiye\n\n• Büyüklük: 4,4\n• Derinlik: 13,4 km\n• Saat: 08.54\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,4",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -952,7 +950,8 @@
   1798411103.7759404,
   1798420374.4660943,
   1798433556.827872,
-  1798436779.1770003
+  1798436779.1770003,
+  1798440068.830764
  ],
  "depremler": [
   "737721",
@@ -964,7 +963,8 @@
   "738661",
   "739271",
   "739275",
-  "739290"
+  "739290",
+  "739313"
  ],
  "gemini": {
   "gun": "2026-12-27",
@@ -1749,6 +1749,11 @@
    "iz": "a98d90acced0ea70",
    "t": 1798436779.1749718,
    "baslik": "Brent petrol fiyatlarında düşüş"
+  },
+  {
+   "iz": "c0a3cbaf8cf35b21",
+   "t": 1798440068.829177,
+   "baslik": "Van Muradiye: 4,4 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [],
