@@ -1,23 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798193675.8817112,
-   "baslik": "SGK'nin geri ödeme listesine 66 yeni ilaç eklendi",
-   "metin": "Sosyal Güvenlik Kurumu'nun (SGK) geri ödeme listesine 9'u kanser, 14'ü diyabet olmak üzere toplam 66 ilaç eklendi.\n\n• Listeye eklenen ilaçların 63'ünün yerli üretim olduğu bildirildi.",
-   "vurgu": "66 İLAÇ",
-   "ids": [
-    310,
-    329,
-    348
-   ],
-   "kategori": "ekonomi",
-   "acil": false,
-   "puan": 9,
-   "gelisme": false,
-   "takip_katman": "",
-   "siyasi": false
-  },
-  {
    "t": 1798198212.5936952,
    "baslik": "İtalya'da solunum yolu enfeksiyonu",
    "metin": "İtalya'da bir haftada yaklaşık 835 bin solunum yolu enfeksiyonu vakası bildirildi.",
@@ -778,6 +761,17 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": true
+  },
+  {
+   "t": 1798454774.968623,
+   "baslik": "Muğla Datça: 4,6 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,6\n• Derinlik: 8,9 km\n• Saat: 13.27\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,6",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -931,7 +925,8 @@
   1798433556.827872,
   1798436779.1770003,
   1798440068.830764,
-  1798445183.5158966
+  1798445183.5158966,
+  1798454775.5934608
  ],
  "depremler": [
   "737721",
@@ -944,7 +939,8 @@
   "739271",
   "739275",
   "739290",
-  "739313"
+  "739313",
+  "739337"
  ],
  "gemini": {
   "gun": "2026-12-28",
@@ -1855,6 +1851,11 @@
    "iz": "1e0da5a0dceb56e0",
    "t": 1798445183.5135515,
    "baslik": "Ekonomik güven endeksi aralıkta geriledi"
+  },
+  {
+   "iz": "7d5704e7febea91d",
+   "t": 1798454775.5193932,
+   "baslik": "Muğla Datça: 4,6 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [],
