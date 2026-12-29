@@ -1,24 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798301957.4211838,
-   "baslik": "MİT'ten siber suç altyapısına operasyon",
-   "metin": "MİT, suç gelirlerinin transferinde kullanılan yasa dışı ödeme sistemi AlfaSystems altyapısına operasyon düzenledi. \n• Yurt dışındaki sunuculara müdahale edildi \n• 18 internet sitesi devre dışı bırakıldı",
-   "vurgu": "18 İNTERNET SİTESİ",
-   "ids": [
-    43,
-    158,
-    172,
-    192
-   ],
-   "kategori": "asayis",
-   "acil": false,
-   "puan": 9,
-   "gelisme": true,
-   "takip_katman": "sonuc_etki",
-   "siyasi": false
-  },
-  {
    "t": 1798315337.5285196,
    "baslik": "SOM-B1 seyir füzesi AKINCI'dan başarıyla atıldı",
    "metin": "ROKETSAN ve TÜBİTAK SAGE iş birliğinde geliştirilen SOM-B1 seyir füzesi, Bayraktar AKINCI TİHA'dan yapılan test atışında hedefini vurdu.\n• Füzenin İHA entegrasyonu test edildi\n• Hedef tam isabetle imha edildi",
@@ -975,22 +957,10 @@
  ],
  "gemini": {
   "gun": "2026-12-29",
-  "sayi": 47,
+  "sayi": 55,
   "uyari_80": false
  },
  "reddedilen": [
-  {
-   "t": 1798552025.8898416,
-   "baslik": "Meteoroloji'den 14 il için sarı kodlu uyarı"
-  },
-  {
-   "t": 1798552030.2191594,
-   "baslik": "Samsun'da gemi karaya oturdu"
-  },
-  {
-   "t": 1798552046.1894572,
-   "baslik": "Nijerya'da kamyon kazası: 41 ölü"
-  },
   {
    "t": 1798560618.1312315,
    "baslik": "Meteoroloji'den 14 il için sarı kodlu uyarı"
@@ -1334,11 +1304,6 @@
  "ozet": "2026-12-28",
  "sabah": "2026-12-27",
  "gonderilen_iz": [
-  {
-   "iz": "33674ebf95d55fe2",
-   "t": 1797957302.4200478,
-   "baslik": "Borsa İstanbul'da BIST 100 endeksi günü düşüşle tamamladı"
-  },
   {
    "iz": "9a08e8da9ca56839",
    "t": 1797965023.8788936,
