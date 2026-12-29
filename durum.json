@@ -1,24 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798285528.7575262,
-   "baslik": "Endonezya'dan S-400 açıklaması",
-   "metin": "Endonezya, Türkiye'den Rus yapımı S-400 hava savunma sistemlerini satın alacağı yönündeki haberleri yalanladı.\n\n• İki ülke arasında anlaşma yok",
-   "vurgu": "S-400",
-   "ids": [
-    155,
-    196,
-    222,
-    316
-   ],
-   "kategori": "dunya",
-   "acil": true,
-   "puan": 9,
-   "gelisme": true,
-   "takip_katman": "",
-   "siyasi": true
-  },
-  {
    "t": 1798290347.9740124,
    "baslik": "Uludağ'da telesiyej arızasında mahsur kalan 64 kişi kurtarıldı",
    "metin": "Uludağ'daki bir otele ait telesiyejde meydana gelen teknik arıza nedeniyle havada mahsur kalan 64 kişi kurtarıldı.\n• AFAD ve JAK ekipleri müdahale etti\n• Tüm vatandaşlar güvenle tahliye edildi",
@@ -977,7 +959,7 @@
  ],
  "gemini": {
   "gun": "2026-12-29",
-  "sayi": 16,
+  "sayi": 24,
   "uyari_80": false
  },
  "reddedilen": [
@@ -1992,17 +1974,6 @@
   }
  ],
  "takipler": [
-  {
-   "baslik": "Tasfiye edilen fonlarda ödemeler sürüyor",
-   "metin": "SPK, tasfiye edilen yatırım fonlarında hak sahiplerine toplam 199,5 milyar TL ödeme yapıldığını açıkladı.\n• 250 bin TL altındakiler için süre 31 Aralık",
-   "vurgu": "199,5 MİLYAR TL",
-   "kategori": "ekonomi",
-   "puan": 9,
-   "acilis_t": 1798457535.1901174,
-   "bitis_t": 1798543935.1901174,
-   "devam_sayisi": 0,
-   "islenen_katmanlar": []
-  },
   {
    "baslik": "Esenyurt'ta yıkılan bina D100 karayoluna devrildi",
    "metin": "İstanbul Esenyurt'ta kentsel dönüşüm kapsamında yıkımı yapılan 11 katlı bina D100 karayolu yönüne doğru çöktü.\n\n• Olayda ölen ya da yaralanan olmazken soruşturma başlatıldı.",
