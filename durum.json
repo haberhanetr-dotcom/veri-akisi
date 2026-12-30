@@ -1,26 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798351839.6420646,
-   "baslik": "Sabah postu",
-   "kategori": "yasam",
-   "siyasi": false,
-   "tur": "sabit"
-  },
-  {
-   "t": 1798354727.9163556,
-   "baslik": "30 Yıllık Antilop Kalıntısı Sırrı",
-   "metin": "Çin'de 1996 yılında bir köylünün ev inşa ederkenkum yığınında bulduğu spiral boynuzlu nesli tükenmiş antilop kalıntıları, aslında iki farklı soyun tek bir tür olduğunu ortaya koydu.",
-   "vurgu": "30 YIL",
-   "ids": [
-    5
-   ],
-   "kategori": "ilginc",
-   "acil": false,
-   "puan": 8,
-   "siyasi": false
-  },
-  {
    "t": 1798357618.3589768,
    "baslik": "EPDK'dan 2027 yılı tarife ve limit kararları",
    "metin": "Enerji Piyasası Düzenleme Kurumu, 2027 yılı elektrik ve doğalgaz piyasası bedellerini belirledi.\n\n• Serbest tüketici limiti belirlendi\n• Lisans ve iletim bedelleri açıklandı",
@@ -750,6 +730,17 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": true
+  },
+  {
+   "t": 1798614485.6452694,
+   "baslik": "Muğla Datça: 4,0 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,0\n• Derinlik: 5,1 km\n• Saat: 09.25\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,0",
+   "kategori": "acil",
+   "siyasi": false,
+   "acil": true,
+   "tur": "deprem",
+   "puan": 8
   }
  ],
  "buffer_istek": [
@@ -929,7 +920,8 @@
   1798576466.9055076,
   1798583017.0707042,
   1798607878.6917717,
-  1798610853.0967517
+  1798610853.0967517,
+  1798614486.8073967
  ],
  "depremler": [
   "737721",
@@ -944,7 +936,8 @@
   "739290",
   "739313",
   "739337",
-  "739341"
+  "739341",
+  "739590"
  ],
  "gemini": {
   "gun": "2026-12-29",
@@ -1237,11 +1230,6 @@
  "ozet": "2026-12-29",
  "sabah": "2026-12-27",
  "gonderilen_iz": [
-  {
-   "iz": "011696e4855b304b",
-   "t": 1798006744.2119675,
-   "baslik": "Avrupa Ökse Otu Rekor Kırdı"
-  },
   {
    "iz": "6e77bc7d9048e951",
    "t": 1798011203.587616,
@@ -1786,6 +1774,11 @@
    "iz": "d8e2863be9a8ee18",
    "t": 1798610853.094323,
    "baslik": "Raylı Sistemler Yılın İlk Günü Ücretsiz"
+  },
+  {
+   "iz": "e00ad80d0f565cad",
+   "t": 1798614486.805699,
+   "baslik": "Muğla Datça: 4,0 büyüklüğünde deprem"
   }
  ],
  "bekleme_listesi": [],
@@ -1888,17 +1881,6 @@
  ],
  "takipler": [
   {
-   "baslik": "ABD'nin Küba'ya yönelik askeri saldırısı uluslararası tepki çekti",
-   "metin": "ABD'nin Küba'ya düzenlediği hava saldırısı uluslararası alanda tepkilere ve diplomatik tartışmalara neden oldu.\n• Birçok ülke ve lider kınama mesajı yayımladı\n• Seyahat uyarısı 3'üncü seviyeye çıkarıldı",
-   "vurgu": "KÜBA SALDIRISI",
-   "kategori": "dunya",
-   "puan": 10,
-   "acilis_t": 1798526852.7505941,
-   "bitis_t": 1798613252.7505941,
-   "devam_sayisi": 0,
-   "islenen_katmanlar": []
-  },
-  {
    "baslik": "İstanbul'da yılbaşı tedbirleri: 8 ilçeye araç yasağı",
    "metin": "İstanbul Valiliği yılbaşı güvenlik tedbirlerini açıkladı.\n\n• 52 bin 239 personel görev yapacak\n• 8 ilçeye ağır tonajlı araç girişi yasaklandı\n• 1667 noktada denetim yapılacak",
    "vurgu": "52 BİN PERSONEL",
@@ -1983,6 +1965,17 @@
    "puan": 8,
    "acilis_t": 1798610854.173024,
    "bitis_t": 1798697254.173024,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
+  },
+  {
+   "baslik": "Muğla Datça: 4,0 büyüklüğünde deprem",
+   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,0\n• Derinlik: 5,1 km\n• Saat: 09.25\n\nİlk verilerdir, güncellenebilir. (AFAD)",
+   "vurgu": "4,0",
+   "kategori": "acil",
+   "puan": 8,
+   "acilis_t": 1798614488.066243,
+   "bitis_t": 1798700888.066243,
    "devam_sayisi": 0,
    "islenen_katmanlar": []
   }
