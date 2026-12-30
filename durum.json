@@ -1,29 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798364800.8377845,
-   "baslik": "Van Muradiye afet bölgesi ilan edildi",
-   "metin": "Tarım ve Orman Bakanı İbrahim Yumaklı, Van'ın Muradiye ilçesinin genel hayata etkili afet bölgesi ilan edildiğini açıkladı.\n\n• Hasar tespitleri tamamlandı\n• 592 konut ağır hasarlı",
-   "vurgu": "GENEL HAYATA ETKİLİ",
-   "ids": [
-    40,
-    57,
-    122,
-    136,
-    141,
-    161,
-    168,
-    178,
-    308
-   ],
-   "kategori": "acil",
-   "acil": true,
-   "puan": 9,
-   "gelisme": true,
-   "takip_katman": "",
-   "siyasi": true
-  },
-  {
    "t": 1798368811.6920133,
    "baslik": "Melissa Vargas yılın en iyi voleybolcusu seçildi",
    "metin": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi.\n• Sıralamada Zehra Güneş ikinci sırada yer aldı.",
@@ -940,7 +917,7 @@
  ],
  "gemini": {
   "gun": "2026-12-30",
-  "sayi": 14,
+  "sayi": 22,
   "uyari_80": false
  },
  "reddedilen": [
