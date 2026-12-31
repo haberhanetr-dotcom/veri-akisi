@@ -657,6 +657,21 @@
    "gelisme": false,
    "takip_katman": "",
    "siyasi": true
+  },
+  {
+   "t": 1798690718.9000149,
+   "baslik": "Süpermarkete siber saldırının maliyeti 647 milyon dolar oldu",
+   "metin": "Avustralyalı perakende devi Woolworths, çevrim içi işlemlerini durdurmak zorunda kaldığı siber saldırı nedeniyle 647 milyon dolar zarar açıkladı.",
+   "vurgu": "647 MİLYON DOLAR",
+   "ids": [
+    58
+   ],
+   "kategori": "ekonomi",
+   "acil": false,
+   "puan": 8,
+   "gelisme": false,
+   "takip_katman": "",
+   "siyasi": false
   }
  ],
  "buffer_istek": [
@@ -846,7 +861,8 @@
   1798648823.4159105,
   1798659534.3094761,
   1798662118.0537765,
-  1798677664.7177198
+  1798677664.7177198,
+  1798690719.5405195
  ],
  "depremler": [
   "737721",
@@ -866,60 +882,96 @@
  ],
  "gemini": {
   "gun": "2026-12-30",
-  "sayi": 93,
+  "sayi": 98,
   "uyari_80": false
  },
  "reddedilen": [
   {
    "t": 1798687378.24698,
    "baslik": "Erzurum'da yolcu otobüsü devrildi"
+  },
+  {
+   "t": 1798690709.6461253,
+   "baslik": "Erzurum'da tur otobüsü uçuruma devrildi: 23 ölü, 25 yaralı"
+  },
+  {
+   "t": 1798690712.264443,
+   "baslik": "Snapchat çocuk güvenliği uzlaşması için 500 milyon dolar ödeyecek"
   }
  ],
  "gorulen": [
-  "0e4c94609ebe",
-  "c4c131387dbb",
-  "5c9691664dd6",
+  "3974a30f6b47",
+  "6dc2490de869",
+  "2a49bbd9e0f1",
+  "ded33cb6801d",
+  "6c806645c471",
+  "8b8b301df44f",
+  "19fba1997688",
+  "720653dcbabf",
+  "c46216b0ec18",
+  "e81d8356eded",
+  "9a0291fb7dc6",
+  "04916adeba9c",
+  "686020e5bfaf",
+  "19e4b0f22586",
+  "61686d85dd08",
+  "b9df1411fca1",
+  "9f2c2845f830",
+  "5b520e7a759e",
+  "305610e1d064",
+  "22cdd1b0f84c",
+  "01e797836844",
   "f2d1931cfdc9",
   "0e0a0f5ac0ce",
   "b22a704bb19b",
   "39b880ef444a",
-  "c2c23cb4265f",
+  "e2c87112508e",
   "d495583fab0d",
-  "d89f3700c692",
-  "5d489285a2f4",
-  "ccd16a4cfb1c",
   "e531d286a2e1",
   "03a4b852ac33",
   "9302dd923b34",
-  "0995ff5a7f19",
-  "b6c55eaa7d92",
-  "40e168b71e34",
-  "71f6e61d99f9",
-  "4167dde815be",
-  "76d5f97eaa37",
-  "5357234f2f9f",
-  "0f08abf5a130",
-  "7a71d764e264",
-  "92a1ae91aa5e",
-  "5f59a6c59ba1",
-  "35960cbafe47",
-  "e1a7bc1385af",
-  "94757a2912e2",
-  "3a508c71276b",
   "69284262fc7d",
-  "7894fbd9ec46",
-  "9fdbf39cee06",
+  "f7445f7aacb8",
+  "962235263a75",
+  "4633bac354ee",
+  "e01c15d717e1",
   "cc0c502ab29f",
-  "31c2c4a9d706",
+  "9030d0a4b01d",
   "9132557c188a",
   "58d2bfeec392",
-  "7b3cc8e87a98",
-  "fbd241abb246",
+  "bcd4ec6ff2b9",
   "7b6ec423b939",
-  "f7445f7aacb8",
-  "91bf7e889558",
+  "d60f3ae0fe32",
+  "e85641bea76a",
+  "ec494b6b5d92",
+  "61b12a5deb56",
+  "882ecbc28112",
+  "46621d29c804",
+  "0ebf89bc6456",
+  "5cc575cc0c66",
+  "063023d029c7",
+  "0c893d93612a",
   "ff1828a88ef0",
-  "19fba1997688",
+  "60c02f9ff93a",
+  "0613b2477794",
+  "2359849ebac7",
+  "a419cb372830",
+  "f101a4e3e29a",
+  "521a29c4a457",
+  "ffc2a12b2ec6",
+  "e37f6dfb796e",
+  "11882ca645df",
+  "d1d913b63147",
+  "87f348807a69",
+  "396ea0bd4634",
+  "a7eb770c037d",
+  "cda6e08ce24c",
+  "b1db46f4fbf0",
+  "8c0ceea59f52",
+  "a283a2f3fa15",
+  "c958e9d4e77c",
+  "ea695bc72aea",
+  "dcc358660ded",
   "accf5468a267",
   "874ed246261e",
   "e7863dd8c133",
@@ -935,7 +987,6 @@
   "7f924d2ebe36",
   "4b857df59312",
   "c5fde4ab1d96",
-  "962235263a75",
   "2f873dc99ab1",
   "f43e04541718",
   "0daf300a5c3d",
@@ -1001,7 +1052,6 @@
   "2053bb58c147",
   "8213ed6597df",
   "ca9d8ac02e00",
-  "26dd765994a4",
   "116257f313f2",
   "318918a24942",
   "0c3e97c3cd9f",
@@ -1020,39 +1070,7 @@
   "3d3bda512b9e",
   "1dd567e6711e",
   "cf0a138599cf",
-  "46f98ef727df",
-  "5afd8d7f015b",
-  "2d5d163c3aec",
-  "b95d7a4eefcf",
-  "ea33baf028a0",
-  "5dd74b96c9dd",
-  "b502dff01f28",
-  "5995d44c99fc",
-  "b2b60338f48d",
-  "fe93965a417c",
-  "a7fb5021c558",
-  "3ce2beab5c19",
-  "0355bc756fda",
-  "992aec9a57a0",
-  "a2e7b32fdbd4",
-  "527d0d364d31",
-  "ed965bdc495c",
-  "1f34a22f9a0a",
-  "4faf6e32561f",
-  "c9104e81e163",
-  "58150504ec02",
-  "c7fbf22b0f87",
-  "fe46aba45361",
-  "7c097e1079f3",
-  "20660800b9ae",
-  "d9158f12225e",
-  "7e858f278a7f",
-  "1cffa66a2c1f",
-  "0b5c16a38ec0",
-  "ed98927ceb71",
-  "13ed86add8ee",
-  "83a6c6ac8abf",
-  "651a02006fb6"
+  "46f98ef727df"
  ],
  "kanal": "6b229fadb77058c040e6bd7c",
  "org": "6b229f22b1b79a450d6d92ae",
@@ -1593,85 +1611,14 @@
    "iz": "e8f77da92478f217",
    "t": 1798677664.7153792,
    "baslik": "Adalet Bakanlığı 1000 hakim ve savcı yardımcısı alacak"
+  },
+  {
+   "iz": "d3f89bcc218c1456",
+   "t": 1798690719.5386536,
+   "baslik": "Süpermarkete siber saldırının maliyeti 647 milyon dolar oldu"
   }
  ],
- "bekleme_listesi": [
-  {
-   "t": 1798673278.0613198,
-   "baslik": "Anadolu Efes, Barcelona'yı farklı mağlup etti",
-   "puan": 8
-  },
-  {
-   "t": 1798675123.8498287,
-   "baslik": "BDDK Bankacılık İşlemlerinde Parasal Sınırları Yükseltti",
-   "puan": 9
-  },
-  {
-   "t": 1798675123.849898,
-   "baslik": "Gençlere Evlilik Kredisi Desteği Artırıldı",
-   "puan": 8
-  },
-  {
-   "t": 1798675123.849968,
-   "baslik": "İstanbul'da Yılbaşı Ulaşım Düzenlemesi ve Ücretsiz Hatlar",
-   "puan": 8
-  },
-  {
-   "t": 1798675123.8500378,
-   "baslik": "Beşiktaş Fuzul, Bayern Münih'i Son Saniyede Mağlup Etti",
-   "puan": 8
-  },
-  {
-   "t": 1798675123.8501072,
-   "baslik": "Milli Satranççı Ediz Gürel Dünya İkincisi Oldu",
-   "puan": 8
-  },
-  {
-   "t": 1798684224.0517368,
-   "baslik": "Adalet Bakanlığı 1000 hakim ve savcı yardımcısı alacak",
-   "puan": 9
-  },
-  {
-   "t": 1798684224.0518188,
-   "baslik": "Kars'ta otomobil şarampole yuvarlandı: 3 ölü",
-   "puan": 8
-  },
-  {
-   "t": 1798684224.0518954,
-   "baslik": "Van, Kars, Ağrı ve Muş'ta kar tatili kararı",
-   "puan": 8
-  },
-  {
-   "t": 1798684224.0520322,
-   "baslik": "Rusya ile Ukrayna arasında yılbaşı ateşkesi başladı",
-   "puan": 7
-  },
-  {
-   "t": 1798687378.2471142,
-   "baslik": "Evlilik kredisi destek tutarları artırıldı",
-   "puan": 9
-  },
-  {
-   "t": 1798687378.2471697,
-   "baslik": "Kars'ta otomobil şarampole yuvarlandı",
-   "puan": 8
-  },
-  {
-   "t": 1798687378.247221,
-   "baslik": "Adalet Bakanlığı'ndan personel alımı ilanı",
-   "puan": 8
-  },
-  {
-   "t": 1798687378.2472708,
-   "baslik": "Rusya ile Ukrayna arasında esir takası",
-   "puan": 8
-  },
-  {
-   "t": 1798687378.247325,
-   "baslik": "Liverpool deplasmanda Aston Villa'yı yendi",
-   "puan": 7
-  }
- ],
+ "bekleme_listesi": [],
  "ilginc_iz": [
   {
    "iz": "c8796ba2bfada9",
@@ -1882,6 +1829,17 @@
    "puan": 9,
    "acilis_t": 1798677665.992376,
    "bitis_t": 1798764065.992376,
+   "devam_sayisi": 0,
+   "islenen_katmanlar": []
+  },
+  {
+   "baslik": "Süpermarkete siber saldırının maliyeti 647 milyon dolar oldu",
+   "metin": "Avustralyalı perakende devi Woolworths, çevrim içi işlemlerini durdurmak zorunda kaldığı siber saldırı nedeniyle 647 milyon dolar zarar açıkladı.",
+   "vurgu": "647 MİLYON DOLAR",
+   "kategori": "ekonomi",
+   "puan": 8,
+   "acilis_t": 1798690720.764031,
+   "bitis_t": 1798777120.764031,
    "devam_sayisi": 0,
    "islenen_katmanlar": []
   }
