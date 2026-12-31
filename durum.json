@@ -1,17 +1,6 @@
 {
  "gecmis": [
   {
-   "t": 1798420373.6369233,
-   "baslik": "Muğla Datça: 4,5 büyüklüğünde deprem",
-   "metin": "DEPREM | Muğla Datça\n\n• Büyüklük: 4,5\n• Derinlik: 6,1 km\n• Saat: 03.29\n\nİlk verilerdir, güncellenebilir. (AFAD)",
-   "vurgu": "4,5",
-   "kategori": "acil",
-   "siyasi": false,
-   "acil": true,
-   "tur": "deprem",
-   "puan": 8
-  },
-  {
    "t": 1798433556.1124022,
    "baslik": "Bakan Tekin'den yarıyıl ve ara tatil açıklaması",
    "metin": "Milli Eğitim Bakanı Yusuf Tekin, yarıyıl tatilinin ertelenmesinin gündemde olmadığını açıkladı.\n\n• Takvim aynen uygulanacak\n• İkinci dönem ara tatili bayramla birleşti",
